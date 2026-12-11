@@ -2,11 +2,11 @@ fileFormatVersion: 2
 guid: a1b518ff1b878b647aeada64be78d77b
 AssetOrigin:
   serializedVersion: 1
-  productId: 79902
-  packageName: Horse Animset Pro (Riding System)
-  packageVersion: 4.5.3c
+  productId: 148877
+  packageName: Animal Controller (Malbers Character Controller)
+  packageVersion: 1.5.3a
   assetPath: Assets/Malbers Animations/Common/Materials & Textures/UI/Weapons/Icon_SpikedMace.png
-  uploadId: 1045408
+  uploadId: 1010682
 TextureImporter:
   internalIDToNameTable:
   - first:
