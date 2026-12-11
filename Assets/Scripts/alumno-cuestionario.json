@@ -1,0 +1,30 @@
+{
+    "id":"1234",
+    "nombre":"Juan Perez",
+    "fecha":"2024-06-15",
+    "cuestionario":
+        {
+            "titulo":"Matemáticas Básicas",
+            "terminado":false,
+            "preguntas":[
+                {
+                    "titulo":"¿Cuál es la suma de 2 + 2?",
+                    "intentos":3,
+                    "resuelto":true
+                    
+                },
+                {
+                    "titulo":"¿Cuál es la raíz cuadrada de 16?",
+                    "intentos":3,
+                    "resuelto":false
+                },
+                {
+                    "titulo":"¿Cuál es el resultado de 5 * 3?",
+                    "intentos":2,
+                    "resuelto":false
+                }
+            ]
+        }
+            
+
+}

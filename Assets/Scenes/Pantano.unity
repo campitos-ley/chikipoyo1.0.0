@@ -7965,6 +7965,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2429832388308295280, guid: eaff5111d9f27f74aaace6c12bb21cfd, type: 3}
   m_PrefabInstance: {fileID: 428980786}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &442630667
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 442630668}
+  - component: {fileID: 442630669}
+  m_Layer: 0
+  m_Name: ADMIN DESKTOP
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &442630668
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442630667}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.60671, y: 1.72403, z: -24.96679}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &442630669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442630667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02b131928d8a15748b0f8df0cce47a76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControlarFotogramas
+  targetFrameRate: 60
 --- !u!1001 &443369059
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45802,3 +45847,4 @@ SceneRoots:
   - {fileID: 1613523192}
   - {fileID: 356561753}
   - {fileID: 1462995264}
+  - {fileID: 442630668}
