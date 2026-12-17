@@ -1,0 +1,101 @@
+using UnityEngine;
+
+// Template for the malbers-ac-ik-aim skill: a GENERIC IK Processor (Transform writes in LateUpdate).
+// Works on any rig (humanoid, quadruped, dragon, prop).
+//
+// Place this file in ANY assembly that references MalbersAnimations (your own scripts folder /
+// Assembly-CSharp works). The IK Set [+] menu lists every non-abstract IKProcessor subclass in the
+// project. Only the internal hooks (OnSceneGUI for Scene handles, OnValidate) need the file inside
+// the MalbersAnimations assembly; this template does not use them.
+// Do not move or rename the class after using it: [SerializeReference] stores the assembly,
+// namespace and class name, and the saved rows would lose their data.
+//
+// What it does: turns one bone so a chosen local axis points at the Aim component's AimPoint,
+// blended from the ANIMATED pose by the processor weight and clamped to MaxAngle.
+//
+// Setup: IK Manager > IK Set > [+] Custom/Bone Point At Aim. Give it an IK Tag (Global Targets) or a
+// Target Index into the Set's Targets array: that transform is the bone. The Set needs an Aimer.
+
+namespace MalbersAnimations.IK
+{
+    [System.Serializable]                                   // Required: the Set stores processors with [SerializeReference]
+    [AddTypeMenu("Custom/Bone Point At Aim")]               // Path shown in the IK Set [+] menu
+    public class IKBonePointAtAim : IKProcessor
+    {
+        [Tooltip("Local axis of the Bone that should point at the Aim Point (e.g. forward for a turret, up for some neck bones)")]
+        public Vector3 BoneAxis = Vector3.forward;
+
+        [Tooltip("Maximum rotation away from the animated pose, in degrees. Zero means no limit")]
+        [Min(0)] public float MaxAngle = 60f;
+
+        [Tooltip("Use the Raw Aim Point instead of the smoothed one")]
+        public bool RawAim = false;
+
+        /// <summary>The Bone comes from the Set Targets (index) or from Global Targets (IK Tag).</summary>
+        public override bool RequireTargets => true;
+
+        // Runtime cache. Never make it public/serialized: a Set can live inside a shared IKSetProfile asset.
+        [System.NonSerialized] private Quaternion m_AnimatedLocal = Quaternion.identity;
+
+        /// <summary>Called by IKSet.Initialize. base.Start resolves Bone = GetTarget(set) and warns when a tagged target is missing.</summary>
+        public override void Start(IKSet set, Animator anim, int index)
+        {
+            base.Start(set, anim, index);
+            if (Bone != null) m_AnimatedLocal = Bone.localRotation;
+        }
+
+        /// <summary>Called right before the LateUpdate pass: store the pose the Animator produced this frame.</summary>
+        public override void CacheValue(IKSet set, Animator anim, int index)
+        {
+            if (Bone != null) m_AnimatedLocal = Bone.localRotation;
+        }
+
+        /// <summary>Transform pass. Only called when the final weight is above zero.</summary>
+        public override void LateUpdate(IKSet set, Animator anim, int index, float weight)
+        {
+            if (Bone == null || set.aimer == null) return;
+
+            var point = RawAim ? set.aimer.RawPoint : set.aimer.AimPoint;
+            var dir = point - Bone.position;
+            if (dir.sqrMagnitude < 0.0001f) return;
+
+            // Always start from the animated pose so the result never accumulates frame after frame
+            var parentRot = Bone.parent != null ? Bone.parent.rotation : Quaternion.identity;
+            var animatedWorld = parentRot * m_AnimatedLocal;
+
+            var currentAxis = animatedWorld * BoneAxis.normalized;
+            var delta = Quaternion.FromToRotation(currentAxis, dir.normalized);
+
+            if (MaxAngle > 0)
+            {
+                delta.ToAngleAxis(out var angle, out var axis);
+                if (angle > 180f) angle -= 360f;
+                if (Mathf.Abs(angle) > MaxAngle)
+                    delta = Quaternion.AngleAxis(Mathf.Sign(angle) * MaxAngle, axis);
+            }
+
+            Bone.rotation = Quaternion.Slerp(animatedWorld, delta * animatedWorld, weight);
+        }
+
+        /// <summary>Run by the green [Verify] button of the IK Manager.</summary>
+        public override void Verify(IKManager manager, IKSet set, Animator animator, int index)
+        {
+            var bone = GetTarget(set);
+
+            if (set.aimer == null)
+                Debug.LogWarning($"The IK Set <B>[{set.Name}]</B> has no Aimer. [IK Processor: {name}] needs an Aim component", animator);
+            else if (bone == null)
+                Debug.LogWarning($"[IK Processor: {name}] has no Bone. Assign an IK Tag with a Global Target, or a Target Index with a Transform", animator);
+            else
+                Debug.Log($"<B>[IK Processor: {name}][Bone Point At Aim]</B>  <color=yellow>[OK]</color>");
+        }
+
+        /// <summary>Drawn for the selected processor when the Set [Gizmos] toggle is on.</summary>
+        public override void OnDrawGizmos(IKManager manager, IKSet set, Animator anim, float weight)
+        {
+            if (Bone == null || set.aimer == null) return;
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawLine(Bone.position, set.aimer.AimPoint);
+        }
+    }
+}

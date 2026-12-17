@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿// Last Change: 12/6/2026 10:43am
+using UnityEngine;
 using MalbersAnimations.Scriptables;
 using MalbersAnimations.Events;
 using UnityEngine.Events;
@@ -345,7 +346,7 @@ namespace MalbersAnimations
             if (MainCamera == null)
             {
                 cam = MTools.FindMainCamera();
-                if (cam) MainCamera = cam.transform;
+                if (cam) m_camera.SetLocal(cam.transform); // MWC — local: the fallback must not fill a shared camera var
             }
             else
             {

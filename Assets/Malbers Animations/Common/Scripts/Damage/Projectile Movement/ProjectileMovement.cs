@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 6:05pm
+// Last Change: 12/6/2026 10:43am
 using System.Collections;
 using UnityEngine;
 
@@ -50,12 +50,7 @@ namespace MalbersAnimations.Weapons
 
             //MWC: Time Multiplier - a FloatReference is a class, so a shallow copy would share this one with every
             //other projectile cloned from the same launcher override
-            copy.m_timeMultiplier = new Scriptables.FloatReference
-            {
-                UseConstant = m_timeMultiplier.UseConstant,
-                ConstantValue = m_timeMultiplier.ConstantValue,
-                Variable = m_timeMultiplier.Variable,
-            };
+            copy.m_timeMultiplier = m_timeMultiplier.Copy<Scriptables.FloatReference>(); // MWC — Copy keeps a runtime override too
 
             return copy;
         }

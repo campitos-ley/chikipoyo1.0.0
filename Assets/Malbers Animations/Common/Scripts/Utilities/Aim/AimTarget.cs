@@ -1,4 +1,5 @@
-﻿using MalbersAnimations.Conditions;
+﻿// Last Change: 11/23/2026 5:57pm
+using MalbersAnimations.Conditions;
 using MalbersAnimations.Events;
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
@@ -10,10 +11,13 @@ namespace MalbersAnimations.Utilities
     /// <summary>For when someone with LookAt enters it will set this transform as the target</summary>
     [AddComponentMenu("Malbers/Utilities/Aiming/Aim Target")]
     [HelpURL("https://malbersanimations.gitbook.io/animal-controller/utilities/aim-target")]
-    public class AimTarget : MonoBehaviour, IAimTarget
+    public partial class AimTarget : MonoBehaviour, IAimTarget
     {
 
         /// <summary>All Active AimTargets in the current scene</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static List<AimTarget> AimTargets;
 
         /// <summary>This will set AutoAiming for the Aim Logic</summary>
@@ -63,7 +67,7 @@ namespace MalbersAnimations.Utilities
 
         protected virtual void OnDisable()
         {
-            AimTargets.Remove(this);
+            AimTargets?.Remove(this);
 
             foreach (var item in Aimed_by)
             {

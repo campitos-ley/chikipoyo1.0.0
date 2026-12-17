@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿// Last Change: 11/23/2026 5:57pm
+using UnityEngine;
 using MalbersAnimations.Events;
 using MalbersAnimations.Scriptables;
 using MalbersAnimations.Controller;
@@ -13,7 +14,7 @@ using UnityEditor;
 namespace MalbersAnimations.HAP
 {
     [AddComponentMenu("Malbers/Riding/Mount")]
-    public class Mount : MonoBehaviour, IAnimatorListener
+    public partial class Mount : MonoBehaviour, IAnimatorListener
     {
         #region References
         /// <summary>Reference of the Animal</summary>
@@ -193,6 +194,10 @@ namespace MalbersAnimations.HAP
         /// <summary>Right Rein Handle Default Local Position  </summary>
         public Vector3 DefaultRightReinPos { get; internal set; }
 
+        /// <summary>All the enabled Mounts in the scene</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static List<Mount> AllMounts;
         #endregion
 
@@ -243,7 +248,7 @@ namespace MalbersAnimations.HAP
             Animal.OnStateActivate.RemoveListener(AnimalStateChange);
             Animal.OnSpeedChange.RemoveListener(SetAnimatorSpeed);
 
-            AllMounts.Remove(this);
+            AllMounts?.Remove(this);
 
             if (NearbyRider) NearbyRider.MountTriggerExit();
         }

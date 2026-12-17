@@ -54,12 +54,20 @@ Material:
         m_Texture: {fileID: 2800000, guid: 23e67451204aef24ba60ec5bca760556, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Albedo_3:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BodyNormal:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
         m_Texture: {fileID: 2800000, guid: b39a0994c7cead041aa6f80b6edceb29, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Coat_Flow_Map:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -168,6 +176,10 @@ Material:
     - _AnisotropyFalloff: 256
     - _AnisotropyOffset: -0.36605948
     - _AnisotropyPower: 1
+    - _Anisotropy_Fallof: 120
+    - _Anisotropy_Normal_Influence: 1
+    - _Anisotropy_Offset: 0.05
+    - _Anisotropy_Power: 0
     - _BUILTIN_AlphaClip: 1
     - _BUILTIN_Blend: 0
     - _BUILTIN_CullMode: 0
@@ -184,6 +196,8 @@ Material:
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
     - _CastShadows: 1
+    - _Coat_Flow_Angle: 0
+    - _Coat_Flow_UV: 0
     - _ConservativeDepthOffsetEnable: 0
     - _Cull: 0
     - _CullMode: 2
@@ -204,6 +218,7 @@ Material:
     - _EnvironmentReflections: 1
     - _ExcludeFromTUAndAA: 0
     - _FurNormal_Power: 0
+    - _Fur_Map_UV0: 0
     - _GlossMapScale: 1
     - _Glossiness: 0.604
     - _GlossyReflections: 1
@@ -234,6 +249,9 @@ Material:
     - _Saturation: 1
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
+    - _Secondary_Exponent: 10
+    - _Secondary_Shift: -0.2
+    - _Secondary_Strength: 1.5
     - _SmoothMult: 0.64
     - _SmoothnessTextureChannel: 0
     - _Soft_Multiplier: 0
@@ -264,6 +282,8 @@ Material:
     - _TransparentZWrite: 0
     - _UVSec: 0
     - _UseShadowThreshold: 1
+    - _Vertex_Color_Influence: 1
+    - _Vertex_Color_Red_Only: 0
     - _WorkflowMode: 1
     - _ZTest: 4
     - _ZTestDepthEqualForOpaque: 3
@@ -288,6 +308,7 @@ Material:
     - _Soft_Tint: {r: 1, g: 1, b: 1, a: 0}
     - _Specular: {r: 1, g: 1, b: 1, a: 0}
     - _SpecularTint: {r: 0.8490566, g: 0.38848346, b: 0.38848346, a: 1}
+    - _Specular_Tint: {r: 1, g: 1, b: 1, a: 0}
     - _Tint: {r: 1, g: 1, b: 1, a: 1}
     - _TipColor: {r: 0.8113208, g: 0.72026175, b: 0.5801709, a: 1}
     - _emissioncolor: {r: 0, g: 0, b: 0, a: 1}

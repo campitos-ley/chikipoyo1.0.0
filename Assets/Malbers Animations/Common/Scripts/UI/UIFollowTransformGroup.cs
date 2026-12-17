@@ -1,4 +1,5 @@
-﻿using MalbersAnimations.Scriptables;
+﻿// Last Change: 12/6/2026 10:43am
+using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -58,7 +59,7 @@ namespace MalbersAnimations.UI
             else
             {
                 cam = MTools.FindMainCamera();
-                Camera.Value = cam.transform;
+                Camera.SetLocal(cam.transform); // MWC — local: the fallback must not fill a shared camera var
             }
         }
 

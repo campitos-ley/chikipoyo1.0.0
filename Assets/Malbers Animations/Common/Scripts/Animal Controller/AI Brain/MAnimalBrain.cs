@@ -1,4 +1,4 @@
-﻿// Last Change: 11/7/2026 10:06am
+﻿// Last Change: 11/23/2026 5:57pm
 using System.Collections.Generic;
 using UnityEngine;
 using MalbersAnimations.Events;
@@ -15,6 +15,9 @@ using UnityEditor;
 namespace MalbersAnimations.Controller.AI
 {
     [AddComponentMenu("Malbers/Animal Controller/AI/Animal Brain")]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Reset by ResetBrains()
+#endif
     public class MAnimalBrain : MonoBehaviour, IAnimatorListener
     {
         //Every enabled Brain registers itself so other systems can find AI without FindObjectsByType scans

@@ -1,0 +1,186 @@
+// ACCharacterSetupValidator.cs
+// Editor-only helper for Malbers Animal Controller (AC) 1.5.x characters.
+// Put this file in any folder named "Editor" in your project (e.g. Assets/MyGame/Editor/).
+// It only READS the selected character (prefab asset, prefab stage or scene object) and logs a report.
+// Menu: Tools > AC Setup > Validate Selected Character
+//
+// Uses only public AC API: MAnimal (Anim, RB, MainCollider, colliders, states, Stances, speedSets,
+// pivots, height, RootBone, GroundLayer), IInputSource, Tags / Tag.
+
+#if UNITY_EDITOR
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using MalbersAnimations;
+using MalbersAnimations.Controller;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEngine;
+
+namespace MyGame.EditorTools
+{
+    public static class ACCharacterSetupValidator
+    {
+        private const string MenuPath = "Tools/AC Setup/Validate Selected Character";
+
+        // Default AC required parameter names (MAnimal > Advanced > Required Animator Parameters).
+        // If you renamed parameters on the MAnimal, edit this table to match.
+        private static readonly (string name, AnimatorControllerParameterType type)[] RequiredParams =
+        {
+            ("Vertical", AnimatorControllerParameterType.Float),
+            ("Horizontal", AnimatorControllerParameterType.Float),
+            ("State", AnimatorControllerParameterType.Int),
+            ("StateOn", AnimatorControllerParameterType.Trigger),
+            ("LastState", AnimatorControllerParameterType.Int),
+            ("StateEnterStatus", AnimatorControllerParameterType.Int),
+            ("StateFloat", AnimatorControllerParameterType.Float),
+            ("Mode", AnimatorControllerParameterType.Int),
+            ("ModeStatus", AnimatorControllerParameterType.Int),
+            ("ModeOn", AnimatorControllerParameterType.Trigger),
+            ("Grounded", AnimatorControllerParameterType.Bool),
+            ("Movement", AnimatorControllerParameterType.Bool),
+        };
+
+        [MenuItem(MenuPath, false, 100)]
+        private static void ValidateSelection()
+        {
+            foreach (var go in Selection.gameObjects)
+            {
+                var animal = go.GetComponentInChildren<MAnimal>(true);
+                if (animal == null)
+                {
+                    Debug.LogWarning($"[AC Setup] [{go.name}] has no MAnimal in its hierarchy.", go);
+                    continue;
+                }
+
+                var errors = new List<string>();
+                var warnings = new List<string>();
+                Check(animal, errors, warnings);
+
+                var sb = new StringBuilder();
+                sb.AppendLine($"[AC Setup] [{animal.name}] {errors.Count} error(s), {warnings.Count} warning(s)");
+                foreach (var e in errors) sb.AppendLine("  ERROR: " + e);
+                foreach (var w in warnings) sb.AppendLine("  warn:  " + w);
+
+                if (errors.Count > 0) Debug.LogError(sb.ToString(), animal);
+                else if (warnings.Count > 0) Debug.LogWarning(sb.ToString(), animal);
+                else Debug.Log(sb.ToString(), animal);
+            }
+        }
+
+        [MenuItem(MenuPath, true)]
+        private static bool ValidateSelectionCheck() => Selection.activeGameObject != null;
+
+        /// <summary>Fills the error and warning lists for one character.</summary>
+        public static void Check(MAnimal animal, List<string> errors, List<string> warnings)
+        {
+            var root = animal.transform;
+
+            // ---------- Animator ----------
+            var anim = animal.Anim != null ? animal.Anim : animal.GetComponent<Animator>();
+            if (anim == null) errors.Add("No Animator found.");
+            else
+            {
+                if (anim.transform != root) warnings.Add("Animator is not on the MAnimal GameObject.");
+                if (anim.avatar == null) errors.Add("Animator has no Avatar (AC logs: There's no Avatar on the Animator).");
+                if (!anim.applyRootMotion) warnings.Add("Animator 'Apply Root Motion' is off.");
+                // UnityVersionCompat.AnimatorFixed = Animate Physics on every Unity version AC supports.
+                if (anim.updateMode != UnityVersionCompat.AnimatorFixed)
+                    warnings.Add("Animator Update Mode is not 'Animate Physics' (AC templates use it; Rigidbody interpolation will be forced to None).");
+
+                var controller = anim.runtimeAnimatorController as AnimatorController;
+                if (anim.runtimeAnimatorController == null) errors.Add("Animator has no controller.");
+                else if (controller == null)
+                    warnings.Add("Controller is an Override Controller: parameters/behaviours not checked (check the base controller).");
+                else
+                {
+                    foreach (var (name, type) in RequiredParams)
+                    {
+                        var p = controller.parameters.FirstOrDefault(x => x.name == name);
+                        if (p == null) errors.Add($"Controller [{controller.name}] is missing parameter [{name}] ({type}).");
+                        else if (p.type != type) errors.Add($"Parameter [{name}] is {p.type}, expected {type}.");
+                    }
+
+                    bool hasModes = animal.modes != null && animal.modes.Count > 0;
+                    if (hasModes && controller.GetBehaviours<ModeBehaviour>().Length == 0)
+                        errors.Add("Modes exist but the controller has no ModeBehaviour on any state.");
+                }
+            }
+
+            // ---------- Rigidbody / main collider ----------
+            if (animal.RB == null) errors.Add("RigidBody reference is empty.");
+            else
+            {
+                if (animal.RB.transform != root) errors.Add("Rigidbody is not on the MAnimal GameObject.");
+                if (animal.RB.isKinematic) warnings.Add("Rigidbody is kinematic (the character will not be moved by physics).");
+            }
+
+            if (animal.MainCollider == null) errors.Add("Main Collider (CapsuleCollider) is empty.");
+            else
+            {
+                if (animal.MainCollider.transform != root) errors.Add("Main Collider is not on the MAnimal GameObject.");
+                if (animal.MainCollider.isTrigger) errors.Add("Main Collider is a trigger.");
+            }
+
+            // ---------- States / Stances / Speeds ----------
+            if (animal.states == null || animal.states.Count == 0) errors.Add("No States (AC: The Animal must have at least one State added).");
+            else
+            {
+                if (animal.states.Any(s => s == null)) errors.Add("States list has empty slots.");
+                var last = animal.states.LastOrDefault(s => s != null);
+                if (last != null && last.ID != null && last.ID.name != "Idle")
+                    warnings.Add($"Bottom State (start state) is [{last.ID.name}], usually Idle.");
+            }
+
+            if (animal.Stances == null || animal.Stances.Count == 0)
+                errors.Add("No Stances (AC: The Animal must have at least one Stance added).");
+
+            if (animal.speedSets == null || animal.speedSets.Count == 0) warnings.Add("No Speed Sets.");
+            else if (animal.states != null)
+            {
+                foreach (var st in animal.states.Where(s => s != null && s.ID != null))
+                {
+                    bool listed = animal.speedSets.Any(set => set.states != null && set.states.Contains(st.ID));
+                    if (!listed && (st.ID.name == "Idle" || st.ID.name == "Locomotion"))
+                        warnings.Add($"State [{st.ID.name}] is not in any Speed Set.");
+                }
+            }
+
+            // ---------- Pivots / ground ----------
+            bool hasHip = animal.pivots != null && animal.pivots.Any(p => string.Equals(p.name, "Hip", System.StringComparison.OrdinalIgnoreCase));
+            bool hasChest = animal.pivots != null && animal.pivots.Any(p => string.Equals(p.name, "Chest", System.StringComparison.OrdinalIgnoreCase));
+            if (!hasHip && !hasChest) errors.Add("No 'Hip' or 'Chest' pivot: the character cannot find the ground.");
+            if (animal.height <= 0.01f) errors.Add("Height is ~0. Press the 'C' button next to Height.");
+
+            if (animal.GroundLayer.value == 0) errors.Add("Ground Layer is Nothing.");
+
+            foreach (var col in root.GetComponentsInChildren<Collider>(true))
+            {
+                if (col == animal.MainCollider || col.isTrigger) continue;
+                if ((animal.GroundLayer.value & (1 << col.gameObject.layer)) != 0)
+                    warnings.Add($"Body collider [{col.name}] is on layer [{LayerMask.LayerToName(col.gameObject.layer)}], which is in the Ground Layer.");
+            }
+
+            if (root.lossyScale.x != root.lossyScale.y || root.lossyScale.y != root.lossyScale.z)
+                warnings.Add("Character scale is not uniform.");
+
+            if (animal.RootBone == null && (anim == null || anim.avatar == null || !anim.avatar.isHuman))
+                warnings.Add("RootBone is empty (Advanced > Free Movement). Needed by the Rotator for Generic rigs.");
+
+            // ---------- Layer ----------
+            if (LayerMask.LayerToName(root.gameObject.layer) != "Animal")
+                warnings.Add($"Root layer is [{LayerMask.LayerToName(root.gameObject.layer)}], AC templates use [Animal].");
+
+            // ---------- Player / input ----------
+            var tags = root.GetComponent<Tags>();
+            bool isPlayer = tags != null && tags.tags != null && tags.tags.Any(t => t != null && t.name == "Player");
+            var input = root.GetComponentInChildren<IInputSource>(true) ?? root.GetComponentInParent<IInputSource>(true);
+
+            if (isPlayer && input == null)
+                warnings.Add("Tagged Player but has no input source (MInputLink / MalbersInput). Fine only for mobile/MEvent-driven players.");
+            if (!isPlayer && input != null)
+                warnings.Add("Has an input source but no Malbers Tag [Player] on a Tags component.");
+        }
+    }
+}
+#endif

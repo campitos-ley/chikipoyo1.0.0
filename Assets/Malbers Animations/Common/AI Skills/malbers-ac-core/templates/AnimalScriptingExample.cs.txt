@@ -1,0 +1,133 @@
+using MalbersAnimations;            // StateID, ModeID, StanceID, MAction, IDs, Delay_Action extension
+using MalbersAnimations.Controller; // MAnimal, MSpeed
+using UnityEngine;
+
+/// <summary>
+/// Example driver for a Malbers Animal Controller character.
+/// Works from any assembly (MalbersAnimations is auto-referenced): only public MAnimal API is used.
+/// Put it on the character (or a child) and drag the ID assets from
+/// Assets/Malbers Animations/Common/Scriptable Assets/IDs/.
+/// Call the public methods from your own code, UnityEvents, UI buttons or Timeline signals.
+/// </summary>
+public class AnimalScriptingExample : MonoBehaviour
+{
+    [SerializeField] private MAnimal animal;
+
+    [Header("IDs (drag the assets)")]
+    [SerializeField] private StateID jumpState;      // IDs/StatesID/Jump   (2)
+    [SerializeField] private StateID deathState;     // IDs/StatesID/Death  (10)
+    [SerializeField] private ModeID attackMode;      // IDs/ModeID/Attack1  (1)
+    [SerializeField] private ModeID actionMode;      // IDs/ModeID/Action   (4)
+    [SerializeField] private MAction eatAction;      // IDs/Actions/(2) Eat
+    [SerializeField] private StanceID crouchStance;  // IDs/StanceID/Crouch (7)
+
+    [Header("Speeds")]
+    [SerializeField] private string speedSetName = "Ground"; // name of a Speed Set in the MAnimal Speeds tab
+
+    private void Reset() => animal = GetComponentInParent<MAnimal>();
+
+    private void Awake()
+    {
+        if (animal == null) animal = GetComponentInParent<MAnimal>();
+    }
+
+    private void OnEnable()
+    {
+        if (animal == null) return;
+        animal.OnStateChange.AddListener(OnStateChanged);   // state entered its animation
+        animal.OnModeStart.AddListener(OnModeStarted);      // (modeID, abilityIndex)
+        animal.OnModeEnd.AddListener(OnModeEnded);
+        animal.OnGrounded.AddListener(OnGroundedChanged);
+        animal.OnSpeedChange.AddListener(OnSpeedChanged);
+    }
+
+    private void OnDisable()
+    {
+        if (animal == null) return;
+        animal.OnStateChange.RemoveListener(OnStateChanged);
+        animal.OnModeStart.RemoveListener(OnModeStarted);
+        animal.OnModeEnd.RemoveListener(OnModeEnded);
+        animal.OnGrounded.RemoveListener(OnGroundedChanged);
+        animal.OnSpeedChange.RemoveListener(OnSpeedChanged);
+    }
+
+    // ───────────── States ─────────────
+
+    /// <summary>Activates the Jump state if the current state allows it (priority, cooldowns, not sleeping).</summary>
+    public void Jump() => animal.State_Activate(jumpState);
+
+    /// <summary>Presses / releases the Jump input like the player would (respects Lock Input and Enter Conditions).</summary>
+    public void JumpInput(bool pressed) => animal.State_Activate_by_Input(jumpState, pressed);
+
+    /// <summary>Forces the Death state regardless of conditions.</summary>
+    public void Kill() => animal.State_Force(deathState);
+
+    /// <summary>True while the given state is the active one (compare ints, not asset references).</summary>
+    public bool IsInState(StateID id) => id != null && animal.ActiveStateID != null && animal.ActiveStateID.ID == id.ID;
+
+    // ───────────── Modes ─────────────
+
+    /// <summary>Plays an ability of the Attack mode. -99 = random ability. Returns false if it could not play.</summary>
+    public bool Attack(int abilityIndex = -99) => animal.Mode_TryActivate(attackMode.ID, abilityIndex);
+
+    /// <summary>Plays the Eat action (Action mode 4 + MAction 2 = Animator Mode 4002).</summary>
+    public bool Eat() => animal.Mode_TryActivate(actionMode.ID, eatAction.ID);
+
+    /// <summary>Stops whatever mode is playing.</summary>
+    public void StopAction() => animal.Mode_Stop();
+
+    // ───────────── Stances / Speeds / Strafe ─────────────
+
+    public void ToggleCrouch() => animal.Stance_Toggle(crouchStance);
+
+    /// <summary>Speed index is 1-based (1 = first speed of the set, e.g. Walk).</summary>
+    public void SetSpeed(int index) => animal.SpeedSet_Set_Active(speedSetName, index);
+
+    public void ForceWalk(bool on) => animal.Speed_Lock(speedSetName, on, 1);
+
+    public void SetSprint(bool on) => animal.SetSprint(on);
+
+    public void SetStrafe(bool on) => animal.Strafe = on; // needs Can Strafe + an Aim component
+
+    // ───────────── Cutscenes / teleport ─────────────
+
+    /// <summary>Freezes input and movement (animations, gravity and ground alignment keep running).</summary>
+    public void LockForCutscene(bool locked)
+    {
+        animal.StopMoving();
+        animal.Lock(locked);
+    }
+
+    /// <summary>Hands the character to a Timeline: Sleep + kinematic Rigidbody while true.</summary>
+    public void SetOnTimeline(bool onTimeline) => animal.SetTimeline(onTimeline);
+
+    public void TeleportTo(Transform point) => animal.TeleportRot(point);
+
+    // ───────────── Event handlers ─────────────
+
+    private void OnStateChanged(int stateID)
+    {
+        if (stateID == StateEnum.Fall) { /* e.g. start a falling sound */ }
+    }
+
+    private void OnModeStarted(int modeID, int abilityIndex) { }
+
+    private void OnModeEnded(int modeID, int abilityIndex)
+    {
+        // Never start another Mode synchronously inside a Mode callback: defer one frame.
+        if (attackMode != null && modeID == attackMode.ID && comboNext)
+        {
+            comboNext = false;
+            this.Delay_Action(() => animal.Mode_TryActivate(attackMode.ID, abilityIndex + 1));
+        }
+    }
+
+    private void OnGroundedChanged(bool grounded) { }
+
+    private void OnSpeedChanged(MSpeed speed) { /* speed.name, speed.Vertical.Value ... */ }
+
+    private bool comboNext;
+
+    /// <summary>Queue the next attack ability to play when the current one ends.</summary>
+    public void QueueNextAttack() => comboNext = true;
+}

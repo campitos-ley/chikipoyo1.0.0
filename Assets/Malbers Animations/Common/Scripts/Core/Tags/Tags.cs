@@ -1,4 +1,4 @@
-﻿// Last Change: 11/9/2026 1:05pm
+﻿// Last Change: 11/23/2026 5:57pm
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,9 +11,12 @@ namespace MalbersAnimations
 {
     [HelpURL("https://malbersanimations.gitbook.io/animal-controller/secondary-components/scriptables/tags")]
     [AddComponentMenu("Malbers/Utilities/Tools/Tags"), DefaultExecutionOrder(-500)]
-    public class Tags : MonoBehaviour
+    public partial class Tags : MonoBehaviour
     {
         /// <summary>Every enabled Tags component in the scene. Only for enumerating holders; to look up objects by Tag use <see cref="Tag.gameObjects"/> instead (O(1) per tag)</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static List<Tags> TagsHolders;
 
         /// <summary>List of tags for this component</summary>

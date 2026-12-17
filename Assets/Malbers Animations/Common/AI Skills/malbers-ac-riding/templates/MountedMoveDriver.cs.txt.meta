@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 7ca242637e16cc54f81e3e0178405dc8
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.5.3d
+  assetPath: Assets/Malbers Animations/Common/AI Skills/malbers-ac-riding/templates/MountedMoveDriver.cs.txt
+  uploadId: 1083314

@@ -1,4 +1,4 @@
-// Last Change: 10/27/2026 1:06pm
+// Last Change: 12/6/2026 6:30pm
 using MalbersAnimations.Events;
 using MalbersAnimations.Reactions;
 using MalbersAnimations.Scriptables;
@@ -26,6 +26,9 @@ namespace MalbersAnimations.Items
     [HelpURL("https://malbersanimations.gitbook.io/animal-controller/super-item/super-item-system/super-item")]
     [SelectionBase, DisallowMultipleComponent]
     [AddComponentMenu("Malbers/Interaction/Super Item")]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //AllItems is reset by ResetAllItems()
+#endif
     public class SuperItem : MonoBehaviour, IInteractor, IInteractable//, ICollectable
     {
         //MWC: WeaponSide enum hoisted to MalbersAnimations namespace (EquipPointID.cs) so Equip Points can declare their side (Dual Wielding)
@@ -149,8 +152,14 @@ namespace MalbersAnimations.Items
         [SerializeField, Tooltip("What to do with Triggers")]
         protected QueryTriggerInteraction triggerInteraction = QueryTriggerInteraction.Ignore;
 
+        /// <summary>What this item's own hits do with Triggers (used when the owner does not override the layer)</summary>
+        public QueryTriggerInteraction TriggerInteraction => triggerInteraction;
+
         [Tooltip("When the item is equipped, the Layer, TriggerInteraction and Tags will be overwritten by the current user")]
         public BoolReference UserOverrideLayer = new(true);
+
+        /// <summary>True when the owner's Override Layer, Trigger Interaction and Tags replace this item's own (User Override Layer on and the owner has an Override Layer)</summary>
+        public bool UsesOwnerLayer(SuperItemManager owner) => UserOverrideLayer.Value && owner != null && owner.OverrideLayer != 0;
         #endregion
 
         [Tooltip("Duration to play the Equip Animation. This is used to know when the item is actually equipped and can be used to delay the equip logic until the animation is finished")]
@@ -668,7 +677,7 @@ namespace MalbersAnimations.Items
 
         private void UpdateTriggerLayers(SuperItemManager owner)
         {
-            if (owner.OverrideLayer == 0) return; //If we are not overriding the layer, do nothing
+            if (!UsesOwnerLayer(owner)) return; // MWC — User Override Layer was never read: the owner's layer always won
 
             foreach (var trigger in m_Triggers)
                 if (trigger)
@@ -1698,10 +1707,14 @@ namespace MalbersAnimations.Items
         }
 #endif
 
+#pragma warning disable 414
+
 
         [SerializeField, HideInInspector] private int Editor_Tabs1;
         [SerializeField, HideInInspector] private bool ShowWarnings = true; //MWC — show/hide the Warnings help boxes in the inspector
         [SerializeField, HideInInspector] private int Editor_Tabs2;
+#pragma warning restore  414
+
 
         //MWC — Action tabs (Processors/Conditions/Reactions/IK/[Set] Auto) are stored per ITEM, not per Action.
         //They used to live on each ItemAction, so selecting another Action jumped to whatever tab that Action had

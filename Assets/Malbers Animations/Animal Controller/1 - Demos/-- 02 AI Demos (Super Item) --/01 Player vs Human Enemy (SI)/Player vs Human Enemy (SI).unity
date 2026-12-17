@@ -2021,11 +2021,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1632616270110873765, guid: 8034030d3588d8143aff9b260982b089,
-        type: 3}
-      propertyPath: m_Text
-      value: Bolt
-      objectReference: {fileID: 0}
     - target: {fileID: 1673493139128079463, guid: 8034030d3588d8143aff9b260982b089,
         type: 3}
       propertyPath: m_IsActive
@@ -2035,6 +2030,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1814728893050931354, guid: 8034030d3588d8143aff9b260982b089,
+        type: 3}
+      propertyPath: m_text
+      value: Bolt
       objectReference: {fileID: 0}
     - target: {fileID: 1955644102506313406, guid: 8034030d3588d8143aff9b260982b089,
         type: 3}

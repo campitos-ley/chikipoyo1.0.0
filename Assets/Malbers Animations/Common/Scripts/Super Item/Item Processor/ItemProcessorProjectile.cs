@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 6:05pm
+// Last Change: 12/6/2026 6:30pm
 using MalbersAnimations.Controller; //MWC — MDamager (the projectile's damage authoring) lives here
 using MalbersAnimations.Events;
 using MalbersAnimations.Scriptables;
@@ -57,6 +57,9 @@ namespace MalbersAnimations.Items
         public IntReference poolMaxSize = new(50);
 
         public TransformReference ProjectileParent;
+
+        /// <summary>True when ProjectileParent holds the wielder fallback instead of an authored transform</summary>
+        [System.NonSerialized] private bool parentIsFallback;
 
         [Tooltip("How many projectiles will be fired at the same time")]
         public IntReference fireAmount = new(1);
@@ -283,8 +286,13 @@ namespace MalbersAnimations.Items
             }
 
 
-            if (ProjectileParent.Value == null)
-                ProjectileParent.Value = item.User.Aim ? item.User.Aim.AimOrigin : item.transform;
+            // MWC — the fallback is local (a shared Transform var is never filled) and re-resolved on every equip,
+            // so a new wielder no longer fires from the previous wielder's aim origin
+            if (ProjectileParent.Value == null || parentIsFallback)
+            {
+                ProjectileParent.SetLocal(item.User.Aim ? item.User.Aim.AimOrigin : item.transform);
+                parentIsFallback = true;
+            }
 
             //MWC — optional Charge Stat used to interpolate the force (null → the force is randomized Min↔Max)
             power_stat = powerStat != null ? item.Stat_Get(powerStat) : null;
@@ -407,7 +415,10 @@ namespace MalbersAnimations.Items
                         : Velocity.SpreadDirectionByAngle(spreadMult, spreadDirection);
                 }
 
-                MProjectile.Prepare(item.User.gameObject, Gravity, Velocity, item.User.OverrideLayer, item.User.TriggerInteraction, Pool);
+                // MWC — Override Layer 0 means "no override", not "hit nothing": fall back to the item's own Hit Layer
+                var ownerLayer = item.UsesOwnerLayer(item.User);
+                var hitLayer = ownerLayer ? item.User.OverrideLayer : item.m_hitLayer.Value;
+                MProjectile.Prepare(item.User.gameObject, Gravity, Velocity, hitLayer, ownerLayer ? item.User.TriggerInteraction : item.TriggerInteraction, Pool);
 
                 //MWC: Movement Override - empty leaves the projectile prefab's own movement alone.
                 //Only MProjectile has movements, so this is a type check rather than an IProjectile member

@@ -1,4 +1,4 @@
-// Last Change: 10/21/2026 2:10pm
+// Last Change: 12/7/2026 10:45pm
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
 using UnityEngine;
@@ -56,6 +56,13 @@ namespace MalbersAnimations.Controller
         [Tooltip("Next State to apply the exit push")]
         public List<StateID> PushStates;
 
+        [Tooltip("Time after the wall jump the character keeps moving on the Exit Angle direction, ignoring the movement input (pressing forward does not steer it back to the wall). Zero disables it")]
+        public FloatReference ExitPushTime = new(0.4f);
+        [Tooltip("Time to give the steering back to the movement input, after the Exit Push Time")]
+        public FloatReference ExitPushBlend = new(0.3f);
+        [Tooltip("How much the movement input steers the character during the Exit Push Time. 0 = No steering. 1 = Full steering (same as Exit Push Time zero)")]
+        [Range(0, 1)] public float ExitPushSteer = 0f;
+
         //[Tooltip("X: Force. Y: Enter Aceleration. Z Exit Drag")]
         //public Vector3 ForceValues;
 
@@ -68,6 +75,13 @@ namespace MalbersAnimations.Controller
 
         private RaycastHit WallHit;
         private bool RightSide;
+
+        /// <summary>Level direction of the wall jump (Forward rotated by the Exit Angle away from the wall)</summary>
+        private Vector3 PushDirection;
+        /// <summary>Time the Exit Push started</summary>
+        private float PushStartTime;
+        /// <summary>The Exit Push is replacing the movement input of the next states (Jump, Fall)</summary>
+        private bool Pushing;
 
         public Vector3 UpImpulse { get; private set; }
         public bool Has_UP_Impulse { get; private set; }
@@ -145,16 +159,17 @@ namespace MalbersAnimations.Controller
         }
 
 
-        /// <summary>Cast the Ray for checking walls on automatic too/ </summary>
+        /// <summary>Casts the wall rays when Automatic, from an Auto Activate From State, or with the Input (no Input set: always, unless Auto Activate From State is On)</summary>
         public override bool TryActivate()
         {
-            var RealInput = string.IsNullOrEmpty(Input) || InputValue;
-            return (Automatic.Value || RealInput) && CheckWallRay();
+            var RealInput = string.IsNullOrEmpty(Input) ? !HasAutoActivate : InputValue;
+            return (Automatic.Value || AutoActivate || RealInput) && CheckWallRay();
         }
 
         public override void Activate()
         {
             base.Activate();
+            StopExitPush(); //A new wall was found, the last wall jump is over
             SetEnterStatus(RightSide ? 1 : -1); //Set the correct Animatino
             animal.Gravity_ResetValues();
             UpImpulse = Vector3.Project(animal.DeltaPos, animal.UpVector);   //Clean the Vector from Forward and Horizontal Influence    
@@ -291,12 +306,67 @@ namespace MalbersAnimations.Controller
                 {
                     var Dir = RightSide ? -1 : 1;
 
-                    // animal.InertiaPositionSpeed = Quaternion.Euler(0, ExitAngle * Dir, 0) * Forward;
-                    animal.StartCoroutine(
-                        MTools.AlignTransform_Rotation(transform, transform.rotation * Quaternion.Euler(0, ExitAngle * Dir, 0), ExitAngleTime));
+                    var PushRotation = transform.rotation * Quaternion.Euler(0, ExitAngle * Dir, 0);
+
+                    animal.StartCoroutine(MTools.AlignTransform_Rotation(transform, PushRotation, ExitAngleTime));
+                    StartExitPush(PushRotation * Vector3.forward);
                     Debugging("[Exit Impulse] Push the Animal Away from the Wall");
                 }
             }
+        }
+
+        /// <summary>Starts replacing the movement input with the wall jump direction on the next states (Jump, Fall)</summary>
+        private void StartExitPush(Vector3 direction)
+        {
+            StopExitPush();
+
+            if (ExitPushTime <= 0) return;
+
+            PushDirection = Vector3.ProjectOnPlane(direction, animal.UpVector).normalized;
+            PushStartTime = Time.time;
+            Pushing = true;
+            animal.PreStateMovement += ExitPushMove;
+        }
+
+        /// <summary>Gives the movement input back to the player</summary>
+        private void StopExitPush()
+        {
+            if (!Pushing) return;
+
+            Pushing = false;
+            animal.PreStateMovement -= ExitPushMove;
+        }
+
+        /// <summary>Runs after the Input and before the movement of the active state: keeps the wall jump direction, then blends back to the movement input</summary>
+        private void ExitPushMove(MAnimal animal)
+        {
+            var elapsed = Time.time - PushStartTime;
+            var active = animal.ActiveState;
+
+            //The push lives on the Push States (Jump) and the Fall that follows them
+            var airborne = active != null && (active.ID == StateEnum.Fall || PushStates == null || PushStates.Contains(active.ID));
+
+            if (!airborne || animal.Grounded || elapsed >= ExitPushTime + ExitPushBlend)
+            {
+                StopExitPush();
+                return;
+            }
+
+            if (animal.LockMovement) return;
+
+            //Weight of the movement input: Exit Push Steer during the Push Time, then up to 1 during the Blend
+            var inputWeight = ExitPushSteer;
+
+            if (elapsed > ExitPushTime)
+                inputWeight = ExitPushBlend > 0 ? Mathf.Lerp(ExitPushSteer, 1, (elapsed - ExitPushTime) / ExitPushBlend) : 1;
+
+            var input = animal.Move_Direction;
+
+            var move = input.sqrMagnitude > 0.001f ?
+                Vector3.Slerp(PushDirection, input.normalized, inputWeight) :   //Steer from the push to the input
+                Vector3.Lerp(PushDirection, Vector3.zero, inputWeight);         //No input: the push fades out
+
+            animal.MoveFromDirection(move);
         }
 
         public override void ResetStateValues()

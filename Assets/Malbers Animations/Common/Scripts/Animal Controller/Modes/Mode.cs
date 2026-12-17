@@ -1,4 +1,4 @@
-﻿// Last Change: 9/21/2026 9:40am
+﻿// Last Change: 12/6/2026 10:43am
 using MalbersAnimations.Conditions;
 using MalbersAnimations.Events;
 using MalbersAnimations.Reactions;

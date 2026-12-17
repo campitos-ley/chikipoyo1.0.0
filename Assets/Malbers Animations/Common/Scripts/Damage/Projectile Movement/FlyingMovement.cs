@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 6:05pm
+// Last Change: 12/6/2026 10:43am
 using MalbersAnimations.Scriptables;
 using System.Collections;
 using UnityEngine;
@@ -87,19 +87,8 @@ namespace MalbersAnimations.Weapons
         {
             var copy = (FlyingMovement)base.Clone();
 
-            copy.m_afterDistance = new FloatReference
-            {
-                UseConstant = m_afterDistance.UseConstant,
-                ConstantValue = m_afterDistance.ConstantValue,
-                Variable = m_afterDistance.Variable,
-            };
-
-            copy.m_gravity = new Vector3Reference
-            {
-                UseConstant = m_gravity.UseConstant,
-                ConstantValue = m_gravity.ConstantValue,
-                Variable = m_gravity.Variable,
-            };
+            copy.m_afterDistance = m_afterDistance.Copy<FloatReference>(); // MWC — Copy keeps a runtime override too
+            copy.m_gravity = m_gravity.Copy<Vector3Reference>();
 
             return copy; //MWC: the base Clone already deep-copied the shared Time Multiplier
         }

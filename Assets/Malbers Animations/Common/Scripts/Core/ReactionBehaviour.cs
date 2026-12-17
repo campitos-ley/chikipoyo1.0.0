@@ -134,6 +134,7 @@ namespace MalbersAnimations.Reactions
 
         public void React()
         {
+            if (reaction == null || target == null) return;
             reaction.React(target);
             sent = true;
         }

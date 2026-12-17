@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4e0d5c3111be3d54d826388c4de6fe0d
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.5.3d
+  assetPath: Assets/Malbers Animations/Common/AI Skills/malbers-ac-super-item/templates/ItemProcessorDurability.cs.txt
+  uploadId: 1083314

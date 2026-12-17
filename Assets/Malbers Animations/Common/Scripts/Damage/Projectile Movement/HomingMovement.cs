@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 6:05pm
+// Last Change: 11/23/2026 5:57pm
 using MalbersAnimations.Scriptables;
 using System.Collections;
 using UnityEngine;
@@ -18,6 +18,9 @@ namespace MalbersAnimations.Weapons
     //If this type is ever renamed or moved to another namespace, add [MovedFrom] so existing
     //[SerializeReference] data keeps resolving. SerializeReference stores the assembly-qualified type name.
     [System.Serializable, AddTypeMenu("Homing")]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Candidates is a scratch buffer
+#endif
     public class HomingMovement : ProjectileMovement
     {
         public override string DynamicName => "Homing";

@@ -110,6 +110,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue:
       serializedVersion: 2
       m_Bits: 4294967295
@@ -148,6 +149,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 104
     Variable: {fileID: 0}
   TriggerEnterReaction:
@@ -173,6 +175,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   sweepInterval: 0.25
@@ -189,6 +192,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   ignoreStatic:
@@ -201,6 +205,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   Conditions:
@@ -334,6 +339,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_autoEquip:
@@ -346,7 +352,8 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
-    ConstantValue: 1
+    UseGlobalInstance: 0
+    ConstantValue: 0
     Variable: {fileID: 0}
   mirror:
     UseConstant: 1
@@ -358,6 +365,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_target: {fileID: 0}
@@ -373,6 +381,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   UpdateTargetFromAimer: 1
@@ -386,6 +395,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   InteractableID:
@@ -398,6 +408,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: -1
     Variable: {fileID: 0}
   ClearTargetOnUnfocus:
@@ -410,6 +421,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   RuntimeIK: 1
@@ -419,7 +431,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 3041d759c03ef75429f141e4339fd7bf, type: 2}
     include: 1
   EquipPoint: {fileID: 11400000, guid: e07cb5dac4dfc86448f03d27ed3722fe, type: 2}
-  SecondaryEquipPoint: {fileID: 11400000, guid: 392d39d0030fdd746a854d997fb7d3c9, type: 2}
+  SecondaryEquipPoint: {fileID: 11400000, guid: 392d39d0030fdd746a854d997fb7d3c9,
+    type: 2}
   SecondaryHolster: {fileID: 11400000, guid: d255c533616b51e45a47b4cd57f1ac7a, type: 2}
   HolsterColor: {r: 1, g: 0.92, b: 0.16, a: 0.5}
   EquipColor: {r: 0, g: 1, b: 0, a: 0.5}
@@ -433,6 +446,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue:
       serializedVersion: 2
       m_Bits: 4294967295
@@ -448,6 +462,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   equipDuration:
@@ -460,6 +475,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0.3
     Variable: {fileID: 0}
   PickDuration:
@@ -472,6 +488,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0.3
     Variable: {fileID: 0}
   EquipMode: {fileID: 11400000, guid: 25a9ab75d9646144eaa77342296c549c, type: 2}
@@ -492,6 +509,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: {fileID: 21300000, guid: eb4effac34aa2aa42aa846ef984faf26, type: 3}
     Variable: {fileID: 0}
   description:
@@ -504,6 +522,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 
     Variable: {fileID: 0}
   rb: {fileID: 206005392963055945}
@@ -517,6 +536,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   DisableCollidersOnEquip:
@@ -529,6 +549,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   DisableCollidersOnHolster:
@@ -541,6 +562,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_colliders:
@@ -559,6 +581,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: Default
       Variable: {fileID: 0}
     active: 1
@@ -582,6 +605,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: Attack
         Variable: {fileID: 0}
       active:
@@ -594,6 +618,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       rate:
@@ -606,6 +631,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       updateRate:
@@ -618,6 +644,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       interrupSelf:
@@ -630,6 +657,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       restartOnConditions:
@@ -642,6 +670,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       primaryHandOnly:
@@ -654,6 +683,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       fastEquip:
@@ -666,6 +696,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       validOnFastWeapons:
@@ -678,6 +709,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       FreeHands: 0
@@ -691,6 +723,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       priority: 1
@@ -732,6 +765,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: Throw
         Variable: {fileID: 0}
       active:
@@ -744,6 +778,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       rate:
@@ -756,6 +791,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0.7
         Variable: {fileID: 0}
       updateRate:
@@ -768,6 +804,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       interrupSelf:
@@ -780,6 +817,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       restartOnConditions:
@@ -792,6 +830,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       primaryHandOnly:
@@ -804,6 +843,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       fastEquip:
@@ -816,6 +856,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 3
         Variable: {fileID: 0}
       validOnFastWeapons:
@@ -828,6 +869,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       FreeHands: -1
@@ -841,11 +883,12 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       priority: 0
       activation: 0
-      ActionID: {fileID: 11400000, guid: 311b0ec919659234bbfd1ff98433bd0c, type: 2}
+      ActionID: {fileID: 11400000, guid: 908a83cad17d25f4fb36ae64a274ba9f, type: 2}
       ConditionsOnOwner:
         conditions: []
         active: 0
@@ -883,6 +926,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: Execute
         Variable: {fileID: 0}
       active:
@@ -895,6 +939,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       rate:
@@ -907,6 +952,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0.7
         Variable: {fileID: 0}
       updateRate:
@@ -919,6 +965,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       interrupSelf:
@@ -931,6 +978,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       restartOnConditions:
@@ -943,6 +991,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       primaryHandOnly:
@@ -955,6 +1004,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       fastEquip:
@@ -967,6 +1017,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       validOnFastWeapons:
@@ -979,6 +1030,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       FreeHands: 0
@@ -992,6 +1044,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       priority: 2
@@ -1059,6 +1112,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: Dual Weilding
       Variable: {fileID: 0}
     active: 0
@@ -1084,6 +1138,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: Dual Attack
         Variable: {fileID: 0}
       active:
@@ -1096,6 +1151,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       rate:
@@ -1108,6 +1164,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       updateRate:
@@ -1120,6 +1177,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       interrupSelf:
@@ -1132,6 +1190,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       restartOnConditions:
@@ -1144,6 +1203,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       primaryHandOnly:
@@ -1156,6 +1216,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       fastEquip:
@@ -1168,6 +1229,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       validOnFastWeapons:
@@ -1180,6 +1242,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       FreeHands: 0
@@ -1193,6 +1256,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       priority: 1
@@ -1235,6 +1299,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: Charge Attack
         Variable: {fileID: 0}
       active:
@@ -1247,6 +1312,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       rate:
@@ -1259,6 +1325,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       updateRate:
@@ -1271,6 +1338,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       interrupSelf:
@@ -1283,6 +1351,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       restartOnConditions:
@@ -1295,6 +1364,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       primaryHandOnly:
@@ -1307,6 +1377,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       fastEquip:
@@ -1319,6 +1390,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       validOnFastWeapons:
@@ -1331,6 +1403,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       FreeHands: -1
@@ -1344,6 +1417,7 @@ MonoBehaviour:
           args: []
           paramSignature: 
           invert: 0
+        UseGlobalInstance: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       priority: 1
@@ -1401,17 +1475,17 @@ MonoBehaviour:
     EditorTab1: 0
     IKProfile: {fileID: 0}
     IKTargets: []
-  SelectedActionSetIndex: 1
+  SelectedActionSetIndex: 0
   EquipReaction:
     reactions:
     - rid: 7038165643870076928
     - rid: 7038165643870076929
     - rid: 7038165643870076930
-    - rid: 1347515491453763656
+    - rid: 3873703996417376364
   UnequipReaction:
     reactions:
     - rid: 7038165643870076931
-    - rid: 1347515491453763655
+    - rid: 3873703996417376365
   FocusTags:
     tags:
     - {fileID: 11400000, guid: f45a3d7e9fbf2074496de5b9b0ab09b0, type: 2}
@@ -1423,7 +1497,8 @@ MonoBehaviour:
     reactions: []
   UnHolsteredReaction:
     reactions: []
-  DisplayMesh: {fileID: 1143715046898842099, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+  DisplayMesh: {fileID: 1143715046898842099, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+    type: 3}
   DisplayTransform: {fileID: 4753298334637215861}
   DisplayScale: {x: 1, y: 1, z: 1}
   OnEquip:
@@ -1434,7 +1509,8 @@ MonoBehaviour:
         m_MethodName: set_enabled
         m_Mode: 6
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: 3041d759c03ef75429f141e4339fd7bf, type: 2}
+          m_ObjectArgument: {fileID: 11400000, guid: 3041d759c03ef75429f141e4339fd7bf,
+            type: 2}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -1506,9 +1582,9 @@ MonoBehaviour:
       m_Calls: []
   debug: 0
   DebugColor: {r: 1, g: 0, b: 0, a: 1}
-  Editor_Tabs1: 1
+  Editor_Tabs1: 3
   ShowWarnings: 1
-  Editor_Tabs2: 3
+  Editor_Tabs2: 0
   Editor_ActionTabs: 0
   references:
     version: 2
@@ -1535,6 +1611,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 14001
           Variable: {fileID: 0}
     - rid: 454648389053186627
@@ -1554,6 +1631,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 4
           Variable: {fileID: 0}
         AbilityStatus: 1
@@ -1567,6 +1645,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         Charge:
@@ -1579,6 +1658,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         Forced: 0
@@ -1598,6 +1678,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         ChargeAnimParam:
@@ -1610,6 +1691,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: Charge
           Variable: {fileID: 0}
         ChargeStat: {fileID: 11400000, guid: 1a287677e29b1424a824f91093a2a4ab, type: 2}
@@ -1644,6 +1726,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: -1
           Variable: {fileID: 0}
         damage:
@@ -1660,6 +1743,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 10
             Variable: {fileID: 0}
           MaxValue:
@@ -1672,6 +1756,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 10
             Variable: {fileID: 0}
           enable:
@@ -1684,6 +1769,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 1
             Variable: {fileID: 0}
           Base: {fileID: 0}
@@ -1704,6 +1790,7 @@ MonoBehaviour:
                 args: []
                 paramSignature: 
                 invert: 0
+              UseGlobalInstance: 0
               ConstantValue: 0
               Variable: {fileID: 0}
             MaxValue:
@@ -1716,6 +1803,7 @@ MonoBehaviour:
                 args: []
                 paramSignature: 
                 invert: 0
+              UseGlobalInstance: 0
               ConstantValue: 0
               Variable: {fileID: 0}
           - op: 0
@@ -1732,6 +1820,7 @@ MonoBehaviour:
                 args: []
                 paramSignature: 
                 invert: 0
+              UseGlobalInstance: 0
               ConstantValue: 30
               Variable: {fileID: 0}
             MaxValue:
@@ -1744,6 +1833,7 @@ MonoBehaviour:
                 args: []
                 paramSignature: 
                 invert: 0
+              UseGlobalInstance: 0
               ConstantValue: 30
               Variable: {fileID: 0}
           - op: 2
@@ -1760,6 +1850,7 @@ MonoBehaviour:
                 args: []
                 paramSignature: 
                 invert: 0
+              UseGlobalInstance: 0
               ConstantValue: 0
               Variable: {fileID: 0}
             MaxValue:
@@ -1772,38 +1863,9 @@ MonoBehaviour:
                 args: []
                 paramSignature: 
                 invert: 0
+              UseGlobalInstance: 0
               ConstantValue: 0
               Variable: {fileID: 0}
-    - rid: 1347515491453763655
-      type: {class: BehaviourReaction, ns: MalbersAnimations.Reactions, asm: MalbersAnimations}
-      data:
-        desc: 
-        Active: 1
-        useLocal: 1
-        localTarget: {fileID: 6358091173220336444}
-        delay: 0
-        useCondition: 0
-        condition:
-          conditions: []
-          active: 0
-        action: 0
-        value: 0
-        time: 0
-    - rid: 1347515491453763656
-      type: {class: BehaviourReaction, ns: MalbersAnimations.Reactions, asm: MalbersAnimations}
-      data:
-        desc: 
-        Active: 1
-        useLocal: 1
-        localTarget: {fileID: 6358091173220336444}
-        delay: 0
-        useCondition: 0
-        condition:
-          conditions: []
-          active: 0
-        action: 0
-        value: 1
-        time: 0
     - rid: 3483016912893378661
       type: {class: ItemProcessorMode, ns: MalbersAnimations.Items, asm: MalbersAnimations}
       data:
@@ -1821,6 +1883,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 4
           Variable: {fileID: 0}
         AbilityStatus: 0
@@ -1834,6 +1897,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0.5
           Variable: {fileID: 0}
         Charge:
@@ -1846,6 +1910,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         Forced: 1
@@ -1867,6 +1932,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         poolInitialSize:
@@ -1879,6 +1945,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 10
           Variable: {fileID: 0}
         poolMaxSize:
@@ -1891,6 +1958,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 50
           Variable: {fileID: 0}
         ProjectileParent:
@@ -1903,6 +1971,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 4514297249007023119}
           Variable: {fileID: 0}
         fireAmount:
@@ -1915,6 +1984,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         AmmoCost:
@@ -1927,6 +1997,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         UseChamber: 0
@@ -1941,6 +2012,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         MinForce:
@@ -1953,6 +2025,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 30
           Variable: {fileID: 0}
         MaxForce:
@@ -1965,6 +2038,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 30
           Variable: {fileID: 0}
         powerStat: {fileID: 0}
@@ -1979,6 +2053,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         spreadDirection:
@@ -1991,6 +2066,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {x: 1, y: 1, z: 1}
           Variable: {fileID: 0}
         spreadEvenly: 0
@@ -2017,6 +2093,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 10
             Variable: {fileID: 0}
           MaxValue:
@@ -2029,6 +2106,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 10
             Variable: {fileID: 0}
           enable:
@@ -2041,6 +2119,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 1
             Variable: {fileID: 0}
           Base: {fileID: 0}
@@ -2051,7 +2130,8 @@ MonoBehaviour:
           m_PersistentCalls:
             m_Calls: []
     - rid: 3483016912893378663
-      type: {class: ItemProcessorGameObjectSetActive, ns: MalbersAnimations.Items, asm: MalbersAnimations}
+      type: {class: ItemProcessorGameObjectSetActive, ns: MalbersAnimations.Items,
+        asm: MalbersAnimations}
       data:
         execute: 1
         Active: 1
@@ -2060,7 +2140,8 @@ MonoBehaviour:
         - ID: {fileID: 5385402498795277007}
           Value: 0
     - rid: 3483016912893378664
-      type: {class: ItemProcessorGameObjectSetActive, ns: MalbersAnimations.Items, asm: MalbersAnimations}
+      type: {class: ItemProcessorGameObjectSetActive, ns: MalbersAnimations.Items,
+        asm: MalbersAnimations}
       data:
         execute: 1
         Active: 1
@@ -2135,6 +2216,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
     - rid: 3483016912893378671
@@ -2153,6 +2235,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         criticalChance:
@@ -2165,6 +2248,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         criticalMult:
@@ -2177,8 +2261,39 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 2
           Variable: {fileID: 0}
+    - rid: 3873703996417376364
+      type: {class: BehaviourReaction, ns: MalbersAnimations.Reactions, asm: MalbersAnimations}
+      data:
+        desc: 
+        Active: 1
+        useLocal: 1
+        localTarget: {fileID: 6358091173220336444}
+        delay: 0
+        useCondition: 0
+        condition:
+          conditions: []
+          active: 0
+        action: 0
+        value: 1
+        time: 0
+    - rid: 3873703996417376365
+      type: {class: BehaviourReaction, ns: MalbersAnimations.Reactions, asm: MalbersAnimations}
+      data:
+        desc: 
+        Active: 1
+        useLocal: 1
+        localTarget: {fileID: 6358091173220336444}
+        delay: 0
+        useCondition: 0
+        condition:
+          conditions: []
+          active: 0
+        action: 0
+        value: 0
+        time: 0
     - rid: 4986561613859389636
       type: {class: ItemProcessorCombo, ns: MalbersAnimations.Items, asm: MalbersAnimations}
       data:
@@ -2198,6 +2313,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
     - rid: 4986561613859389639
@@ -2216,6 +2332,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         criticalChance:
@@ -2228,6 +2345,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 100
           Variable: {fileID: 0}
         criticalMult:
@@ -2240,6 +2358,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 2
           Variable: {fileID: 0}
     - rid: 4986561613859389640
@@ -2363,6 +2482,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         damage:
@@ -2379,6 +2499,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 10
             Variable: {fileID: 0}
           MaxValue:
@@ -2391,6 +2512,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 10
             Variable: {fileID: 0}
           enable:
@@ -2403,6 +2525,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 1
             Variable: {fileID: 0}
           Base: {fileID: 0}
@@ -2423,6 +2546,7 @@ MonoBehaviour:
                 args: []
                 paramSignature: 
                 invert: 0
+              UseGlobalInstance: 0
               ConstantValue: 0
               Variable: {fileID: 0}
             MaxValue:
@@ -2435,6 +2559,7 @@ MonoBehaviour:
                 args: []
                 paramSignature: 
                 invert: 0
+              UseGlobalInstance: 0
               ConstantValue: 0
               Variable: {fileID: 0}
     - rid: 4986561880143954276
@@ -2453,6 +2578,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: -1
           Variable: {fileID: 0}
         damage:
@@ -2469,6 +2595,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 10
             Variable: {fileID: 0}
           MaxValue:
@@ -2481,6 +2608,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 10
             Variable: {fileID: 0}
           enable:
@@ -2493,6 +2621,7 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
+            UseGlobalInstance: 0
             ConstantValue: 1
             Variable: {fileID: 0}
           Base: {fileID: 11400000, guid: 5ed6bad8cf6f1e54bb1af25b3a3608cc, type: 2}
@@ -2516,6 +2645,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         AbilityStatus: 0
@@ -2529,6 +2659,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0.5
           Variable: {fileID: 0}
         Charge:
@@ -2541,6 +2672,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         Forced: 0
@@ -2646,7 +2778,8 @@ MonoBehaviour:
             numberValue: 0
             boolValue: 0
             stringValue: 
-            objectValue: {fileID: 11400000, guid: 71c4ce7059c849c46b3218fe4aecf9fa, type: 2}
+            objectValue: {fileID: 11400000, guid: 71c4ce7059c849c46b3218fe4aecf9fa,
+              type: 2}
             vectorValue: {x: 0, y: 0, z: 0, w: 0}
     - rid: 7038165643870076929
       type: {class: MEventReaction, ns: MalbersAnimations.Reactions, asm: MalbersAnimations}
@@ -2673,6 +2806,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         m_Int:
@@ -2685,6 +2819,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         m_Float:
@@ -2697,6 +2832,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         m_String:
@@ -2709,6 +2845,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 
           Variable: {fileID: 0}
         m_Vector2:
@@ -2721,6 +2858,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {x: 0, y: 0}
           Variable: {fileID: 0}
         m_Vector3:
@@ -2733,6 +2871,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {x: 0, y: 0, z: 0}
           Variable: {fileID: 0}
         m_GameObject:
@@ -2745,6 +2884,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         m_Transform:
@@ -2757,6 +2897,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         m_Sprite:
@@ -2769,6 +2910,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         m_Component: {fileID: 0}
@@ -2807,6 +2949,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         m_Int:
@@ -2819,6 +2962,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         m_Float:
@@ -2831,6 +2975,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         m_String:
@@ -2843,6 +2988,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 
           Variable: {fileID: 0}
         m_Vector2:
@@ -2855,6 +3001,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {x: 0, y: 0}
           Variable: {fileID: 0}
         m_Vector3:
@@ -2867,6 +3014,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {x: 0, y: 0, z: 0}
           Variable: {fileID: 0}
         m_GameObject:
@@ -2879,6 +3027,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         m_Transform:
@@ -2891,6 +3040,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         m_Sprite:
@@ -2903,6 +3053,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         m_Component: {fileID: 0}
@@ -2941,6 +3092,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         m_Int:
@@ -2953,6 +3105,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         m_Float:
@@ -2965,6 +3118,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         m_String:
@@ -2977,6 +3131,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 
           Variable: {fileID: 0}
         m_Vector2:
@@ -2989,6 +3144,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {x: 0, y: 0}
           Variable: {fileID: 0}
         m_Vector3:
@@ -3001,6 +3157,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {x: 0, y: 0, z: 0}
           Variable: {fileID: 0}
         m_GameObject:
@@ -3013,6 +3170,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         m_Transform:
@@ -3025,6 +3183,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         m_Sprite:
@@ -3037,6 +3196,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         m_Component: {fileID: 0}
@@ -3063,6 +3223,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         m_legacyRotation: 0
@@ -3076,6 +3237,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 50
           Variable: {fileID: 0}
         m_legacyTorqueAxis: {x: 0, y: 1, z: 0}
@@ -3091,7 +3253,8 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
-          ConstantValue: {x: 0, y: -4.905, z: 0}
+          UseGlobalInstance: 0
+          ConstantValue: {x: 0, y: 0, z: 0}
           Variable: {fileID: 0}
         m_afterDistance:
           UseConstant: 1
@@ -3103,6 +3266,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         m_launchAngle: 0
@@ -3204,6 +3368,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 25
       Variable: {fileID: 0}
     maxValue:
@@ -3216,6 +3381,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 25
       Variable: {fileID: 0}
     minValue:
@@ -3228,6 +3394,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 20
       Variable: {fileID: 0}
     DisableOnEmpty:
@@ -3240,6 +3407,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     Round:
@@ -3252,6 +3420,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: -1
       Variable: {fileID: 0}
     multiplier:
@@ -3264,6 +3433,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     regenerate:
@@ -3276,6 +3446,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     degenerate:
@@ -3288,6 +3459,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     can_Regenerate:
@@ -3300,6 +3472,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     can_Degenerate:
@@ -3312,6 +3485,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     InvokeEventsOnEnable:
@@ -3324,6 +3498,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     RegenRate:
@@ -3336,6 +3511,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     RegenWaitTime:
@@ -3348,6 +3524,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     DegenWaitTime:
@@ -3360,6 +3537,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     DegenRate:
@@ -3372,6 +3550,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     ImmuneTime:
@@ -3384,6 +3563,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     immune:
@@ -3396,6 +3576,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     resetOnEnable: 0
@@ -3455,6 +3636,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     maxValue:
@@ -3467,6 +3649,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 100
       Variable: {fileID: 0}
     minValue:
@@ -3479,6 +3662,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     DisableOnEmpty:
@@ -3491,6 +3675,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     Round:
@@ -3503,6 +3688,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: -1
       Variable: {fileID: 0}
     multiplier:
@@ -3515,6 +3701,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     regenerate:
@@ -3527,6 +3714,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     degenerate:
@@ -3539,6 +3727,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     can_Regenerate:
@@ -3551,6 +3740,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     can_Degenerate:
@@ -3563,6 +3753,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     InvokeEventsOnEnable:
@@ -3575,6 +3766,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     RegenRate:
@@ -3587,6 +3779,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     RegenWaitTime:
@@ -3599,6 +3792,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     DegenWaitTime:
@@ -3611,6 +3805,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     DegenRate:
@@ -3623,6 +3818,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     ImmuneTime:
@@ -3635,6 +3831,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     immune:
@@ -3647,6 +3844,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     resetOnEnable: 0
@@ -3701,7 +3899,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2082968071444499106}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8931647a38efe134ba2ede3f2c000f93, type: 3}
   m_Name: 
@@ -3742,10 +3940,12 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 104
     Variable: {fileID: 0}
   m_EventSound:
   - name: Swing
+    mode: 0
     volume: 1
     pitch: 1
     active: 1
@@ -3754,6 +3954,7 @@ MonoBehaviour:
     Clips:
     - {fileID: 6418180475301049370, guid: f056bd8f6f26ec14bb2539249b729a79, type: 2}
   _audioSource: {fileID: 1493896417307050827}
+  Voices: 1
   debug: 0
 --- !u!82 &1493896417307050827
 AudioSource:
@@ -3891,51 +4092,63 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4514297249007023119}
     m_Modifications:
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7808745598944374104, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 7808745598944374104, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_Name
       value: OnFocused
       objectReference: {fileID: 0}
-    - target: {fileID: 9181817740155613070, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 9181817740155613070, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: onEnable.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_StringArgument
       value: Dagger
       objectReference: {fileID: 0}
@@ -3946,7 +4159,8 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
 --- !u!4 &5927767160718054807 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+    type: 3}
   m_PrefabInstance: {fileID: 4760882312115746851}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5079395019534415774
@@ -3957,51 +4171,63 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4514297249007023119}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.054
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.5
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_LocalRotation.x
       value: 0.5
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_LocalRotation.y
       value: -0.5
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_LocalRotation.z
       value: 0.5
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 90
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: -90
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: 919132149155446097, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_Name
       value: Throwing_Knife
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+    - target: {fileID: 919132149155446097, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+        type: 3}
       propertyPath: m_Layer
       value: 30
       objectReference: {fileID: 0}
@@ -4012,12 +4238,14 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
 --- !u!4 &4753298334637215861 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+    type: 3}
   m_PrefabInstance: {fileID: 5079395019534415774}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &5385402498795277007 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dd2f84b2c5416164ebf4c0e763ac5a36, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dd2f84b2c5416164ebf4c0e763ac5a36,
+    type: 3}
   m_PrefabInstance: {fileID: 5079395019534415774}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6844469396434403880
@@ -4028,51 +4256,63 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4514297249007023119}
     m_Modifications:
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7808745598944374104, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 7808745598944374104, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_Name
       value: OnFocused
       objectReference: {fileID: 0}
-    - target: {fileID: 7808745598944374104, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+    - target: {fileID: 7808745598944374104, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+        type: 3}
       propertyPath: m_Layer
       value: 30
       objectReference: {fileID: 0}
@@ -4083,11 +4323,13 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
 --- !u!1 &3648562317927919472 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 7808745598944374104, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+  m_CorrespondingSourceObject: {fileID: 7808745598944374104, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+    type: 3}
   m_PrefabInstance: {fileID: 6844469396434403880}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &5669422017188425628 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1175903420998626740, guid: 1c7a0f3efad6ffd4898f40074ea5bcc2,
+    type: 3}
   m_PrefabInstance: {fileID: 6844469396434403880}
   m_PrefabAsset: {fileID: 0}

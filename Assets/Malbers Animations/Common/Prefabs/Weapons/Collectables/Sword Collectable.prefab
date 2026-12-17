@@ -302,6 +302,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0.15
     Variable: {fileID: 0}
   DropDelay:
@@ -314,6 +315,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   coolDown:
@@ -326,6 +328,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Collectable:
@@ -338,6 +341,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_ByAnimation:
@@ -350,6 +354,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_DestroyOnPick:
@@ -362,6 +367,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Amount:
@@ -374,6 +380,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   CanBePickedIf:
@@ -389,6 +396,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ID:
@@ -401,6 +409,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   UseDropRotation: 0
@@ -505,6 +514,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_colliders:
@@ -519,6 +529,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   disableColliders:
@@ -531,6 +542,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   debug: 0

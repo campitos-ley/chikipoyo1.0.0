@@ -36,6 +36,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_float:
@@ -48,6 +49,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_string:
@@ -60,6 +62,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 
     Variable: {fileID: 0}
   m_bool:
@@ -72,6 +75,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_V2:
@@ -84,6 +88,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: {x: 0, y: 0}
     Variable: {fileID: 0}
   m_V3:
@@ -96,6 +101,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: {x: 0, y: 0, z: 0}
     Variable: {fileID: 0}
   m_go:
@@ -108,6 +114,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 0}
   m_transform:
@@ -120,6 +127,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 0}
   m_Sprite: {fileID: 0}

@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 6:05pm
+// Last Change: 12/7/2026 10:15pm
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -110,28 +110,7 @@ namespace MalbersAnimations
         // ─── Project window (right-click a .controller asset) ──────────────────────
         private const string AssetMenu = "Assets/Malbers Animations/";
 
-        /// <summary> Drops down the selected controller's layer list so one can be copied. </summary>
-        [MenuItem(AssetMenu + "Copy Animator Layer", false, 1100)]
-        private static void CopyLayerFromAsset()
-        {
-            if (Selection.activeObject is not AnimatorController ctrl) return;
-
-            var menu = new GenericMenu();
-            var layers = ctrl.layers;
-
-            for (int i = 0; i < layers.Length; i++)
-            {
-                int index = i;
-                menu.AddItem(new GUIContent($"{i} - {Safe(layers[i].name)}"), false,
-                    () => AnimatorLayerClipboard.Copy(ctrl, index));
-            }
-            menu.ShowAsContext();
-        }
-
-        /// <summary> Enables Copy Animator Layer only for a selected controller that actually has layers. </summary>
-        [MenuItem(AssetMenu + "Copy Animator Layer", true)]
-        private static bool CopyLayerFromAssetValidate()
-            => Selection.activeObject is AnimatorController c && c.layers.Length > 0;
+        // "Copy Animator Layer/<layer>" is a per-selection sub-menu built by AnimatorAssetDynamicMenu
 
         /// <summary> Pastes the clipboard layer into the selected controller asset as a new layer. </summary>
         [MenuItem(AssetMenu + "Paste Animator Layer", false, 1101)]
@@ -153,13 +132,22 @@ namespace MalbersAnimations
     // ═════════════════════════════════════════════════════════════════════════════
 
     /// <summary> Deep-copies one layer — states, sub-state machines, blend trees, behaviours and every transition. </summary>
-    internal class AnimatorLayerCopy
+    internal partial class AnimatorLayerCopy
     {
         private readonly Dictionary<AnimatorState, AnimatorState> _stateMap = new();
         private readonly Dictionary<AnimatorStateMachine, AnimatorStateMachine> _smMap = new();
         private readonly List<string> _log = new();
         private AnimatorController _dest;
         private int _tState, _tAny, _tEntry, _tSM;
+
+        /// <summary> Parameter names referenced by everything copied so far (conditions, blend trees, state parameters). </summary>
+        private readonly HashSet<string> _usedParams = new();
+
+        /// <summary> Destination states outside the copied subtree, by name — fallback for transitions that leave it (null = no fallback). </summary>
+        private Dictionary<string, AnimatorState> _destStatesByName;
+
+        /// <summary> Destination sub-state machines outside the copied subtree, by name — fallback for transitions that leave it. </summary>
+        private Dictionary<string, AnimatorStateMachine> _destSMsByName;
 
         // ─── Entry point ──────────────────────────────────────────────────────────
         /// <summary> Appends the source layer to dest as a new layer, suffixing the name when it is already taken. </summary>
@@ -279,6 +267,14 @@ namespace MalbersAnimations
             dst.anyStatePosition = src.anyStatePosition;
             dst.entryPosition = src.entryPosition;
             dst.exitPosition = src.exitPosition;
+            dst.parentStateMachinePosition = src.parentStateMachinePosition;
+
+            // State machine behaviours
+            foreach (var b in src.behaviours)
+            {
+                var copy = dst.AddStateMachineBehaviour(b.GetType());
+                if (copy != null) EditorUtility.CopySerialized(b, copy);
+            }
 
             // Sub-state machines (depth-first)
             foreach (var child in src.stateMachines)
@@ -304,8 +300,15 @@ namespace MalbersAnimations
                 dstS.mirrorParameterActive = s.mirrorParameterActive;
                 dstS.iKOnFeet = s.iKOnFeet;
                 dstS.writeDefaultValues = s.writeDefaultValues;
+                dstS.timeParameter = s.timeParameter;
+                dstS.timeParameterActive = s.timeParameterActive;
                 dstS.tag = s.tag;
                 dstS.motion = CopyMotion(s.motion);
+
+                if (s.speedParameterActive) UseParam(s.speedParameter);
+                if (s.cycleOffsetParameterActive) UseParam(s.cycleOffsetParameter);
+                if (s.mirrorParameterActive) UseParam(s.mirrorParameter);
+                if (s.timeParameterActive) UseParam(s.timeParameter);
 
                 foreach (var b in s.behaviours)
                 {
@@ -315,6 +318,16 @@ namespace MalbersAnimations
 
                 _stateMap[s] = dstS;
             }
+
+            // AddState makes the first state the default — restore the source's own default
+            if (src.defaultState != null && _stateMap.TryGetValue(src.defaultState, out var def))
+                dst.defaultState = def;
+        }
+
+        /// <summary> Records a parameter name as used by the copied content. </summary>
+        private void UseParam(string name)
+        {
+            if (!string.IsNullOrEmpty(name)) _usedParams.Add(name);
         }
 
         // ─── Motion / Blend Tree ──────────────────────────────────────────────────
@@ -337,10 +350,14 @@ namespace MalbersAnimations
                 blendParameterY = src.blendParameterY,
                 minThreshold = src.minThreshold,
                 maxThreshold = src.maxThreshold,
-                useAutomaticThresholds = src.useAutomaticThresholds
+                useAutomaticThresholds = src.useAutomaticThresholds,
+                hideFlags = HideFlags.HideInHierarchy            // like Unity's own blend trees: not listed under the controller asset
             };
 
             AssetDatabase.AddObjectToAsset(dst, _dest);
+
+            UseParam(src.blendParameter);
+            if (src.blendType != BlendTreeType.Simple1D && src.blendType != BlendTreeType.Direct) UseParam(src.blendParameterY);
 
             var srcChildren = src.children;
             var dstChildren = new ChildMotion[srcChildren.Length];
@@ -348,6 +365,7 @@ namespace MalbersAnimations
             {
                 dstChildren[i] = srcChildren[i];
                 dstChildren[i].motion = CopyMotion(srcChildren[i].motion);
+                if (src.blendType == BlendTreeType.Direct) UseParam(srcChildren[i].directBlendParameter);
             }
             dst.children = dstChildren;
             return dst;
@@ -432,6 +450,7 @@ namespace MalbersAnimations
             if (t.isExit) return dst.AddExitTransition();
             if (t.destinationState != null && _stateMap.TryGetValue(t.destinationState, out var ds)) return dst.AddTransition(ds);
             if (t.destinationStateMachine != null && _smMap.TryGetValue(t.destinationStateMachine, out var dsm)) return dst.AddTransition(dsm);
+            if (TryByName(t, out ds, out dsm)) return ds != null ? dst.AddTransition(ds) : dst.AddTransition(dsm);
             return null;
         }
 
@@ -440,6 +459,7 @@ namespace MalbersAnimations
         {
             if (t.destinationState != null && _stateMap.TryGetValue(t.destinationState, out var ds)) return dstSM.AddAnyStateTransition(ds);
             if (t.destinationStateMachine != null && _smMap.TryGetValue(t.destinationStateMachine, out var dsm)) return dstSM.AddAnyStateTransition(dsm);
+            if (TryByName(t, out ds, out dsm)) return ds != null ? dstSM.AddAnyStateTransition(ds) : dstSM.AddAnyStateTransition(dsm);
             return null;
         }
 
@@ -448,6 +468,7 @@ namespace MalbersAnimations
         {
             if (t.destinationState != null && _stateMap.TryGetValue(t.destinationState, out var ds)) return dstSM.AddEntryTransition(ds);
             if (t.destinationStateMachine != null && _smMap.TryGetValue(t.destinationStateMachine, out var dsm)) return dstSM.AddEntryTransition(dsm);
+            if (TryByName(t, out ds, out dsm)) return ds != null ? dstSM.AddEntryTransition(ds) : dstSM.AddEntryTransition(dsm);
             return null;
         }
 
@@ -459,12 +480,27 @@ namespace MalbersAnimations
             if (t.isExit) return dstParent.AddStateMachineExitTransition(dstSrc);
             if (t.destinationState != null && _stateMap.TryGetValue(t.destinationState, out var ds)) return dstParent.AddStateMachineTransition(dstSrc, ds);
             if (t.destinationStateMachine != null && _smMap.TryGetValue(t.destinationStateMachine, out var dsm)) return dstParent.AddStateMachineTransition(dstSrc, dsm);
+            if (TryByName(t, out ds, out dsm)) return ds != null ? dstParent.AddStateMachineTransition(dstSrc, ds) : dstParent.AddStateMachineTransition(dstSrc, dsm);
             return null;
+        }
+
+        /// <summary> Finds a same-named destination state / sub-SM for a transition that leaves the copied subtree. </summary>
+        private bool TryByName(AnimatorTransitionBase t, out AnimatorState ds, out AnimatorStateMachine dsm)
+        {
+            ds = null; dsm = null;
+            if (_destStatesByName == null) return false;
+
+            if (t.destinationState != null && _destStatesByName.TryGetValue(t.destinationState.name, out ds))
+                _log.Add($"   ↪ '{t.destinationState.name}' is outside the copied Sub-SM – linked to the destination state with the same name.");
+            else if (t.destinationStateMachine != null && _destSMsByName.TryGetValue(t.destinationStateMachine.name, out dsm))
+                _log.Add($"   ↪ '[SM] {t.destinationStateMachine.name}' is outside the copied Sub-SM – linked to the destination Sub-SM with the same name.");
+
+            return ds != null || dsm != null;
         }
 
         // ─── Transition settings ──────────────────────────────────────────────────
         /// <summary> Copies exit time, duration and interruption settings, then the shared transition data. </summary>
-        private static void ApplyStateTrans(AnimatorStateTransition src, AnimatorStateTransition dst)
+        private void ApplyStateTrans(AnimatorStateTransition src, AnimatorStateTransition dst)
         {
             dst.hasExitTime = src.hasExitTime;
             dst.exitTime = src.exitTime;
@@ -478,7 +514,7 @@ namespace MalbersAnimations
         }
 
         /// <summary> Copies name, solo, mute and conditions shared by every transition type. </summary>
-        private static void ApplyBaseTrans(AnimatorTransitionBase src, AnimatorTransitionBase dst)
+        private void ApplyBaseTrans(AnimatorTransitionBase src, AnimatorTransitionBase dst)
         {
             dst.name = src.name;
             dst.solo = src.solo;
@@ -486,6 +522,7 @@ namespace MalbersAnimations
             var conds = new AnimatorCondition[src.conditions.Length];
             Array.Copy(src.conditions, conds, conds.Length);
             dst.conditions = conds;
+            foreach (var c in conds) UseParam(c.parameter);
         }
 
         // ─── Log helpers ──────────────────────────────────────────────────────────

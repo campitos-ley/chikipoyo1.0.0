@@ -1,4 +1,4 @@
-﻿// Last Change: 9/18/2026 11:00am
+﻿// Last Change: 12/6/2026 10:43am
 using UnityEngine;
 
 #if UNITY_EDITOR
@@ -55,6 +55,34 @@ namespace MalbersAnimations.Scriptables
 
         /// <summary>Member getter used when [UseMember] is enabled (target object + field/property/method).</summary>
         public MemberGetter Member = new();
+
+        /// <summary>Use Global Instance: read the Global var the first time, then keep a private copy (writes never reach the Global)</summary>
+        public bool UseGlobalInstance = false;
+
+        // MWC — Use Global is a shared LIVE value: every reference on the same var reads and writes it.
+        // Use Global Instance copies the var into this reference on the first read and acts like Local afterwards.
+        // The copy is runtime only (never saved); ReadGlobalInstance / WriteGlobalInstance sync it on demand.
+        // SetLocal gives the same private copy to a plain Global reference for one write, from code
+        /// <summary>True while this reference holds its own runtime copy instead of reading the Global variable (never saved)</summary>
+        [System.NonSerialized] protected bool m_LocalOverride;
+
+        /// <summary>True while this reference holds its own runtime copy (Global Instance after the first read, or a SetLocal write)</summary>
+        public bool IsOverridden => m_LocalOverride;
+
+        /// <summary>Drops the runtime copy: a Global reads the variable again, a Global Instance re-reads it on the next access</summary>
+        public void ClearOverride() => m_LocalOverride = false;
+
+        /// <summary>True when this reference is in Use Global Instance mode with a Global variable assigned</summary>
+        protected bool IsInstance(bool hasVariable) => UseGlobalInstance && !UseConstant && !UseMember && hasVariable;
+
+        /// <summary>Independent copy of this reference (binding, constant and runtime override) for per-instance clones</summary>
+        public T Copy<T>() where T : ReferenceVar => (T)MemberwiseClone();
+
+        /// <summary>True when local writes go to the runtime override: a Global variable is assigned or an override is already active</summary>
+        protected bool WritesOverride(bool hasVariable) => m_LocalOverride || (!UseConstant && hasVariable);
+
+        /// <summary>True when a Value write must go to the runtime copy (Global Instance, or a copy already made)</summary>
+        protected bool WritesInstance(bool hasVariable) => m_LocalOverride || IsInstance(hasVariable);
 
 #if UNITY_EDITOR
         //MWC — a write inside Update would otherwise log every frame, and a log call is far more expensive

@@ -1,3 +1,4 @@
+// Last Change: 11/11/2026 10:45am
 #if !UNITY_6000_0_OR_NEWER
 using PhysicsMaterial = UnityEngine.PhysicMaterial;
 #endif
@@ -76,6 +77,8 @@ namespace MalbersAnimations.Controller
             CacheComponents();
             SetDefaultMainColliderValues();
 
+
+            if (Stances == null) return;
 
             foreach (var stance in Stances)
             {
@@ -201,7 +204,7 @@ namespace MalbersAnimations.Controller
             SetModesListeners(listener, "Set Attack1", "Attack1");
             SetModesListeners(listener, "Set Attack2", "Attack2");
             SetModesListeners(listener, "Set Action", "Action");
-            SetModesListeners(listener, "Set Set Damage", "Damage");
+            SetModesListeners(listener, "Set Damage", "Damage"); //It was "Set Set Damage": that Event does not exist, so the row was added with no Event
 
             /************************/
 
@@ -389,7 +392,7 @@ namespace MalbersAnimations.Controller
                                 GUILayout.Label(MLabel($"Free Move [{(FreeMovement ? "●" : "  ")}]"));
 
                             using (new GUILayout.VerticalScope(EditorStyles.helpBox))
-                                GUILayout.Label(MLabel($"Strafe [{(Sprint ? "●" : "  ")}]"));
+                                GUILayout.Label(MLabel($"Strafe [{(Strafe ? "●" : "  ")}]"));
 
                             using (new GUILayout.VerticalScope(EditorStyles.helpBox))
                                 GUILayout.Label(MLabel($"Additive Pos[{(UseAdditivePos ? "●" : "  ")}]"));
@@ -493,19 +496,19 @@ namespace MalbersAnimations.Controller
             if (MainCollider != null)
             {
                 //Draw the Capsule Collider on Stances
-                if (Editor_Tabs1 == 3 && SelectedStance >= 0)
+                if (Editor_Tabs1 == 3 && Stances != null && SelectedStance >= 0 && SelectedStance < Stances.Count)
                 {
                     var currentStance = Stances[SelectedStance];
-                    if (currentStance.OverrideCapsule)
+                    if (currentStance != null && currentStance.OverrideCapsule)
                         DrawOverrideCapsule(currentStance.newCapsule, StanceCapsuleColor, sc);
                 }
 
 
                 //Draw the Capsule collider on States
-                if (Editor_Tabs1 == 1)
+                if (Editor_Tabs1 == 1 && SelectedState >= 0 && SelectedState < states.Count)
                 {
                     var currentSate = states[SelectedState];
-                    if (currentSate.OverrideCapsule)
+                    if (currentSate != null && currentSate.OverrideCapsule)
                         DrawOverrideCapsule(currentSate.newCapsule, StateCapsuleColor, sc);
                 }
 

@@ -158,6 +158,8 @@ Material:
     - _AlphaSrcBlend: 1
     - _AlphaToMask: 1
     - _Alpha_Theshold: 0.368
+    - _Ambient_Light: 0.7
+    - _Ambient_Sheen: 1.2
     - _AnisoNormalPower: 0.5
     - _Aniso_X: 20.76
     - _Aniso_Y: 0.095
@@ -178,6 +180,7 @@ Material:
     - _BUILTIN_ZTest: 4
     - _BUILTIN_ZWrite: 1
     - _BUILTIN_ZWriteControl: 0
+    - _Backlight: 1
     - _Blend: 0
     - _BlendMode: 0
     - _BlendModePreserveSpecular: 1
@@ -189,6 +192,7 @@ Material:
     - _CullModeForward: 2
     - _Cutoff: 0.5
     - _DepthOffsetEnable: 0
+    - _Depth_Shadow: 0.4
     - _DetailNormalMapScale: 1
     - _DoubleSidedEnable: 0
     - _DoubleSidedGIMode: 0
@@ -204,6 +208,7 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.604
     - _GlossyReflections: 1
+    - _Highlight_Shift: 0.04
     - _IDPower: 1.91
     - _ID_Power: 0.27
     - _MaterialID: 1
@@ -229,9 +234,15 @@ Material:
     - _RenderQueueType: 1
     - _RequireSplitLighting: 0
     - _Root_Power: 2
+    - _Root_Shadow: 0.5
+    - _Root_Tip_Position: 0.5
+    - _Root_Tip_Softness: 1
     - _Rough: 0.5
+    - _Scatter: 0.3
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
+    - _Secondary_Highlight: 1
+    - _Shift_Jitter: 0.12
     - _SmoothMult: 0
     - _SmoothnessTextureChannel: 0
     - _SpecularAdditive: 0.1
@@ -287,7 +298,7 @@ Material:
     - _Root: {r: 0, g: 0, b: 0, a: 0}
     - _RootColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecularTint: {r: 0.2830189, g: 0.2830189, b: 0.2830189, a: 1}
-    - _Specular_Color: {r: 0.15471691, g: 0.15471691, b: 0.15471691, a: 0}
+    - _Specular_Color: {r: 0.3, g: 0.3, b: 0.3, a: 0}
     - _TillingOffset: {r: 1, g: 1, b: 0, a: 0}
     - _Tint: {r: 0.1981132, g: 0.18596475, b: 0.18596475, a: 1}
     - _Tip: {r: 0.21509439, g: 0.21509439, b: 0.21509439, a: 0}

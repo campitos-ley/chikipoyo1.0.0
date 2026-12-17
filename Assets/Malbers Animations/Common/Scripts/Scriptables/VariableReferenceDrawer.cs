@@ -1,4 +1,4 @@
-// Last Change: 9/20/2026 12:05pm
+// Last Change: 12/6/2026 10:43am
 #if UNITY_EDITOR
 using System;
 using UnityEditor;
@@ -9,11 +9,6 @@ namespace MalbersAnimations.Scriptables
     [CustomPropertyDrawer(typeof(ReferenceVar), true)]
     public class VariableReferenceDrawer : PropertyDrawer
     {
-        /// <summary>  Options to display in the popup to select constant or variable. </summary>
-        private static readonly string[] popupOptions = { "Use Local", "Use Global" };
-
-        //MWC — third mode: read the value from a member on another component/object (read-only)
-        private static readonly string[] popupOptionsMember = { "Use Local", "Use Global", "Use Reference" };
 
         //MWC — width of the [!] invert toggle shown on bool references in member mode
         private const float INVERT_W = 22f;
@@ -43,11 +38,34 @@ namespace MalbersAnimations.Scriptables
             var useConstant = property.FindPropertyRelative("UseConstant");
             var useMember = property.FindPropertyRelative("UseMember");
             bool memberSupported = valueType != null && FilterFor(valueType) != null && useMember != null;
-            DrawModePopup(fieldRect, useConstant, useMember, memberSupported, out _);
+            DrawModePopup(fieldRect, property, useConstant, useMember, memberSupported, out _);
+        }
+
+        /// <summary>Mode names in popup order: 0 Local, 1 Global, 2 Global Instance, 3 Reference</summary>
+        private static readonly string[] s_ModeNames = { "Use Local", "Use Global", "Use Global Instance", "Use Reference" };
+
+        /// <summary>Cached popup option lists, keyed by [instance supported, member supported]</summary>
+        private static readonly string[][] s_ModeOptions = new string[4][];
+        /// <summary>Mode index (0..3) of each popup entry, parallel to s_ModeOptions</summary>
+        private static readonly int[][] s_ModeMap = new int[4][];
+
+        /// <summary>Popup entries and their mode index for a reference; Global Instance and Reference only when the type supports them</summary>
+        private static (string[] options, int[] map) ModeOptions(bool instanceSupported, bool memberSupported)
+        {
+            int key = (instanceSupported ? 1 : 0) | (memberSupported ? 2 : 0);
+            if (s_ModeOptions[key] == null)
+            {
+                var map = new System.Collections.Generic.List<int> { 0, 1 };
+                if (instanceSupported) map.Add(2);
+                if (memberSupported) map.Add(3);
+                s_ModeMap[key] = map.ToArray();
+                s_ModeOptions[key] = map.ConvertAll(i => s_ModeNames[i]).ToArray();
+            }
+            return (s_ModeOptions[key], s_ModeMap[key]);
         }
 
         /// <summary>Draws the mode popup 20px left of [fieldRect] and applies the pick; returns true while the reference is in Member (Use Reference) mode</summary>
-        private static bool DrawModePopup(Rect fieldRect, SerializedProperty useConstant, SerializedProperty useMember, bool memberSupported, out Rect buttonRect)
+        private static bool DrawModePopup(Rect fieldRect, SerializedProperty property, SerializedProperty useConstant, SerializedProperty useMember, bool memberSupported, out Rect buttonRect)
         {
             buttonRect = new Rect(fieldRect);
             buttonRect.yMin += PopupStyle.margin.top;
@@ -57,16 +75,24 @@ namespace MalbersAnimations.Scriptables
 
             //CustomPatch: Ensures multi-object selection properly propagates changes without losing data (useConstant was resetting when multi-selecting objects).
             //MWC — popup maps 0:Local 1:Global 2:Reference (2 only when the type supports it)
+            //MWC — Global Instance: read the Global once, then act like Local. Audio clip lists are read-only, so they have no Instance mode
+            var useInstance = property.FindPropertyRelative("UseGlobalInstance");
+            bool instanceSupported = useInstance != null && property.type != "AudioClipReference";
+            var (options, map) = ModeOptions(instanceSupported, memberSupported);
+
             bool memberMode = memberSupported && useMember.boolValue;
-            int currentIndex = memberMode ? 2 : (useConstant.boolValue ? 0 : 1);
+            int mode = memberMode ? 3 : useConstant.boolValue ? 0 : (instanceSupported && useInstance.boolValue ? 2 : 1);
+            int currentIndex = Mathf.Max(0, Array.IndexOf(map, mode));
 
             EditorGUI.BeginChangeCheck();
-            int result = EditorGUI.Popup(buttonRect, currentIndex, memberSupported ? popupOptionsMember : popupOptions, PopupStyle);
+            int result = EditorGUI.Popup(buttonRect, currentIndex, options, PopupStyle);
             if (EditorGUI.EndChangeCheck())
             {
-                useConstant.boolValue = (result == 0);
-                if (useMember != null) useMember.boolValue = (result == 2);
-                memberMode = memberSupported && result == 2;
+                mode = map[result];
+                useConstant.boolValue = mode == 0;
+                if (useMember != null) useMember.boolValue = mode == 3;
+                if (useInstance != null) useInstance.boolValue = mode == 2;
+                memberMode = memberSupported && mode == 3;
             }
             return memberMode;
         }
@@ -109,7 +135,7 @@ namespace MalbersAnimations.Scriptables
                 EditorGUI.indentLevel = 0;
 
                 //Mode popup hangs 20px left of the field; shared with drawers that paint the constant themselves
-                bool memberMode = DrawModePopup(position, useConstant, useMember, memberSupported, out Rect buttonRect);
+                bool memberMode = DrawModePopup(position, property, useConstant, useMember, memberSupported, out Rect buttonRect);
                 position.xMin = buttonRect.xMax;
 
                 if (memberMode)

@@ -4,6 +4,7 @@
 TagManager:
   serializedVersion: 3
   tags:
+  - NoCameraCollision
   - Animal
   - Fly
   - Climb
@@ -19,7 +20,7 @@ TagManager:
   - UI
   - 
   - 
-  - 
+  - Player
   - 
   - 
   - 
@@ -54,6 +55,6 @@ TagManager:
   - Light Layer 3
   - Light Layer 4
   - Light Layer 5
-  - Light Layer 6
-  - Light Layer 7
+  - FlashlightGeometry
+  - NoSCGIContribution
   m_MigratedRenderPipelines: []

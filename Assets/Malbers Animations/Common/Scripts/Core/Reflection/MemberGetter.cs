@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 6:05pm
+// Last Change: 11/23/2026 5:57pm
 using System;
 using System.Reflection;
 using UnityEngine;
@@ -17,6 +17,9 @@ namespace MalbersAnimations
 {
     /// <summary>Reads a value from a member (field / property / value-returning method) on a directly referenced Object.</summary>
     [Serializable]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Constant helpers only
+#endif
     public class MemberGetter : ISerializationCallbackReceiver
     {
         /// <summary>Component, ScriptableObject or asset the member is read from.</summary>

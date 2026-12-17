@@ -1,0 +1,70 @@
+using MalbersAnimations;   // Stats, StatID, IMStat
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace MyGame
+{
+    /// <summary>
+    /// Binds a UI Slider to ONE character's Stat without global MEvents, so an enemy or a second player
+    /// can never move this bar. Call Bind(...) when the character spawns or respawns as a new instance
+    /// (E.g. from MRespawner.OnRespawned, which passes the new GameObject).
+    /// </summary>
+    public class StatBarBinder : MonoBehaviour
+    {
+        [Tooltip("Stats component of the character to show. Can be set at runtime with Bind()")]
+        public Stats stats;
+
+        [Tooltip("Stat to show (E.g. Health)")]
+        public StatID stat;
+
+        [Tooltip("Slider driven by the normalized value (0-1)")]
+        public Slider slider;
+
+        private IMStat bound;   //Stat_Get returns the IMStat interface, not the Stat class
+
+        private void OnEnable() => Bind(stats);
+        private void OnDisable() => Unbind();
+
+        /// <summary>Bind to the Stats found on, above or below a character GameObject (UnityEvent friendly)</summary>
+        public void Bind(GameObject character)
+        {
+            if (character == null) { Bind((Stats)null); return; }
+
+            var found = character.GetComponentInParent<Stats>();
+            if (found == null) found = character.GetComponentInChildren<Stats>(true);
+            Bind(found);
+        }
+
+        /// <summary>Bind to a Stats component. Null unbinds</summary>
+        public void Bind(Stats newStats)
+        {
+            Unbind();
+            stats = newStats;
+
+            if (stats == null || stat == null || slider == null) return;
+
+            bound = stats.Stat_Get(stat); //Initializes the Stats dictionary if its Awake has not run yet
+
+            if (bound == null)
+            {
+                Debug.LogWarning($"[{name}] {stats.name} has no [{stat.name}] Stat", this);
+                return;
+            }
+
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.value = bound.NormalizedValue;
+
+            //Raised on every Value change and when the Max Value changes
+            bound.OnValueChangeNormalized.AddListener(OnNormalizedChanged);
+        }
+
+        public void Unbind()
+        {
+            if (bound != null) bound.OnValueChangeNormalized.RemoveListener(OnNormalizedChanged);
+            bound = null;
+        }
+
+        private void OnNormalizedChanged(float normalized) => slider.value = normalized;
+    }
+}

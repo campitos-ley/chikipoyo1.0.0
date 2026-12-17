@@ -1,4 +1,4 @@
-﻿// Last Change: 10/21/2026 1:58pm
+﻿// Last Change: 12/12/2026 12:20pm
 #if !UNITY_6000_0_OR_NEWER
 using PhysicsMaterial = UnityEngine.PhysicMaterial;
 #endif
@@ -87,9 +87,11 @@ namespace MalbersAnimations.Controller
         public float SprintClimbRayLength = 2f;
 
 
-        [Tooltip("LedgeGrab will be set automatic if any of these state are playing")]
-        public List<StateID> automaticByState = new();
-        public bool Automatic_By_State { get; private set; }
+        /// <summary>Legacy list. Moved to the State's [Auto Activate From State] list on load</summary>
+        [HideInInspector] public List<StateID> automaticByState = new();
+
+        /// <summary>The Active State (and Stance) allows the automatic Climb. Uses the State's Auto Activate From State/Stance lists</summary>
+        public bool Automatic_By_State => AutoActivate;
         [Tooltip("Changes the Ray Lenght depending the current active state")]
         public List<ClimbRayOverride> ClimbRayLengthOverride = new();
 
@@ -122,6 +124,10 @@ namespace MalbersAnimations.Controller
 
         [Tooltip("Transform Created to Store the Hit Position of the Climb Rays. Use it to show UI When a WAll ")]
         public string HitTransform = "ClimbHit";
+
+        [Tooltip("Update the Climb Hit Transform (for UI) while the State waits for its Input (not automatic).\n" +
+            "It casts the Climb rays every Try cycle, only on characters with an Input Source (Players)")]
+        public BoolReference UpdateHitTransformUI = new(true);
 
 
         [Header("Ledge Detection (Exit Status: Climb Ledge)")]
@@ -157,6 +163,38 @@ namespace MalbersAnimations.Controller
         public int ClimbDown = 3;
         [Tooltip("When the Exit Condition Climb Down to the Ground executed. The State Exit Status will change to this value")]
         public int ClimbExitSlope = 4;
+
+        [Header("Enter From Top (Enter Status: Top Enter Status)")]
+        [Tooltip("While grounded on top of a cliff, finds the climbable wall under the edge in front of the character. The climb starts only with the Enter [Input] of the State, never automatically.\nRequires an Enter animation that turns and lowers the character onto the wall")]
+        public bool EnterFromTop = false;
+
+        [Tooltip("Animation Tag of the Enter From Top animation. Add it to the Tag Modifiers too (Root Motion, Persistent, Lock Input)")]
+        [Hide("EnterFromTop", false)]
+        public string TopEnterTag = "ClimbTop";
+
+        [Tooltip("State Enter Status sent to the Animator to play the Enter From Top animation")]
+        [Hide("EnterFromTop", false)]
+        public int TopEnterStatus = 6;
+
+        [Tooltip("Distance in front of the character where the ground must end (the cliff edge is closer than this)")]
+        [Hide("EnterFromTop", false)]
+        [Min(0.01f)] public float TopEdgeDistance = 0.6f;
+
+        [Tooltip("Minimum free drop after the edge. Shorter drops are ignored")]
+        [Hide("EnterFromTop", false)]
+        [Min(0.01f)] public float TopDropHeight = 1.8f;
+
+        [Tooltip("Height the character root ends below the cliff edge, when the Enter From Top animation finishes")]
+        [Hide("EnterFromTop", false)]
+        [Min(0.01f)] public float TopEnterDrop = 1.7f;
+
+        [Tooltip("Maximum angle between the character Forward direction and the wall, to enter from the top")]
+        [Hide("EnterFromTop", false)]
+        [Range(0, 90)] public float TopMaxAngle = 45f;
+
+        [Tooltip("Normalized time range of the Enter From Top animation used to blend the character to its exact position and rotation on the wall")]
+        [Hide("EnterFromTop", false)]
+        [MinMaxRange(0, 1)] public RangedFloat TopAlignRange = new(0.6f, 0.95f);
 
         public float RayRadius => m_rayRadius * animal.ScaleFactor;
 
@@ -230,12 +268,6 @@ namespace MalbersAnimations.Controller
         {
             if (newState == ID) return; //Do nothing if we are on the same state
 
-
-            //Automatic By State!
-            Automatic_By_State = false;
-            if (automaticByState.Count > 0)
-                Automatic_By_State = automaticByState.Contains(newState);
-
             if (ClimbRayLengthOverride.Count > 0)
             {
                 CurrentRayLength = ClimbRayLength;
@@ -256,6 +288,8 @@ namespace MalbersAnimations.Controller
             //DefaultCameraInput = animal.UseCameraInput; //Store the Animal Current CameraInput
             base.AwakeState();
 
+            MigrateAutoActivate(automaticByState); //Old assets: the legacy Automatic By State list becomes the Auto Activate From State list
+
             CurrentRayLength = ClimbRayLength;
             CurrentRayLengthSprint = SprintClimbRayLength;
 
@@ -272,6 +306,9 @@ namespace MalbersAnimations.Controller
             LedgeHash = Animator.StringToHash(LedgeTag);
 
             EnableHitTransform(false);
+
+            TopEnterTagHash = Animator.StringToHash(TopEnterTag);
+            EnteringFromTop = false;
         }
 
         public override void StatebyInput()
@@ -279,9 +316,18 @@ namespace MalbersAnimations.Controller
             ValidWall = null; //Reset Valid Wall Always when the state uses Input
 
             // Debug.Log($"StatebyInput InputValue {InputValue} ExitInputValue{ExitInputValue} {CheckClimbRay()}");
-            if (InputValue && CheckClimbRay())
+            if (!InputValue) return;
+
+            if (CheckClimbRay())
             {
                 Activate();
+            }
+            else if (EnterFromTop && CheckTopEdge()) //No wall in front: try the wall under the cliff edge with the same Input
+            {
+                EnteringFromTop = true;
+                Activate(TopEnterStatus);
+
+                if (!IsActiveState) EnteringFromTop = false; //The activation was queued or rejected
             }
         }
 
@@ -295,6 +341,8 @@ namespace MalbersAnimations.Controller
 
         public override void Activate()
         {
+            if (EnteringFromTop) { ActivateFromTop(); return; }
+
             FoundTargetPos = false;
 
             TargetPosition =
@@ -328,13 +376,183 @@ namespace MalbersAnimations.Controller
             //every Try cycle even when [automatic] was off and no automatic state was playing
             if (animal.MovementDetected && animal.VerticalSmooth > 0.9f && automatic.Value || Automatic_By_State)
             {
-                ValidWall = CheckClimbRay();
+                //The Top Edge check owns the Hit Transform when the front wall is missing. Do not hide it here, it would blink every frame
+                ValidWall = CheckClimbRay(!EnterFromTop);
 
-                return (ValidWall != null);
+                if (ValidWall != null) return true;
+            }
+
+            //Only updates the Hit Transform (UI) while waiting for the Input. Characters without an Input Source (AI) skip it
+            if (UpdateHitTransformUI.Value && !string.IsNullOrEmpty(Input) && !animal.InputSource.IsUnityRefNull())
+            {
+                //Front wall first (it shows the Hit Transform when found). Then the wall under a cliff edge
+                if (CheckClimbRay(false) == null)
+                {
+                    if (EnterFromTop) CheckTopEdge();
+                    else EnableHitTransform(false);
+                }
             }
 
             return false;
         }
+
+        /// <summary> Activates the state from the top of the cliff, skipping the forward wall check </summary>
+        private void ActivateFromTop()
+        {
+            FoundTargetPos = true; //The forward rays must not change the Target Position
+            StartPosition = animal.Position;
+            TargetPosition = TopTargetPosition;
+            AverageNormal = TopNormal;
+            ValidWall = TopWall;
+            TopAlignWeight = 0;
+            HoldLedgeExit = true; //The ledge is right above the character: it cannot exit until the Forward Input is released
+
+            base.Activate();
+
+            if (!IsActiveState) return; //The activation was queued or rejected
+
+            animal.UseCameraInput = false;       //Climb cannot use Camera Input
+
+            if (DisablePivotChest) animal.DisablePivotChest();
+            InInnerCorner = false;
+
+            EnableHitTransform(false);
+
+            animal.Reset_Movement();
+            animal.Force_Remove();
+            animal.MainCollider_Enable(false);  //The character goes over the edge, the collider is always off while entering
+
+            Debugging("Activated from the top of the cliff");
+        }
+
+        /// <summary> Restores the regular Climb logic after the Enter From Top animation </summary>
+        public override void EnterCoreAnimation()
+        {
+            if (!EnteringFromTop) return;
+
+            EnteringFromTop = false;
+            AverageNormal = TopNormal;
+
+            if (!DisableMainCollider.Value) animal.MainCollider_Enable(true);
+        }
+
+        /// <summary> Finds a drop in front of the character and a climbable wall under the edge. Updates the Top Hit Transform and the wall target </summary>
+        private bool CheckTopEdge()
+        {
+            if (!animal.Grounded || IsActiveState) { EnableHitTransform(false); return false; }
+
+            var scale = animal.ScaleFactor;
+            var up = UpVector;
+            var forward = Vector3.ProjectOnPlane(Forward, up).normalized;
+            var edgeDist = TopEdgeDistance * scale;
+            var front = Position + forward * edgeDist;
+
+            //1.- The ground must end in front of the character
+            var dropOrigin = front + up * (0.2f * scale);
+            var dropLength = (TopDropHeight + 0.2f) * scale;
+
+            if (Physics.Raycast(dropOrigin, -up, dropLength, GroundLayer, IgnoreTrigger))
+            {
+                if (GizmoDebug) MDebug.DrawRay(dropOrigin, -up * dropLength, Color.red);
+                EnableHitTransform(false);
+                return false;
+            }
+
+            //2.- The wall under the edge must be climbable where the Chest and the Hip will end
+            var chestOrigin = front - up * ((TopEnterDrop - ClimbChestHeight) * scale);
+            var hipOrigin = front - up * ((TopEnterDrop - ClimbHipHeight) * scale);
+
+            if (GizmoDebug)
+            {
+                MDebug.DrawRay(dropOrigin, -up * dropLength, Color.green);
+                MDebug.DrawRay(chestOrigin, -forward * edgeDist, Color.green);
+                MDebug.DrawRay(hipOrigin, -forward * edgeDist, Color.green);
+            }
+
+            if (!TopWallRay(chestOrigin, -forward, edgeDist, out var chestHit) ||
+                !TopWallRay(hipOrigin, -forward, edgeDist, out var hipHit))
+            {
+                EnableHitTransform(false);
+                return false;
+            }
+
+            var normal = (chestHit.normal + hipHit.normal).normalized;
+
+            //The wall must be steep and it must face away from the character
+            if (Vector3.Angle(normal, up) < ExitSlope ||
+                Vector3.Angle(Vector3.ProjectOnPlane(normal, up), forward) > TopMaxAngle)
+            {
+                EnableHitTransform(false);
+                return false;
+            }
+
+            TopNormal = StraigthWall.Value ? Vector3.ProjectOnPlane(normal, up).normalized : normal;
+            TopWall = chestHit.transform;
+            TopTargetRotation = Quaternion.LookRotation(-TopNormal, up);
+
+            //Same distance the regular climb keeps from the wall
+            TopTargetPosition = hipHit.point
+                + TopNormal * (WallDistance * scale + RayRadius)
+                - (TopTargetRotation * Vector3.up) * (ClimbHipHeight * scale);
+
+            //Place the Hit Transform on the edge, at the feet height
+            m_HitTransform.position = chestHit.point + up * Vector3.Dot(Position - chestHit.point, up);
+            EnableHitTransform(true);
+
+            if (GizmoDebug) MDebug.DrawWireSphere(TopTargetPosition, Color.yellow, 0.05f * scale);
+
+            return true;
+        }
+
+        /// <summary> Casts a ray towards the wall under the edge. True if it hits a climbable surface </summary>
+        private bool TopWallRay(Vector3 origin, Vector3 direction, float length, out RaycastHit hit)
+        {
+            return Physics.Raycast(origin, direction, out hit, length, ClimbLayer.Value, IgnoreTrigger)
+                && hit.collider.sharedMaterial == Surface;
+        }
+
+        /// <summary> Blends the character to its position and rotation on the wall while the Enter From Top animation plays </summary>
+        private void AlignFromTop()
+        {
+            var info = Anim.IsInTransition(0) ? Anim.GetNextAnimatorStateInfo(0) : Anim.GetCurrentAnimatorStateInfo(0);
+
+            if (info.tagHash != TopEnterTagHash) return; //Still blending from the last state
+
+            var weight = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(TopAlignRange.minValue, TopAlignRange.maxValue, info.normalizedTime));
+
+            var remaining = Quaternion.Inverse(transform.rotation) * TopTargetRotation;
+
+            if (weight >= 1) //Aligned: the rest of the animation cannot move the character away from the wall
+            {
+                TopAlignWeight = 1;
+                animal.Position = TopTargetPosition;
+                animal.AdditivePosition = Vector3.zero;
+                animal.AdditiveRotation = remaining;
+                return;
+            }
+
+            if (weight <= TopAlignWeight) return;
+
+            //Fraction of the remaining offset to remove on this frame, so the offset is zero when the weight is one
+            var step = (weight - TopAlignWeight) / (1 - TopAlignWeight);
+            TopAlignWeight = weight;
+
+            animal.Position = Vector3.Lerp(animal.Position, TopTargetPosition, step);
+            animal.AdditiveRotation *= Quaternion.Slerp(Quaternion.identity, remaining, step);
+        }
+
+        /// <summary> True while the Enter From Top animation is taking the character to the wall </summary>
+        public bool EnteringFromTop { get; private set; }
+
+        /// <summary> True after entering from the top, until the Forward Input is released. Ledge exits (Ledge Grab, Climb Ledge) wait for it </summary>
+        public bool HoldLedgeExit { get; private set; }
+
+        private int TopEnterTagHash;
+        private float TopAlignWeight;
+        private Transform TopWall;
+        private Vector3 TopNormal;
+        private Vector3 TopTargetPosition;
+        private Quaternion TopTargetRotation;
 
         public override void ResetStateValues()
         {
@@ -353,9 +571,13 @@ namespace MalbersAnimations.Controller
                 m_HitTransform.ResetLocal();
             }
 
-            //Restore Main Collider 
-            if (DisableMainCollider.Value)
+            //Restore Main Collider
+            if (DisableMainCollider.Value || EnteringFromTop)
                 animal.MainCollider_Enable(true);
+
+            EnteringFromTop = false;
+            HoldLedgeExit = false;
+            EnableHitTransform(false);
         }
 
         public override void RestoreAnimalOnExit()
@@ -374,7 +596,11 @@ namespace MalbersAnimations.Controller
             return Up * (animal.VerticalSmooth) + Right * animal.HorizontalSmooth; //IMPORTANT OF ADDITIONAL SPEED
         }
 
-        private Transform CheckClimbRay()
+        /// <summary>The Climb direction already carries both inputs (Up * Vertical + Right * Horizontal)</summary>
+        public override bool SpeedDirectionHasInput => true;
+
+        /// <summary> Casts the Chest and Hip rays forward to find a climbable wall. hideHitOnMiss: hide the Hit Transform when no wall is found </summary>
+        private Transform CheckClimbRay(bool hideHitOnMiss = true)
         {
             //Do nothing when the Animal is changing on the inner corner. Keep the Last Valid wall
             if (InInnerCorner) return ValidWall;
@@ -493,7 +719,7 @@ namespace MalbersAnimations.Controller
                     MDebug.DrawWireSphere(Point_Chest + (ClimbRayLength * ScaleFactor * Forward), Color.gray, RayRadius);
                 }
 
-                EnableHitTransform(false);
+                if (hideHitOnMiss) EnableHitTransform(false);
             }
 
             return null;
@@ -501,11 +727,18 @@ namespace MalbersAnimations.Controller
 
         public override void OnStateMove(float deltatime)
         {
-            if (CurrentAnimTag == LedgeHash || CurrentAnimTag == ExitTagHash) //Do nothing
+            if (EnteringFromTop) //The Enter From Top animation moves the character with Root Motion
+            {
+                AlignFromTop();
+            }
+            else if (CurrentAnimTag == LedgeHash || CurrentAnimTag == ExitTagHash) //Do nothing
             {
             }
             else if (InCoreAnimation)
             {
+                //Release the Ledge Exit once the Forward Input is no longer pressed on the Climb loop
+                if (HoldLedgeExit && MovementRaw.z <= 0 && !Anim.IsInTransition(0)) HoldLedgeExit = false;
+
                 //Remove Horizontal Side movement (This is used for quick Ladder Setups)
                 if (NoHorizontal)
                 {
@@ -703,7 +936,7 @@ namespace MalbersAnimations.Controller
                     AllowExit();
                 }
             }
-            if (!ExitOnLedge) //Means the Animal going Up
+            if (!ExitOnLedge && MovementRaw.z > 0 && !HoldLedgeExit) //Means the Animal going Up
             {
                 CheckLedgeExit();
             }
@@ -712,10 +945,11 @@ namespace MalbersAnimations.Controller
         private GameObject GameObjectHit;
         private bool IsDebree;
 
-        /// <summary> Using this to show if a surface can be climb  </summary>
+        /// <summary> Using this to show if a surface can be climb (front wall or the wall under a cliff edge) </summary>
         private void EnableHitTransform(bool v)
         {
-            m_HitTransform.gameObject.SetActive(v);
+            if (m_HitTransform && m_HitTransform.gameObject.activeSelf != v) //Toggle only on change: the UI events fire on Enable/Disable
+                m_HitTransform.gameObject.SetActive(v);
         }
 
         /// <summary>Editor only gizmo rays for the Climb checks, active when Debug Gizmos are enabled</summary>
@@ -942,6 +1176,20 @@ namespace MalbersAnimations.Controller
                 MStateHandles.LocalPoint(this, t, ref RayLedgeOffset, Color.green, "Ray Ledge Offset", LocalChest);
             }
 
+            //Enter From Top (drop in front of the character, wall rays under the edge and the final root position)
+            if (EnterFromTop)
+            {
+                var topColor = new Color(1f, 0.75f, 0.2f);
+                var front = t.position + (TopEdgeDistance * scale * forward);
+
+                MStateHandles.Distance(this, t.position, forward, ref TopEdgeDistance, scale, topColor, "Top Edge Distance", 0.01f);
+                MStateHandles.Distance(this, front, -up, ref TopDropHeight, scale, topColor, "Top Drop Height", 0.01f);
+                MStateHandles.Distance(this, front + (0.1f * scale * right), -up, ref TopEnterDrop, scale, Color.yellow, "Top Enter Drop", 0.01f);
+
+                MStateHandles.Ray(front - ((TopEnterDrop - ClimbChestHeight) * scale * up), -TopEdgeDistance * scale * forward, topColor);
+                MStateHandles.Ray(front - ((TopEnterDrop - ClimbHipHeight) * scale * up), -TopEdgeDistance * scale * forward, topColor);
+            }
+
             var chest = ClimbPivotChest(t);
             var hip = ClimbPivotHip(t);
 
@@ -977,8 +1225,11 @@ namespace MalbersAnimations.Controller
         }
 #endif
 
+        /// <summary>Clamps the ray values and moves the legacy Automatic By State list to Auto Activate From State</summary>
         private void OnValidate()
         {
+            if (MigrateAutoActivate(automaticByState)) automaticByState = new();
+
             LedgeExitDistance = Mathf.Clamp(LedgeExitDistance, 0, RayLedgeLength);
 
             if (SprintClimbRayLength < ClimbRayLength) SprintClimbRayLength = ClimbRayLength;
@@ -1008,6 +1259,8 @@ namespace MalbersAnimations.Controller
             };
 
             //Debug.Log("GUAT = " );
+
+            Surface = MTools.GetResource<PhysicsMaterial>("Climbable");
 
             //m_HitTransform = new GameObject(HitTransform).transform;
             //m_HitTransform.parent = transform;

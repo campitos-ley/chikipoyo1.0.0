@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 5:33pm
+// Last Change: 11/23/2026 5:57pm
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -28,6 +28,9 @@ namespace MalbersAnimations.Utilities
     [HelpURL("https://malbersanimations.gitbook.io/animal-controller/main-components/utilities/weapon-trail")]
     [AddComponentMenu("Malbers/Utilities/Effects - Audio/Weapon Trail")]
     [DefaultExecutionOrder(1600)] // MWC — after IKManager and SuperItemManager (1500) so the bones are final
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Reset by ResetStatics()
+#endif
     public class MWeaponTrail : MonoBehaviour, IAnimatorListener
     {
         #region Inspector

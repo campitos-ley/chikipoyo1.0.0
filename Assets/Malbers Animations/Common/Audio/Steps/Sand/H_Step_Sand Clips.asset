@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdfe5bbd0cfa2b84fb1e7dca44d18bb9, type: 3}
+  m_Name: H_Step_Sand Clips
+  m_EditorClassIdentifier: 
+  Description: Sand footstep clips (Default Sound of Default Steps Surfaces)
+  items:
+  - {fileID: 8300000, guid: 34679ba4d5b42764b8b76060496af1f4, type: 3}
+  - {fileID: 8300000, guid: ad7c5b065df564548af0bbf7af30b517, type: 3}
+  - {fileID: 8300000, guid: 2d81a7152d38c7e4193d0345ac3b962e, type: 3}
+  - {fileID: 8300000, guid: d31aec70ff6f18a4194a57afe500be09, type: 3}
+  - {fileID: 8300000, guid: 41a5b9a7d3168f44fb7f3ebf53f8af92, type: 3}
+  pitch:
+    minValue: 0.9883204
+    maxValue: 1.0298063
+  volume:
+    minValue: 0.79123485
+    maxValue: 1
+  SpatialBlend: 1
+  PlayRandom: 1

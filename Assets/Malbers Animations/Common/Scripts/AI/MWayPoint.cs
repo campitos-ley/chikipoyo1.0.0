@@ -1,4 +1,4 @@
-﻿// Last Change: 11/7/2026 10:06am
+﻿// Last Change: 11/23/2026 5:57pm
 using MalbersAnimations.Events;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,8 +12,12 @@ namespace MalbersAnimations
 {
     [AddComponentMenu("Malbers/AI/Waypoint")]
     [HelpURL("https://malbersanimations.gitbook.io/animal-controller/main-components/ai/mwaypoint")]
-    public class MWayPoint : MonoBehaviour, IWayPoint
+    public partial class MWayPoint : MonoBehaviour, IWayPoint
     {
+        /// <summary>All the enabled WayPoints in the scene</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static List<MWayPoint> WayPoints;
 
         public WayPointType pointType = WayPointType.Ground;
@@ -67,7 +71,7 @@ namespace MalbersAnimations
 
         protected virtual void OnDisable()
         {
-            WayPoints.Remove(this);
+            WayPoints?.Remove(this);
         }
 
         public virtual void TargetArrived(GameObject target)

@@ -1,4 +1,4 @@
-﻿// Last Change: 9/17/2026 6:05pm
+﻿// Last Change: 12/6/2026 6:30pm
 using System;
 using UnityEngine;
 
@@ -89,12 +89,15 @@ namespace MalbersAnimations.Scriptables
         public Vector2 Value
         {
             get => UseMember ? Member.GetVector2(ConstantValue) : //MWC — Use Reference mode reads the member; ConstantValue is the fallback
-                UseConstant ? ConstantValue : Variable.Value;
+                m_LocalOverride ? m_Override : IsInstance(Variable != null) ? ReadInstance() :
+                UseConstant || Variable == null ? ConstantValue : Variable.Value;
             set
             {
                 if (BlockedByMember()) return; //MWC — read-only while using a member reference
 
-                if (UseConstant)
+                if (WritesInstance(Variable != null)) { m_Override = value; m_LocalOverride = true; return; } // MWC — Global Instance (or a SetLocal copy): writes stay on this reference
+
+                if (UseConstant || Variable == null) // MWC — a Global with no variable assigned threw a NullReference; fall back to the constant
                     ConstantValue = value;
                 else
                     Variable.Value = value;
@@ -103,10 +106,11 @@ namespace MalbersAnimations.Scriptables
 
         public float x
         {
-            get => UseConstant ? ConstantValue.x : Variable.Value.x;
+            get => m_LocalOverride || IsInstance(Variable != null) ? Value.x : UseConstant || Variable == null ? ConstantValue.x : Variable.Value.x;
             set
             {
-                if (UseConstant)
+                if (WritesInstance(Variable != null)) { var v = Value; v.x = value; m_Override = v; m_LocalOverride = true; return; }
+                if (UseConstant || Variable == null)
                     ConstantValue.x = value;
                 else
                     Variable.x = value;
@@ -115,15 +119,43 @@ namespace MalbersAnimations.Scriptables
 
         public float y
         {
-            get => UseConstant ? ConstantValue.y : Variable.Value.y;
+            get => m_LocalOverride || IsInstance(Variable != null) ? Value.y : UseConstant || Variable == null ? ConstantValue.y : Variable.Value.y;
             set
             {
-                if (UseConstant)
+                if (WritesInstance(Variable != null)) { var v = Value; v.y = value; m_Override = v; m_LocalOverride = true; return; }
+                if (UseConstant || Variable == null)
                     ConstantValue.y = value;
                 else
                     Variable.y = value;
             }
         }
+
+        /// <summary>Runtime copy used by Global Instance (and SetLocal) instead of the Global variable</summary>
+        [System.NonSerialized] private Vector2 m_Override;
+
+        /// <summary>Writes this reference only: the constant when local, otherwise a runtime copy that leaves the Global variable untouched</summary>
+        public void SetLocal(Vector2 value)
+        {
+            if (BlockedByMember()) return;
+            if (WritesOverride(Variable != null)) { m_Override = value; m_LocalOverride = true; }
+            else ConstantValue = value;
+        }
+
+        /// <summary>Reset for this reference: a constant takes the given value, a Global variable is read again</summary>
+        public void ResetLocal(Vector2 constantValue)
+        {
+            if (UseConstant || Variable == null) ConstantValue = constantValue;
+            ClearOverride();
+        }
+
+        /// <summary>Copies the Global variable into the runtime copy and returns it (first read of a Global Instance)</summary>
+        private Vector2 ReadInstance() { m_Override = Variable.Value; m_LocalOverride = true; return m_Override; }
+
+        /// <summary>Global Instance: copies the current Global value into this reference, dropping its local changes</summary>
+        public void ReadGlobalInstance() { if (Variable != null && (m_LocalOverride || IsInstance(true))) ReadInstance(); }
+
+        /// <summary>Global Instance: writes this reference's value to the Global variable, so every Global user sees it</summary>
+        public void WriteGlobalInstance() { if (Variable != null && m_LocalOverride) Variable.Value = m_Override; }
 
         #region Operators
         public static implicit operator Vector2(Vector2Reference reference) => reference.Value;

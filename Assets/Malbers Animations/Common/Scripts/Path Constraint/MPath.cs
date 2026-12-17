@@ -1,7 +1,6 @@
-﻿// Last Change: 9/21/2026 9:40am
+﻿// Last Change: 12/2/2026 7:26pm
 using UnityEngine;
 using System.Collections.Generic;
-using MalbersAnimations.Utilities;
 using MalbersAnimations.Reactions;
 using MalbersAnimations.Scriptables;
 using UnityEngine.Events;
@@ -14,11 +13,11 @@ using UnityEditor;
 
 namespace MalbersAnimations.PathCreation
 {
-    public enum PathFollowDir { None, Forward, Backward }
+    public enum PathFollowDir { Both, Forward, Backward }
 
     [Serializable] public class PathConstraintEvent : UnityEvent<MPathConstraint> { }
     [AddComponentMenu("Malbers/Animal Controller/Path"), SelectionBase]
-    public class MPath : MonoBehaviour
+    public partial class MPath : MonoBehaviour
     {
         [RequiredField]
         [Tooltip("Path Reference")]
@@ -59,7 +58,7 @@ namespace MalbersAnimations.PathCreation
         public BoolReference LockRotation = new(false);
 
         [Tooltip("Point the Animal always from Start to End of the Path")]
-        public PathFollowDir FollowDirection = PathFollowDir.None;
+        public PathFollowDir FollowDirection = PathFollowDir.Both;
 
         //MWC: Removed 'interval' (search rate now lives on MPathConstraint.SearchInterval),
         //and the whole trigger pipeline (PathBounds/expand/Layer). Detection is now character-driven.
@@ -101,6 +100,12 @@ namespace MalbersAnimations.PathCreation
 
         /// <summary> The path is closed/Looped </summary>
         public bool IsClosed => Path.IsClosed;
+
+        /// <summary> Tags component on the Path GameObject (optional). Used by the Path Constraint Tag Profiles </summary>
+        public Tags PathTags { get; private set; }
+
+        /// <summary> True if the Path GameObject has a Tags component holding the Tag </summary>
+        public bool HasTag(Tag tag) => PathTags != null && PathTags.HasTag(tag);
 
         [Tooltip("Adds a reaction to the Animal entering the Path")]
         public Reaction2 EnterReaction;
@@ -162,6 +167,9 @@ namespace MalbersAnimations.PathCreation
         }
 
         /// <summary>  List to access all the Paths </summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static List<MPath> Paths;
 
         private void OnEnable()
@@ -175,6 +183,8 @@ namespace MalbersAnimations.PathCreation
                 enabled = false;
                 return;
             }
+
+            PathTags = GetComponent<Tags>(); //Optional: lets a Path Constraint Tag Profile recognize this path
 
             RecalculateWorldBounds(); //MWC: cache the world AABB used for proximity rejection
         }
@@ -222,29 +232,55 @@ namespace MalbersAnimations.PathCreation
         {
             if (constraint.Path == this) return false; //already travelling this path
 
-            var charPos = constraint.ContraintPos;
+            //A Tag Profile on the constraint (E.g. ZipLine) replaces the search sphere for the paths carrying its Tag
+            var profile = constraint.GetProfile(this);
+            var charPos = constraint.SearchPosition(profile);
+            var charRadius = constraint.SearchRadius(profile);
+
+            //The Tag Profile can stretch the search sphere into a capsule (a segment with a radius)
+            var charEnd = constraint.SearchEndPosition(profile);
+            var capsuleLength = Vector3.Distance(charPos, charEnd);
+            var isCapsule = capsuleLength > 0.001f;
+            var charCenter = isCapsule ? (charPos + charEnd) * 0.5f : charPos;
+            var charReach = charRadius + capsuleLength * 0.5f;
 
             //Phase 1 — cheap world-AABB rejection. WorldBounds already includes SearchRadius; allow the
             //character's own Radius as extra slack so we never reject a sphere that would actually reach in.
-            if (WorldBounds.SqrDistance(charPos) > constraint.Radius * constraint.Radius)
+            if (WorldBounds.SqrDistance(charCenter) > charReach * charReach)
             {
                 ConstraintLeft(constraint);
                 return false;
             }
 
             //Phase 2 — exact nearest point on the path (only runs for the few paths we are near)
-            m_PathPosition = Path.GetClosestTimeOnPath(charPos);
+            m_PathPosition = Path.GetClosestTimeOnPath(charCenter);
             Vector3 pathPos = Path.GetPointAtTime(m_PathPosition) + SearchOffset;
+
+            //Capsule: slide the sphere along its segment to the point closest to the path, then test it as a sphere.
+            //Two passes (path point → segment point → path point) are enough for the gentle curve of a line
+            if (isCapsule)
+            {
+                var capsuleStart = charPos;
+
+                for (int i = 0; i < 2; i++)
+                {
+                    charPos = ClosestPointOnSegment(capsuleStart, charEnd, pathPos);
+                    m_PathPosition = Path.GetClosestTimeOnPath(charPos);
+                    pathPos = Path.GetPointAtTime(m_PathPosition) + SearchOffset;
+                }
+
+                if (debug) Debug.DrawLine(capsuleStart, charEnd, Color.green);
+            }
 
             if (debug)
             {
                 MDebug.DrawWireSphere(pathPos, Color.red, SearchRadius);
-                MDebug.DrawWireSphere(charPos, Color.green, constraint.Radius);
+                MDebug.DrawWireSphere(charPos, Color.green, charRadius);
             }
 
             if (PathPosition.Value) PathPosition.Value.position = pathPos;
 
-            if (!MTools.DoSpheresIntersect(pathPos, SearchRadius, charPos, constraint.Radius))
+            if (!MTools.DoSpheresIntersect(pathPos, SearchRadius, charPos, charRadius))
             {
                 ConstraintLeft(constraint);
                 return false;
@@ -254,7 +290,8 @@ namespace MalbersAnimations.PathCreation
             if (constraint.LastPath.Contains(this)) return true; //in cooldown: detected, but don't enter yet
             if (!canEnter) return true;                          //another path already handled entering this tick
 
-            if (Automatic.Value)
+            //The Tag Profile can ask for an input instead of the automatic entry (E.g. grounded under a zipline)
+            if (Automatic.Value && constraint.CanAutoEnter(profile))
             {
                 if (constraint.Path == null || AutoChangePath.Value)
                     constraint.EnterPath(this);      //auto-enter / auto-switch
@@ -267,6 +304,17 @@ namespace MalbersAnimations.PathCreation
                 constraint.NextPath = this;
             }
             return true;
+        }
+
+        /// <summary>Closest point to a position on the segment that goes from start to end</summary>
+        private static Vector3 ClosestPointOnSegment(Vector3 start, Vector3 end, Vector3 position)
+        {
+            var segment = end - start;
+            var sqrLength = segment.sqrMagnitude;
+
+            if (sqrLength < 0.000001f) return start;
+
+            return start + segment * Mathf.Clamp01(Vector3.Dot(position - start, segment) / sqrLength);
         }
 
         //MWC: The character is out of range of this path. Clear its per-constraint state.

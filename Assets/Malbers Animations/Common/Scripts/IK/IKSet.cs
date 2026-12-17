@@ -1,4 +1,4 @@
-// Last Change: 10/29/2026 12:00pm
+// Last Change: 12/12/2026 12:37pm
 using MalbersAnimations.Events;
 using MalbersAnimations.Scriptables;
 using MalbersAnimations.Utilities;
@@ -115,6 +115,9 @@ namespace MalbersAnimations.IK
 
         public virtual void OnDisable(Animator anim, HashSet<int> animParams)
         {
+            IsFading = false; //The IK Manager stops every coroutine right after, so no fade survives this
+
+
             for (int i = 0; i < weightProcessors.Count; i++)
             {
                 weightProcessors[i].OnDisable(this, anim);
@@ -145,6 +148,8 @@ namespace MalbersAnimations.IK
                     processor.MigrateAnimParameter(); //MWC — pull the legacy single Anim Parameter into the array
                     processor.AnimParameterHashes = TryAnimParameters(processor.AnimParameters, owner.animatorHashParams); //MWC — Store which anim Params can be found.
                     processor.Start(this, owner.animator, i);
+                    processor.FadeWeight = Weight; //Local fades start where the Set Weight is
+                    processor.FinalWeight = 0;
                 }
             }
         }
@@ -219,7 +224,8 @@ namespace MalbersAnimations.IK
 
                     if (processor.Active)
                     {
-                        var IKProcessorWeight = FinalWeight * processor.Weight;
+                        //A Processor with its own Enable/Disable Time uses its own smoothed weight instead of the Set one
+                        var IKProcessorWeight = (processor.HasLocalFadeTime ? processor.FinalWeight : FinalWeight) * processor.Weight;
 
                         IKProcessorWeight *= processor.GetProcessorAnimWeight(anim); //Process Local Weight
 
@@ -245,13 +251,42 @@ namespace MalbersAnimations.IK
                 {
                     m_LastWeightTick = CurrentTick;
                     GetFinalWeight(preWeight, deltaTime);
+                    UpdateLocalFadeWeights(GlobalWeight, anim, deltaTime);
                 }
             }
         }
 
-        protected virtual float GetWeightProcessor(float GlobalWeight, Animator anim)
+        /// <summary>Advances the smoothed weight of every Processor that has its own Enable/Disable Time.</summary>
+        private void UpdateLocalFadeWeights(float GlobalWeight, Animator anim, float deltaTime)
         {
-            float preWeight = Weight * GlobalWeight;
+            float baseWeight = -1f; //Set weight without the Set Weight (fade) part. Only computed when a Processor needs it
+
+            for (int i = 0; i < Processors.Count; i++)
+            {
+                var processor = Processors[i];
+
+                if (processor == null || !processor.HasLocalFadeTime) continue;
+
+                if (!IsFading) processor.FadeWeight = Weight; //Outside a fade the local fade follows the Set Weight
+
+                if (baseWeight < 0) baseWeight = GetWeightProcessor(GlobalWeight, anim, 1f);
+
+                var target = baseWeight * processor.FadeWeight;
+                var result = LerpWeight > 0 ? Mathf.Lerp(processor.FinalWeight, target, deltaTime * LerpWeight) : target;
+
+                if (result > 0.999f) result = 1;
+                else if (result < 0.001f) result = 0;
+
+                processor.FinalWeight = result;
+            }
+        }
+
+        protected virtual float GetWeightProcessor(float GlobalWeight, Animator anim) => GetWeightProcessor(GlobalWeight, anim, Weight);
+
+        /// <summary>Runs the Weight Processors starting from [startWeight] × [GlobalWeight].</summary>
+        protected virtual float GetWeightProcessor(float GlobalWeight, Animator anim, float startWeight)
+        {
+            float preWeight = startWeight * GlobalWeight;
 
             if (weightProcessors != null)
             {
@@ -305,6 +340,68 @@ namespace MalbersAnimations.IK
 
             if (Owner.gameObject.activeInHierarchy && Owner.enabled)
                 Owner.StartCoroutine(C_EnableSmooth);
+            else
+                IsFading = false; //The coroutine never runs, so no fade is in progress
+        }
+
+        /// <summary>True while the Enable or Disable fade of the Set is running.</summary>
+        public bool IsFading { get; private set; }
+
+        /// <summary>Value of a [time] long fade from [from] to [to] after [elapsed] seconds.</summary>
+        private static float FadeStep(float from, float to, float elapsed, float time, AnimationCurve curve)
+            => (time <= 0 || elapsed >= time) ? to : Mathf.Lerp(from, to, curve.Evaluate(elapsed / time));
+
+        /// <summary>Fade time of a Processor: its own Enable/Disable Time, or the Set one when it is 0.</summary>
+        private float ProcessorFadeTime(IKProcessor processor, bool enable)
+        {
+            var local = enable ? processor.EnableTime : processor.DisableTime;
+            return local > 0 ? local : (enable ? EnableTime : DisableTime);
+        }
+
+        /// <summary>Starts a fade: stores the start values and returns the longest fade time of the Set and its Processors.</summary>
+        private float BeginFade(bool enable)
+        {
+            IsFading = true;
+            var maxTime = enable ? EnableTime : DisableTime;
+
+            for (int i = 0; i < Processors.Count; i++)
+            {
+                var processor = Processors[i];
+                if (processor == null || !processor.HasLocalFadeTime) continue;
+
+                processor.FadeStart = processor.FadeWeight;
+                maxTime = Mathf.Max(maxTime, ProcessorFadeTime(processor, enable));
+            }
+            return maxTime;
+        }
+
+        /// <summary>Moves the Set Weight and every local Processor fade towards [target]. Returns true when all of them reached it.</summary>
+        private bool StepFade(float setStart, float target, float elapsed, bool enable)
+        {
+            var curve = enable ? EnterLerp : ExitLerp;
+            Weight = FadeStep(setStart, target, elapsed, enable ? EnableTime : DisableTime, curve);
+            bool done = Weight == target;
+
+            for (int i = 0; i < Processors.Count; i++)
+            {
+                var processor = Processors[i];
+                if (processor == null || !processor.HasLocalFadeTime) continue;
+
+                processor.FadeWeight = FadeStep(processor.FadeStart, target, elapsed, ProcessorFadeTime(processor, enable), curve);
+                done &= processor.FadeWeight == target;
+            }
+            return done;
+        }
+
+        /// <summary>Ends a fade: snaps the Set Weight and every local Processor fade to [target].</summary>
+        private void EndFade(float target)
+        {
+            Weight = target;
+
+            for (int i = 0; i < Processors.Count; i++)
+                if (Processors[i] != null) Processors[i].FadeWeight = target;
+
+            IsFading = false;
         }
 
 
@@ -329,16 +426,16 @@ namespace MalbersAnimations.IK
             var elapsedTime = 0f;
             var startWeight = Weight;
             active = true;
+            var maxTime = BeginFade(true); //Longest of the Set Enable Time and the Processors' local Enable Time
 
             OnSetEnable.Invoke();
 
-            while (Weight != 1 && /*(EnableTime > 0) &&*/ (elapsedTime <= EnableTime))
+            while (maxTime > 0 && elapsedTime <= maxTime && !StepFade(startWeight, 1, elapsedTime, true))
             {
-                Weight = Mathf.Lerp(startWeight, 1, EnterLerp.Evaluate(elapsedTime / EnableTime));
                 elapsedTime += Time.deltaTime;
                 yield return null;
             }
-            Weight = 1;
+            EndFade(1);
 
             yield return null;
         }
@@ -348,15 +445,15 @@ namespace MalbersAnimations.IK
         {
             var elapsedTime = 0f;
             var startWeight = Weight;
+            var maxTime = BeginFade(false); //Longest of the Set Disable Time and the Processors' local Disable Time
 
-            while (Weight != 0 && (DisableTime > 0) && (elapsedTime <= DisableTime))
+            while (maxTime > 0 && elapsedTime <= maxTime && !StepFade(startWeight, 0, elapsedTime, false))
             {
-                Weight = Mathf.Lerp(startWeight, 0, ExitLerp.Evaluate(elapsedTime / DisableTime));
                 elapsedTime += Time.deltaTime;
                 yield return null;
             }
 
-            Weight = 0;
+            EndFade(0);
             yield return null;
 
             if (ClearTargetsOnDisable) //Clear all targets if the IK was disabled

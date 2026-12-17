@@ -1,4 +1,4 @@
-﻿// Last Change: 11/9/2026 11:46am
+﻿// Last Change: 12/7/2026 10:45pm
 using MalbersAnimations.Scriptables;
 using UnityEngine;
 
@@ -131,8 +131,11 @@ namespace MalbersAnimations.Controller
 
 
 
+        /// <summary>Falls when the fall rays find no ground. With Auto Activate From State/Stance set, only from those States/Stances</summary>
         public override bool TryActivate()
         {
+            if (HasAutoActivate && !AutoActivate) return false; //Off: falls from any state (default)
+
             if (WaitHipAlignment)
             {
                 if (HipStillAligning()) return false;
@@ -299,6 +302,9 @@ namespace MalbersAnimations.Controller
 
             ResetStateValues();
             Fall_Float = animal.State_Float;
+
+            //The Last Platform is stored by the Jump when it starts. If we come from any other state (Jump → Climb → Drop, Ledge Grab, etc.) it is stale: using it moved the animal by (old platform - current platform)
+            if (LastPlatform && animal.LastState.ID != StateEnum.Jump) LastPlatform = null;
 
             if (LastPlatform) animal.Last_Platform_Pos = LastPlatform.position;
 

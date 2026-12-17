@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 6:05pm
+// Last Change: 12/6/2026 10:43am
 using MalbersAnimations.Scriptables;
 using System.Collections;
 using System.Collections.Generic;
@@ -133,6 +133,7 @@ namespace MalbersAnimations.Weapons
         {
             var copy = (RollingMovement)base.Clone();
             copy.damaged = new();
+            copy.m_groundMask = m_groundMask.Copy<LayerReference>(); // MWC — a shallow copy shared the mask, so one shot's override changed the others
             return copy;
         }
 

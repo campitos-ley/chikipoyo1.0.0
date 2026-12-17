@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 5:33pm
+// Last Change: 12/3/2026 8:29pm
 #if UNITY_EDITOR
 using System.Reflection;
 using UnityEditor;
@@ -18,6 +18,8 @@ namespace MalbersAnimations
 #endif
 
 
+        /// <summary>Unity's built-in AnimationClip editor type. Other packages (e.g. Animancer) replace the default editor for AnimationClips</summary>
+        private static System.Type _cachedClipEditorType;
         private static FieldInfo _cachedAvatarPreviewField;
         private static FieldInfo _cachedTimeControlField;
         private static FieldInfo _cachedStopTimeField;
@@ -40,7 +42,7 @@ namespace MalbersAnimations
 
             if (clip != null)
             {
-                _preview = Editor.CreateEditor(clip);
+                _preview = CreateClipEditor(clip);
 #if UNITY_6000_4_OR_NEWER
                 _animationClipId = clip.GetEntityId(); //MWC: GetInstanceID obsolete in Unity 6000.4+
 #else
@@ -49,7 +51,11 @@ namespace MalbersAnimations
             }
         }
 
-
+        /// <summary>Creates Unity's built-in AnimationClip editor, skipping any custom editor another package registered for AnimationClips</summary>
+        private static Editor CreateClipEditor(AnimationClip clip)
+        {
+            return _cachedClipEditorType != null ? Editor.CreateEditor(clip, _cachedClipEditorType) : Editor.CreateEditor(clip);
+        }
 
         private AnimationClip GetAnimationClip(AnimatorState state)
         {
@@ -87,7 +93,7 @@ namespace MalbersAnimations
 #endif
             {
                 CleanUpPreviewEditor();
-                _preview = Editor.CreateEditor(clip);
+                _preview = CreateClipEditor(clip);
 #if UNITY_6000_4_OR_NEWER
                 _animationClipId = clip.GetEntityId();
 #else
@@ -104,14 +110,18 @@ namespace MalbersAnimations
             }
         }
 
+        /// <summary>Sets the preview stop time to the clip length. Skipped when the editor is not Unity's built-in AnimationClip editor</summary>
         private void UpdateClipEditor(Editor preview, AnimationClip clip)
         {
+            if (clip == null) return;
             if (_cachedAvatarPreviewField == null || _cachedTimeControlField == null || _cachedStopTimeField == null) return;
+            if (!_cachedAvatarPreviewField.DeclaringType.IsInstanceOfType(preview)) return; //Not Unity's editor: the reflected fields do not exist on it
 
             var avatarPreview = _cachedAvatarPreviewField.GetValue(preview);
+            if (avatarPreview == null) return;
+
             var timeControl = _cachedTimeControlField.GetValue(avatarPreview);
-
-
+            if (timeControl == null) return;
 
             _cachedStopTimeField.SetValue(timeControl, clip.length);
         }
@@ -128,15 +138,20 @@ namespace MalbersAnimations
 
 
 
+        /// <summary>Caches Unity's internal AnimationClip editor type and the reflected fields used to drive its preview</summary>
         private void SourceAnimationClipEditorFields()
         {
-            if (_cachedAvatarPreviewField != null) return;
+            if (_cachedClipEditorType != null && _cachedAvatarPreviewField != null) return;
 
-            _cachedAvatarPreviewField = System.Type.GetType("UnityEditor.AnimationClipEditor, UnityEditor").GetField("m_AvatarPreview", BindingFlags.NonPublic | BindingFlags.Instance);
+            var editorAssembly = typeof(Editor).Assembly;
 
-            _cachedTimeControlField = System.Type.GetType("UnityEditor.AvatarPreview, UnityEditor").GetField("timeControl", BindingFlags.Public | BindingFlags.Instance);
+            _cachedClipEditorType = editorAssembly.GetType("UnityEditor.AnimationClipEditor");
 
-            _cachedStopTimeField = System.Type.GetType("UnityEditor.TimeControl, UnityEditor").GetField("stopTime", BindingFlags.Public | BindingFlags.Instance);
+            _cachedAvatarPreviewField = _cachedClipEditorType?.GetField("m_AvatarPreview", BindingFlags.NonPublic | BindingFlags.Instance);
+
+            _cachedTimeControlField = editorAssembly.GetType("UnityEditor.AvatarPreview")?.GetField("timeControl", BindingFlags.Public | BindingFlags.Instance);
+
+            _cachedStopTimeField = editorAssembly.GetType("UnityEditor.TimeControl")?.GetField("stopTime", BindingFlags.Public | BindingFlags.Instance);
         }
     }
 }

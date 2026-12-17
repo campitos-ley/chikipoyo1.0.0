@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: cde119154e8b8ac4695fd1bd3ab9d0be
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.5.3d
+  assetPath: Assets/Malbers Animations/Common/AI Skills/malbers-ac-character-setup/templates/ACCharacterSetupValidator.cs.txt
+  uploadId: 1083314

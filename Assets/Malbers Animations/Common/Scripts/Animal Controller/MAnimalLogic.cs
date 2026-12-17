@@ -1,4 +1,4 @@
-// Last Change: 11/9/2026 11:46am
+// Last Change: 12/12/2026 12:20pm
 #if !UNITY_6000_0_OR_NEWER
 using PhysicsMaterial = UnityEngine.PhysicMaterial;
 #endif
@@ -39,6 +39,7 @@ namespace MalbersAnimations.Controller
         }
 
 
+        /// <summary>Rebuilds the local Active and Priority values (states_C) when the list does not match the States list</summary>
         private void UpdateCacheState()
         {
             //Use the same that is already on the states
@@ -48,7 +49,8 @@ namespace MalbersAnimations.Controller
 
                 foreach (var st in states)
                 {
-                    states_C.Add(new() { active = st.Active, priority = st.Priority, state = st });
+                    //Keep one entry per State (null ones too) so both lists share the same indexes
+                    states_C.Add(st != null ? new StateCache() { active = st.Active, priority = st.Priority, state = st } : new StateCache());
                 }
             }
         }
@@ -153,14 +155,6 @@ namespace MalbersAnimations.Controller
                 MDebug.LogWarning("The Main Collider is not on the same GameObject as the MAnimal component. Make sure both components are on the same GameObject to avoid issues.", this);
 
 
-            if (!CloneStates)
-                MDebug.LogWarning
-                    (
-                        $"[{name}] has [ClonesStates] disabled. " +
-                        $"If multiple characters use the same states, it will cause issues." +
-                        $" Use this only for runtime changes on a single character"
-                    , this);
-
 
             DefaultCameraInput = UseCameraInput;
 
@@ -211,7 +205,7 @@ namespace MalbersAnimations.Controller
 
                 var AllModeBehaviours = Anim.GetBehaviours<ModeBehaviour>();
 
-                if (AllModeBehaviours != null)
+                if (AllModeBehaviours != null && AllModeBehaviours.Length > 0) //GetBehaviours returns an empty array (never null), so the warning below could not show
                 {
                     foreach (var ModeB in AllModeBehaviours)
                         ModeB.InitializeBehaviour(this);
@@ -254,17 +248,20 @@ namespace MalbersAnimations.Controller
             //context menu on the field to fill the list in the Editor, then review it.
             SetDefaultMainColliderValues();
 
+            //Make sure the local Active and Priority values match the States list BEFORE they are read (a different count threw here)
+            UpdateCacheState();
+
             for (int i = 0; i < states.Count; i++)
             {
                 if (states[i] == null) continue; //Skip Null States
 
-                if (CloneStates || states[i].animal != this) //If the State does not belong to this Animal or if CloneStates is true, then clone the state so it does not affect other Animals that use the same state
-                {
-                    //Create a clone from the Original Sriptable Objects! IMPORTANT
-                    var instance = ScriptableObject.Instantiate(states[i]);
-                    instance.name = instance.name.Replace("(Clone)", "(Runtime)");
-                    states[i] = instance;
-                }
+                //Always clone the State so it never affects other Animals that use the same asset.
+                //MWC — the Original is kept so the editor can store runtime changes back onto the asset
+                var source = states[i];
+                var instance = ScriptableObject.Instantiate(source);
+                instance.name = instance.name.Replace("(Clone)", "(Runtime)");
+                instance.Original = source.Original != null ? source.Original : source;
+                states[i] = instance;
 
 
                 //NEW LOCAL PRIORITY AND ACTIVE VALUES
@@ -297,16 +294,12 @@ namespace MalbersAnimations.Controller
             if (CanStrafe && !Aimer) MDebug.LogWarning("This character can strafe but there's no Aim component. Please add the Aim component");
 
             //Editor Checking (Make sure the Animator has an Avatar)
-            if (Anim.avatar == null)
+            if (Anim && Anim.avatar == null)
                 MDebug.LogWarning("There's no Avatar on the Animator", Anim);
 
             if (RB) defaultKinematic = RB.isKinematic; // Cache the default kinematic value of the Rigidbody to reset it later if needed
 
             DefaultCameraInput = UseCameraInput; //Cache the Default Camera Input
-
-
-            //CHECK THE NEW STATE PRIORITY AND ACTIVE VALUES After the clone!
-            UpdateCacheState();
 
             CacheStatesAndStances(); //MWC: build the fast-lookup dictionaries (after the states were cloned!)
 
@@ -330,7 +323,9 @@ namespace MalbersAnimations.Controller
                 modes[i].Priority = modes.Count - i;
                 modes[i].AwakeMode(this);
 
-                modes_Dict.Add(modes[i].ID.ID, modes[i]); //Save the modes into a dictionary so they are easier to find.
+                //Save the modes into a dictionary so they are easier to find. A duplicate ID threw here and stopped Awake: keep the first one and warn
+                if (!modes_Dict.TryAdd(modes[i].ID.ID, modes[i]))
+                    Debug.LogWarning($"Mode [{i}] '{modes[i].ID.name}' uses a duplicate ID ({modes[i].ID.ID}). Each Mode ID must be unique. Only the first entry will be used.", this);
             }
         }
 
@@ -359,6 +354,13 @@ namespace MalbersAnimations.Controller
         /// <summary>Resets states, stances and physics and restarts the animal on its start state (runs the previous state's On Exit event)</summary>
         public virtual void ResetController()
         {
+            //Checked first: the States were looped below before these checks ran
+            if (states == null || states.Count == 0)
+            { Debug.LogError("The Animal must have at least one State added", this); return; }
+
+            if (Stances == null || Stances.Count == 0)
+            { Debug.LogError("The Animal must have at least one Stance added", this); return; }
+
             ResetExtraMovement();
             FindCamera();
 
@@ -382,6 +384,8 @@ namespace MalbersAnimations.Controller
 
             foreach (var state in states)
             {
+                if (state == null) continue; //Skip Null States (same as Awake)
+
                 state.InitializeState();
                 state.InputValue = false;
                 state.ResetState();
@@ -407,19 +411,15 @@ namespace MalbersAnimations.Controller
 
             lastState = null;
 
-            if (states == null || states.Count == 0)
-            { Debug.LogError("The Animal must have at least one State added", this); return; }
-
-            if (Stances == null || Stances.Count == 0)
-            { Debug.LogError("The Animal must have at least one Stance added", this); return; }
-
-
             var StartStateIndex = states.Count - 1; //Find Idle
 
 
             if (OverrideStartState != null)
             {
-                StartStateIndex = states.FindIndex(item => item.ID == OverrideStartState); //Find the Index of the Override State
+                var overrideIndex = states.FindIndex(item => item != null && item.ID == OverrideStartState); //Find the Index of the Override State
+
+                //Keep the default Start State when the Animal does not have the Override State (the -1 index threw)
+                if (overrideIndex != -1) StartStateIndex = overrideIndex;
             }
 
             var previousState = activeState; //The state playing before the reset (null on the first enable)
@@ -576,11 +576,15 @@ namespace MalbersAnimations.Controller
                         GameObject.DontDestroyOnLoad(s_worldTransformDummyGameObj);
                     }
 
-                    m_MainCamera.Value = s_worldTransformDummyGameObj.transform;
+                    m_MainCamera.SetLocal(s_worldTransformDummyGameObj.transform); // MWC — local: the fallback must not fill a shared camera var
                 }
             }
         }
 
+        /// <summary>Hidden object used as the World direction reference when the Main Camera direction is not used</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         private static GameObject s_worldTransformDummyGameObj;
 
         [ContextMenu("Set Pivots")]
@@ -598,6 +602,14 @@ namespace MalbersAnimations.Controller
             if (!Application.isPlaying) MTools.SetDirty(this);
         }
 
+        /// <summary>Clears the static data when Play Mode starts. With Domain Reload disabled the statics survive, and OnDisable skips its cleanup while quitting, so the Animals list kept the destroyed animals of the last session</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            Animals?.Clear();
+            s_worldTransformDummyGameObj = null;
+        }
+
         public void OnEnable()
         {
             Animals ??= new List<MAnimal>();
@@ -611,7 +623,7 @@ namespace MalbersAnimations.Controller
             SetFloatParameter += SetAnimParameter;
             SetTriggerParameter += SetAnimParameter;
 
-            if (!alwaysForward.UseConstant && alwaysForward.Variable != null)
+            if (!alwaysForward.UseConstant && !alwaysForward.UseGlobalInstance && alwaysForward.Variable != null) // MWC — a Global Instance does not follow the Global
                 alwaysForward.Variable.OnValueChanged += Always_Forward;
 
             ResetController();
@@ -637,7 +649,7 @@ namespace MalbersAnimations.Controller
             UpdateInputSource(false); //Disconnect the inputs
 
 
-            MTools.ResetFloatParameters(Anim); //Reset all Anim Floats!!
+            ResetAnimatorFloats(); //Reset all Anim Floats!!
             if (RB && !RB.isKinematic) RB.SetLinearVelocity(Vector3.zero);
 
             if (!alwaysForward.UseConstant && alwaysForward.Variable != null) //??????
@@ -647,7 +659,7 @@ namespace MalbersAnimations.Controller
             {
                 foreach (var st in states)
                 {
-                    if (st != null)
+                    if (st != null && st.animal != null) // MWC — a state never initialized (Awake threw, e.g. no Avatar) has no animal: ExitState threw a NullReference
                     {
                         st.ExitState();
                         //st.OnAnimalDisabled();
@@ -719,14 +731,27 @@ namespace MalbersAnimations.Controller
         {
             if (Anim == null) return;
 
-            //animatorHashParams = new();
+            // Cache all Animator Parameters Hashes, and the Float ones with their default values (used by ResetAnimatorFloats)
+            var parameters = Anim.parameters;
 
-            animatorHashParams = new(Anim.parameters.Select(p => p.nameHash)); // Cache all Animator Parameters Hashes
+            animatorHashParams = new();
+            var floatHashes = new List<int>(parameters.Length);
+            var floatDefaults = new List<float>(parameters.Length);
 
-            //foreach (var parameter in Anim.parameters)
-            //{
-            //    animatorHashParams.Add(parameter.nameHash);
-            //}
+            foreach (var parameter in parameters)
+            {
+                animatorHashParams.Add(parameter.nameHash);
+
+                if (parameter.type == AnimatorControllerParameterType.Float)
+                {
+                    floatHashes.Add(parameter.nameHash);
+                    floatDefaults.Add(parameter.defaultFloat);
+                }
+            }
+
+            animFloatHashes = floatHashes.ToArray();
+            animFloatDefaults = floatDefaults.ToArray();
+            animFloatController = Anim.runtimeAnimatorController;
 
             #region Main Animator Parameters
             //Movement
@@ -801,7 +826,34 @@ namespace MalbersAnimations.Controller
         }
 
 
-        //Send 0 if the Animator does not contain
+        /// <summary>Hashes of the Float Parameters of the Animator, cached on GetHashIDs</summary>
+        private int[] animFloatHashes;
+        /// <summary>Default values of the Float Parameters of the Animator, cached on GetHashIDs</summary>
+        private float[] animFloatDefaults;
+        /// <summary>Animator Controller the Float Parameters were cached from</summary>
+        private RuntimeAnimatorController animFloatController;
+
+        /// <summary>Resets the Float Parameters of the Animator to their default values, using the list cached on Awake (MTools.ResetFloatParameters allocates the whole parameter array on every Disable and Sleep wake)</summary>
+        private void ResetAnimatorFloats()
+        {
+            if (!Anim) return;
+
+            //The cache is only valid for the Controller it was built from, on an Animator that is playing. Anything else uses the old path
+            if (animFloatHashes == null || !Anim.isInitialized || Anim.runtimeAnimatorController != animFloatController)
+            {
+                MTools.ResetFloatParameters(Anim);
+                return;
+            }
+
+            for (int i = 0; i < animFloatHashes.Length; i++)
+            {
+                if (Anim.IsParameterControlledByCurve(animFloatHashes[i])) continue;
+
+                Anim.SetFloat(animFloatHashes[i], animFloatDefaults[i]);
+            }
+        }
+
+        /// <summary>Returns the hash of an Animator Parameter, or 0 if the Animator does not have it</summary>
         private int TryOptionalParameter(string param)
         {
             var AnimHash = Animator.StringToHash(param);
@@ -1014,6 +1066,16 @@ namespace MalbersAnimations.Controller
                     TargetDir += (Up * UpDownSmooth);
 
             }
+            else if (ActiveState.SpeedDirectionHasInput)
+            {
+                //The State direction already includes the Vertical and Horizontal input (e.g. Climb: Up * V + Right * H).
+                //Scaling it by VerticalSmooth again removed the sideways movement when only Horizontal was pressed
+                if ((VerticalSmooth < 0) && CurrentSpeedSet != null) //Decrease when going backwards
+                {
+                    TargetDir *= CurrentSpeedSet.BackSpeedMult.Value;
+                    Speed_Modifier = CurrentSpeedSet[0].position;
+                }
+            }
             else
             {
                 if ((VerticalSmooth < 0) && CurrentSpeedSet != null)//Decrease when going backwards and NOT Strafing
@@ -1066,13 +1128,13 @@ namespace MalbersAnimations.Controller
             InertiaPositionSpeed = (LerpPos > 0) ?
                 Vector3.Lerp(InertiaPositionSpeed, UseAdditivePos ? TargetSpeed : Vector3.zero, time * LerpPos) : TargetSpeed;
 
-            AdditivePosition += InertiaPositionSpeed;
-
-            //Avoids code returning NaN
+            //Avoids code returning NaN (checked before it is added: the NaN was already inside the Additive Position)
             if (float.IsNaN(InertiaPositionSpeed.x) || float.IsNaN(InertiaPositionSpeed.y) || float.IsNaN(InertiaPositionSpeed.z))
                 InertiaPositionSpeed = TargetSpeed;
 
-            if (debugGizmos)  //Draw the Inertia Direction 
+            AdditivePosition += InertiaPositionSpeed;
+
+            if (debugGizmos)  //Draw the Inertia Direction
             {
                 MDebug.Draw_Arrow(Position + GizmoDeltaPos + (Vector3.one * 0.02f), 2 * ScaleFactor * InertiaPositionSpeed, new Color(.8f, .5f, 0));
             }
@@ -1144,22 +1206,24 @@ namespace MalbersAnimations.Controller
         /// <summary> Movement Trot Walk Run (Velocity changes)</summary>
         internal void MovementSystem()
         {
-            float maxspeedV = CurrentSpeedModifier.Vertical;
+            var speed = CurrentSpeedModifier; //Read once: the getter checks Lock, Sprint and Custom Speed and returns a copy of the whole struct
+
+            float maxspeedV = speed.Vertical;
             float maxspeedH = 1;
 
             var LerpUpDown = DeltaTime * CurrentSpeedSet.PitchLerpOn;
-            var LerpVertical = DeltaTime * CurrentSpeedModifier.lerpPosAnim;
-            var LerpTurn = DeltaTime * CurrentSpeedModifier.lerpRotAnim;
-            var LerpAnimator = DeltaTime * CurrentSpeedModifier.lerpAnimator;
+            var LerpVertical = DeltaTime * speed.lerpPosAnim;
+            var LerpTurn = DeltaTime * speed.lerpRotAnim;
+            var LerpAnimator = DeltaTime * speed.lerpAnimator;
 
             if (Strafe)
             {
                 maxspeedH = maxspeedV;
 
-                if (CurrentSpeedModifier.lerpStrafe > 0)
+                if (speed.lerpStrafe > 0)
                 {
-                    LerpTurn = DeltaTime * CurrentSpeedModifier.lerpStrafe;
-                    LerpVertical = DeltaTime * CurrentSpeedModifier.lerpStrafe;
+                    LerpTurn = DeltaTime * speed.lerpStrafe;
+                    LerpVertical = DeltaTime * speed.lerpStrafe;
                 }
             }
 
@@ -1209,8 +1273,8 @@ namespace MalbersAnimations.Controller
 
 
             SpeedMultiplier = (LerpAnimator > 0) ?
-                Mathf.Lerp(SpeedMultiplier, CurrentSpeedModifier.animator.Value, LerpAnimator) :
-                CurrentSpeedModifier.animator.Value;  //Change the velocity of the animator
+                Mathf.Lerp(SpeedMultiplier, speed.animator.Value, LerpAnimator) :
+                speed.animator.Value;  //Change the velocity of the animator
 
             if (Mathf.Abs(VerticalSmooth) < zero) VerticalSmooth = 0;
             if (Mathf.Abs(HorizontalSmooth) < zero) HorizontalSmooth = 0;
@@ -1352,12 +1416,14 @@ namespace MalbersAnimations.Controller
 
             if (distance == 0) distance = Pivot_Multiplier * ScaleFactor; //IMPORTANT
 
+            var twoPivots = Has_Pivot_Hip && Has_Pivot_Chest;
+            Transform hitChestTransform = null;
+
             if (AlignCast(Main_Pivot_Point, out hit_Chest, distance)) //MWC: was Physics.Raycast — routed through AlignCast for the SphereCast option
             {
                 var hitChestCollider = hit_Chest.collider;
-                var hitChestTransform = hit_Chest.transform;
-                if (MTools.Layer_in_LayerMask(hitChestCollider.gameObject.layer, groundLayer.Value) && hitChestCollider.transform.SameHierarchy(transform))
-                { MDebug.LogWarning($"The Internal Collider [{hitChestCollider.name}] is on the Ground Layer Mask. Please change the Layer of the gameobject", hitChestCollider); }
+                hitChestTransform = hit_Chest.transform;
+                WarnInternalGroundCollider(hitChestCollider, false);
 
                 FrontRay = true;
 
@@ -1394,7 +1460,9 @@ namespace MalbersAnimations.Controller
                     MDebug.Draw_Arrow(hit_Chest.point + GizmoDeltaPos, SlopeDirection * 0.5f, Color.black, 0, 0.1f);
                 }
 
-                SetPlatform(hitChestTransform);
+                //With a Hip Pivot the Platform is the one under the Hip (set below). Setting the Chest one first swapped the Platform twice
+                //per cycle when the rays hit different colliders: Ground Changer reactions and OnPlatformChanged ran on every cycle
+                if (!twoPivots) SetPlatform(hitChestTransform);
 
                 //Physic Logic (Push RigidBodies Down with the Weight)
                 AddForceToGround(hitChestCollider, hit_Chest.point);
@@ -1405,7 +1473,7 @@ namespace MalbersAnimations.Controller
                 Reset_Platform();
             }
 
-            if (Has_Pivot_Hip && Has_Pivot_Chest) //Ray From the Hip to the ground
+            if (twoPivots) //Ray From the Hip to the ground
             {
                 var hipPoint = Pivot_Hip.World(t);
 
@@ -1415,8 +1483,7 @@ namespace MalbersAnimations.Controller
                 {
                     var hitHipCollider = hit_Hip.collider;
 
-                    if (MTools.Layer_in_LayerMask(hitHipCollider.gameObject.layer, groundLayer.Value) && hitHipCollider.transform.SameHierarchy(transform))
-                    { MDebug.LogWarning($"The Internal Collider [{hitHipCollider}] is on the Ground Layer Mask. Please change the Layer of the gameobject", hitHipCollider); }
+                    WarnInternalGroundCollider(hitHipCollider, true);
 
                     MainRay = true;
 
@@ -1440,6 +1507,7 @@ namespace MalbersAnimations.Controller
                 {
                     MainRay = false;
 
+                    if (FrontRay) SetPlatform(hitChestTransform); //Same sequence as before when only the Chest ray hits: Chest Platform, then reset
                     Reset_Platform();
 
                     if (FrontRay)
@@ -1464,6 +1532,31 @@ namespace MalbersAnimations.Controller
             CalculateSurfaceNormal();
         }
 
+        /// <summary>Last collider checked by WarnInternalGroundCollider on the Chest ray</summary>
+        private Collider lastChestGroundChecked;
+        /// <summary>Last collider checked by WarnInternalGroundCollider on the Hip ray</summary>
+        private Collider lastHipGroundChecked;
+
+        /// <summary>Warns when a ground ray hits a collider of the animal itself. Checked once per collider, in the Editor only (it walked the parents of the ground collider on every cast)</summary>
+        [System.Diagnostics.Conditional("UNITY_EDITOR")]
+        private void WarnInternalGroundCollider(Collider hit, bool hipRay)
+        {
+            if (hipRay)
+            {
+                if (ReferenceEquals(hit, lastHipGroundChecked)) return;
+                lastHipGroundChecked = hit;
+            }
+            else
+            {
+                if (ReferenceEquals(hit, lastChestGroundChecked)) return;
+                lastChestGroundChecked = hit;
+            }
+
+            if (hit.transform.SameHierarchy(t))
+                MDebug.LogWarning($"The Internal Collider [{hit.name}] is on the Ground Layer Mask. Please change the Layer of the gameobject", hit);
+        }
+
+        /// <summary>Clears the Slope Direction values</summary>
         public void ResetSlopeValues()
         {
             SlopeDirection = Vector3.zero;
@@ -1672,6 +1765,7 @@ namespace MalbersAnimations.Controller
             if (ActiveState.IsPersistent) return;        //If the State cannot be interrupted the ignored trying activating any other States
             if (Mode_PersistentState) return;             //The Modes are not allowing the States to Change
             if (JustActivateState) return;               //Do not try to activate a new state since there already a new one on Activation
+            if (ActiveState.IsPending || !ActiveState.CanExit) return; //No State can be activated: skip the whole loop (it was tested once per State)
 
             foreach (var trySt in states)
             {
@@ -1722,6 +1816,13 @@ namespace MalbersAnimations.Controller
         /// <summary> Profiler sample for the Movement System and the Position/Rotation application </summary>
         private static readonly ProfilerMarker k_Marker_Movement = new("MAnimal.Movement");
 
+        /// <summary>True when the Animator Update Mode is Fixed (Animate Physics). Cached at the start of every OnAnimalMove cycle</summary>
+        private bool AnimFixed;
+        /// <summary>True when the Animator Update Mode is Normal. Cached at the start of every OnAnimalMove cycle</summary>
+        private bool AnimNormal;
+        /// <summary>Delta Time of the previous OnAnimalMove cycle (0 on the first one). DeltaPos is the movement made during that cycle</summary>
+        private float LastDeltaTime;
+
         //private bool JustAnimatorMove;
         protected virtual void OnAnimatorMove()
         {
@@ -1743,10 +1844,13 @@ namespace MalbersAnimations.Controller
         {
             CurrentCycle = (CurrentCycle + 1) % 999999999;
 
-            DeltaTime = Anim.updateMode == UnityVersionCompat.AnimatorFixed ?
-              Time.fixedDeltaTime
-                 : Time.deltaTime
-                 ;
+            //Read the Animator Update Mode once per cycle (the native property was read around 8 times)
+            var updateMode = Anim.updateMode;
+            AnimFixed = updateMode == UnityVersionCompat.AnimatorFixed;
+            AnimNormal = updateMode == AnimatorUpdateMode.Normal;
+
+            LastDeltaTime = DeltaTime; //Delta Time of the previous cycle: DeltaPos is the movement made during it
+            DeltaTime = AnimFixed ? Time.fixedDeltaTime : Time.deltaTime;
 
             DeltaPos = Position - LastPosition + DeltaPlatformPos;                    //DeltaPosition from the last frame
 
@@ -1762,7 +1866,7 @@ namespace MalbersAnimations.Controller
             //never contains the character's own movement — Inertia/HorizontalSpeed/HorizontalVelocity were ~0 and
             //states inheriting momentum (JumpBasic forward movement, Fall) got nothing. Add the last frame's
             //self-movement so DeltaPos matches the Fixed-mode semantics (where physics moves the body between calls).
-            if (Anim.updateMode == AnimatorUpdateMode.Normal)
+            if (AnimNormal)
             {
                 DeltaPos += LastSelfMove;
                 LastSelfMove = Vector3.zero;
@@ -1782,13 +1886,6 @@ namespace MalbersAnimations.Controller
             if (ActiveState == null) return;
 
             Anim.speed = AnimatorSpeed * TimeMultiplier;
-
-            DeltaTime =
-                Anim.updateMode == UnityVersionCompat.AnimatorFixed ?
-                Time.fixedDeltaTime
-                : Time.deltaTime
-                ;
-
 
             k_Marker_States.Begin();
 
@@ -1876,7 +1973,16 @@ namespace MalbersAnimations.Controller
             MovementSystem();
             k_Marker_Movement.End();
 
-            if (float.IsNaN(AdditivePosition.x)) return;
+            if (float.IsNaN(additivePosition.x) || float.IsNaN(additivePosition.y) || float.IsNaN(additivePosition.z))
+            {
+                //Never keep a NaN. The Additive values are only cleared at the end of this method, and ResetValues skips them
+                //on clips with no Root Motion, so the animal stayed frozen until a Root Motion clip played
+                additivePosition = Vector3.zero;
+                additiveRotation = Quaternion.identity;
+                InertiaPositionSpeed = Vector3.zero;
+                LastPosition = Position;
+                return;
+            }
 
             //Clear Y Movement
             if (ActiveMode != null && ActiveMode.ActiveAbility.NoYMovement)
@@ -1892,7 +1998,7 @@ namespace MalbersAnimations.Controller
             {
                 if (RB)
                 {
-                    if (Anim.updateMode == AnimatorUpdateMode.Normal)
+                    if (AnimNormal)
                     {
                         var SelfMove = KinematicSweep();
                         Position += SelfMove;
@@ -1904,7 +2010,7 @@ namespace MalbersAnimations.Controller
                         //velocity so physics only depenetrates; the movement stays fully transform-driven.
                         if (!RB.isKinematic) RB.SetLinearVelocity(Vector3.zero);
                     }
-                    else if (Anim.updateMode == UnityVersionCompat.AnimatorFixed)
+                    else if (AnimFixed)
                     {
                         if (RB.isKinematic)
                         {
@@ -1939,7 +2045,7 @@ namespace MalbersAnimations.Controller
             //CustomPatch: Added linear & angular alignment velocity
             //MWC: in Normal mode the movement is transform-driven (velocity is cleared above) — apply the extra
             //linear/angular alignment directly to the transform instead of the physics body
-            if (Anim.updateMode == AnimatorUpdateMode.Normal)
+            if (AnimNormal)
             {
                 if (ExtraAdditiveLinearVelocity != Vector3.zero) Position += ExtraAdditiveLinearVelocity * DeltaTime;
                 if (ExtraDeltaRotation != Quaternion.identity) Rotation *= ExtraDeltaRotation;
@@ -1952,7 +2058,7 @@ namespace MalbersAnimations.Controller
 
                     //The body velocity is only rebuilt this frame in Fixed mode with Position enabled. Otherwise '+=' added the
                     //extra on top of last frame's velocity every frame, so the push kept growing (e.g. an Aligner while Position is disabled)
-                    if (!DisablePosition && Anim.updateMode == UnityVersionCompat.AnimatorFixed)
+                    if (!DisablePosition && AnimFixed)
                         velocity += RB.GetLinearVelocity();
                     else if (!Grounded)
                         velocity += Vector3.Project(RB.GetLinearVelocity(), UpVector); //Keep the falling speed
@@ -1960,18 +2066,27 @@ namespace MalbersAnimations.Controller
                     RB.SetLinearVelocity(velocity);
                 }
 
-                RB.MoveRotation(RB.rotation * ExtraDeltaRotation);
+                //Only when there is an Extra Rotation (it ran on every cycle). Exact compare: Quaternion '!=' is approximate and would drop tiny rotations
+                var extraRot = ExtraDeltaRotation;
+                if (extraRot.x != 0f || extraRot.y != 0f || extraRot.z != 0f || extraRot.w != 1f)
+                    RB.MoveRotation(RB.rotation * extraRot);
             }
 
             LastPosition = Position;
         }
 
+        /// <summary>Sweeps the Main Collider along the movement of this cycle. Returns the movement that fits: up to the obstacle, plus the slide of what is left</summary>
         private Vector3 KinematicSweep()
         {
-            if (MainCollider == null || !MainCollider.enabled) return AdditivePosition * TimeMultiplier; //No collider, no sweep
+            var direction = AdditivePosition * TimeMultiplier; //Full movement of this cycle
 
-            float distance = AdditivePosition.magnitude * TimeMultiplier;
-            var direction = AdditivePosition * TimeMultiplier;
+            if (MainCollider == null || !MainCollider.enabled) return direction; //No collider, no sweep
+
+            float distance = direction.magnitude;
+
+            if (distance < 0.00001f) return direction; //Not moving: nothing to sweep, skip the cast
+
+            var moveDir = direction / distance;
 
             Vector3 SweepResult;
 
@@ -1989,7 +2104,7 @@ namespace MalbersAnimations.Controller
             var point1 = pos + CapsuleDir * halfHeight;
             var point2 = pos - CapsuleDir * halfHeight;
 
-            if (Physics.CapsuleCast(point1, point2, radius, AdditivePosition.normalized, out var hit, distance, GroundLayer, QueryTriggerInteraction.Ignore))
+            if (Physics.CapsuleCast(point1, point2, radius, moveDir, out var hit, distance, GroundLayer, QueryTriggerInteraction.Ignore))
             //   if (RB.SweepTest(AdditivePosition.normalized, out RaycastHit hit, distance, QueryTriggerInteraction.Ignore))
             {
                 // A. PUSHING DYNAMIC OBJECTS
@@ -2005,15 +2120,20 @@ namespace MalbersAnimations.Controller
 
                 if (debugGizmos) MDebug.DrawRay(hit.point, hit.normal * 0.5f, Color.red, 1);
 
-                SweepResult = (direction * allowedDistance) + Vector3.Project(direction, UpVector);
+                //Move up to the obstacle. It was (direction * allowedDistance): the movement is not a unit vector, so the result
+                //was a distance multiplied by a distance and the character barely advanced towards what it hit
+                var advance = moveDir * allowedDistance;
 
-                //Horizontal Slide
-                Vector3 slide = Vector3.ProjectOnPlane(direction, hit.normal);
+                //The vertical movement is never blocked here (the ground alignment takes care of it), same as before
+                SweepResult = Vector3.ProjectOnPlane(advance, UpVector) + Vector3.Project(direction, UpVector);
+
+                //Horizontal Slide of what is left of the movement after the contact
+                Vector3 slide = Vector3.ProjectOnPlane(direction - advance, hit.normal);
                 slide = Vector3.ProjectOnPlane(slide, UpVector);
                 SweepResult += slide;
             }
             else
-                SweepResult = AdditivePosition * TimeMultiplier;
+                SweepResult = direction;
 
             return SweepResult;
         }
@@ -2043,13 +2163,17 @@ namespace MalbersAnimations.Controller
         /// <summary> Resets Additive Rotation and Additive Position to their default</summary>
         private void ResetValues()
         {
+            //Updated before the early return below: on clips with no Root Motion (most in place animations) it kept the value of the last Root Motion frame
+            //In Normal mode the body velocity is cleared every cycle (transform-driven movement), use DeltaPos there (Swim, WallRun and others read it)
+            DeltaVelocity = (RB && AnimFixed) ? RB.GetLinearVelocity() * DeltaTime : DeltaPos;
+
             //The animator might be set to UPDATE(0) due to the IK which breaks the RootMotion
             if (Anim.deltaPosition == Vector3.zero && Anim.deltaRotation == Quaternion.identity)
             {
                 return;
             }
 
-            var deltaTime = Anim.updateMode == AnimatorUpdateMode.Normal ? Time.deltaTime : Time.fixedDeltaTime;
+            var deltaTime = AnimNormal ? Time.deltaTime : Time.fixedDeltaTime;
 
 
             DeltaRootMotion = RootMotion && GroundRootPosition ? (Anim.deltaPosition * CurrentSpeedSet.RootMotionPos) :
@@ -2075,14 +2199,6 @@ namespace MalbersAnimations.Controller
             //  Debug.Log($"DeltaPos : {DeltaPos.magnitude/DeltaTime:F3} ");
 
             //CurrentCycle = (CurrentCycle + 1) % 999999999;
-
-            if (RB)
-            {
-                //MWC: in Normal mode the body velocity is cleared every cycle (transform-driven movement) —
-                //use DeltaPos there so DeltaVelocity stays meaningful (Swim, WallRun and others read it)
-                DeltaVelocity = Anim.updateMode == UnityVersionCompat.AnimatorFixed ? RB.GetLinearVelocity() * DeltaTime : DeltaPos;
-            }
-            else DeltaVelocity = DeltaPos;
         }
 
         #region Inputs 
@@ -2226,8 +2342,16 @@ namespace MalbersAnimations.Controller
             }
 
             //??
-            if (LockForwardMovement) move = Vector3.Project(move, MainCamera.forward);
-            if (LockHorizontalMovement) move = Vector3.Project(move, MainCamera.right);
+            if (LockForwardMovement || LockHorizontalMovement)
+            {
+                var cam = MainCamera;
+
+                if (cam) //There may be no camera (it threw with a Locked axis)
+                {
+                    if (LockForwardMovement) move = Vector3.Project(move, cam.forward);
+                    if (LockHorizontalMovement) move = Vector3.Project(move, cam.right);
+                }
+            }
 
 
             //If the State use KeepForward then ignore when the movement is Zero. Use the last one
@@ -2313,12 +2437,15 @@ namespace MalbersAnimations.Controller
         }
 
         private bool inTurnLimit;
+        /// <summary>Calculates the Movement Axis while Strafing, relative to the Aim Direction</summary>
         private void StrafeWithDirection(float UpDown)
         {
-            var Dir = Vector3.ProjectOnPlane(Aimer.RawAimDirectionNoRayCast.normalized, UpVector).normalized;
+            var aimDirection = Aimer ? Aimer.RawAimDirectionNoRayCast : Forward; //No Aim component: strafe around the Forward direction (it threw)
+
+            var Dir = Vector3.ProjectOnPlane(aimDirection.normalized, UpVector).normalized;
             var M = Move_Direction;
 
-            var cross = Quaternion.AngleAxis(90, UpVector) * Aimer.RawAimDirectionNoRayCast;
+            var cross = Quaternion.AngleAxis(90, UpVector) * aimDirection;
             cross = Vector3.ProjectOnPlane(cross, UpVector).normalized;
 
             var turnAmount = Vector3.Dot(cross, M);
@@ -2390,7 +2517,12 @@ namespace MalbersAnimations.Controller
                 if (ClampGravitySpeed > 0)
                 {
                     var ExternalForceGravity = Vector3.Project(CurrentExternalForce, Gravity); //Make sure to take into account the external force
-                    var GoingDownMovement = Vector3.Project(DeltaPos, Gravity); //
+                    //Speed (m/s), not DeltaPos: it compared the metres moved in one cycle with a speed, so the clamp only acted above
+                    //[Clamp] metres per cycle (1000 m/s with a Clamp of 20 at 50 cycles per second) and the fall kept accelerating.
+                    //DeltaPos is the movement of the PREVIOUS cycle, so it is divided by that cycle's Delta Time: in Normal mode the
+                    //frame time changes on every cycle, and using the current one let the speed creep up to 1.5 times the Clamp
+                    var lastDeltaTime = LastDeltaTime > 0 ? LastDeltaTime : DeltaTime;
+                    var GoingDownMovement = lastDeltaTime > 0 ? Vector3.Project(DeltaPos, Gravity) / lastDeltaTime : Vector3.zero;
 
                     var GravityAndExternal = GoingDownMovement + ExternalForceGravity;
 

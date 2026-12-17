@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 3b683827da2240a4fad0cfa8f9f5c6bf
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.5.3d
+  assetPath: Assets/Malbers Animations/Common/AI Skills/creating-animal-states/templates/Editor/StateAnimatorSetup.cs.txt
+  uploadId: 1083314

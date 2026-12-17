@@ -627,19 +627,67 @@ MonoBehaviour:
   debug: 1
   automatic:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   Limit:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: -1
     Variable: {fileID: 0}
   DisableAfterUsed:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  DisableDelay:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   BoneOnly: 0
   Angle: 360
   Weight: 0.647
+  zoneID:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue: -1
+    Variable: {fileID: 0}
   DoubleSide: 0
   Flip: 0
   ShowActionID: 1
@@ -652,15 +700,30 @@ MonoBehaviour:
   SetStanceAsDefault: 0
   Layer:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue:
       serializedVersion: 2
       m_Bits: 1048576
     Variable: {fileID: 0}
   stateStatus:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
-  tags: []
   m_Tags:
     tags: []
   tagUpdated: 1
@@ -670,32 +733,88 @@ MonoBehaviour:
   ActionID: {fileID: 11400000, guid: 15ee8129371c0c846a343b871949eea5, type: 2}
   modeIndex:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: -99
     Variable: {fileID: 0}
   m_abilityStatus: 0
   AbilityTime: 3
   Force:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 10
     Variable: {fileID: 0}
   EnterAcceleration:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 2
     Variable: {fileID: 0}
   ExitDrag:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 4
     Variable: {fileID: 0}
   LimitForce:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 8
     Variable: {fileID: 0}
   ForceGrounded:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   ForceAirControl:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   ForceMode: 0
@@ -719,18 +838,16 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   EnterReaction:
-    rid: -2
+    reactions: []
   ExitReaction:
-    rid: -2
+    reactions: []
   ActivationReaction:
-    rid: -2
+    reactions: []
   ZoneCollider: {fileID: 0}
   Editor_Tabs1: 0
   references:
     version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+    RefIds: []
 --- !u!114 &469384924
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1074,6 +1191,7 @@ MonoBehaviour:
   Rect: {x: 1, y: 1, z: 1}
   Center: {x: 0, y: 0, z: 0}
   FirstSearch: 1
+  CapsuleMesh: {fileID: 0}
 --- !u!1 &673226350
 GameObject:
   m_ObjectHideFlags: 0
@@ -1429,7 +1547,7 @@ GameObject:
   m_Component:
   - component: {fileID: 842111836}
   - component: {fileID: 842111838}
-  - component: {fileID: 842111837}
+  - component: {fileID: 842111839}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -1456,7 +1574,15 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &842111837
+--- !u!222 &842111838
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 842111835}
+  m_CullTransparentMesh: 1
+--- !u!114 &842111839
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1465,7 +1591,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 842111835}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -1476,28 +1602,78 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 20
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1
-  m_Text: Get near the animals and they will flee to a Safe zone
---- !u!222 &842111838
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 842111835}
-  m_CullTransparentMesh: 1
+  m_text: Get near the animals and they will flee to a Safe zone
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 20
+  m_fontSizeBase: 20
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &916203702
 GameObject:
   m_ObjectHideFlags: 0
@@ -1849,6 +2025,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   BiDirectional: 1
+  ReactionsConditions:
+    conditions: []
+    active: 0
   StartReaction:
     reactions:
     - rid: 7347017048598773859
@@ -1866,11 +2045,13 @@ MonoBehaviour:
   end: {fileID: 2111116885}
   width: 3.94
   AlignRotation: 1
+  UseAnimRotation: 1
   UseDirection: 1
   SwapYZ: 0
   LinkDirection: 1
   InputAxisFromStart: {x: 0, y: 0, z: 1}
   InputAxisFromEnd: {x: 0, y: 0, z: 1}
+  MinAlignAngle: 1.5
   debug: 1
   navMeshLink: {fileID: 1226183303}
   gizmoSize: 1
@@ -1885,11 +2066,23 @@ MonoBehaviour:
         useLocal: 0
         localTarget: {fileID: 0}
         delay: 0
+        useCondition: 0
+        condition:
+          conditions: []
+          active: 0
         type: 0
         ID: {fileID: 11400000, guid: 4dc5ca673dc60d346a62529c8a9bd8ff, type: 2}
         abilityStatus: 0
         Ability:
           UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
           ConstantValue: 9
           Variable: {fileID: 0}
         HasCoolDown: 1
@@ -2449,6 +2642,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   BiDirectional: 1
+  ReactionsConditions:
+    conditions: []
+    active: 0
   StartReaction:
     reactions:
     - rid: 7347017048598773859
@@ -2466,11 +2662,13 @@ MonoBehaviour:
   end: {fileID: 1879342540}
   width: 5.06
   AlignRotation: 1
+  UseAnimRotation: 1
   UseDirection: 1
   SwapYZ: 0
   LinkDirection: 1
   InputAxisFromStart: {x: 0, y: 0, z: 1}
   InputAxisFromEnd: {x: 0, y: 0, z: 1}
+  MinAlignAngle: 1.5
   debug: 1
   navMeshLink: {fileID: 1680669076}
   gizmoSize: 1
@@ -2485,11 +2683,23 @@ MonoBehaviour:
         useLocal: 0
         localTarget: {fileID: 0}
         delay: 0
+        useCondition: 0
+        condition:
+          conditions: []
+          active: 0
         type: 0
         ID: {fileID: 11400000, guid: 4dc5ca673dc60d346a62529c8a9bd8ff, type: 2}
         abilityStatus: 0
         Ability:
           UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
           ConstantValue: 9
           Variable: {fileID: 0}
         HasCoolDown: 1
@@ -2610,6 +2820,7 @@ MonoBehaviour:
   Rect: {x: 1, y: 1, z: 1}
   Center: {x: 0, y: 0, z: 0}
   FirstSearch: 1
+  CapsuleMesh: {fileID: 0}
 --- !u!1 &1767393836
 GameObject:
   m_ObjectHideFlags: 0
@@ -2836,6 +3047,7 @@ MonoBehaviour:
   Rect: {x: 1, y: 1, z: 1}
   Center: {x: 0, y: 0, z: 0}
   FirstSearch: 1
+  CapsuleMesh: {fileID: 0}
 --- !u!1 &1812416650
 GameObject:
   m_ObjectHideFlags: 0

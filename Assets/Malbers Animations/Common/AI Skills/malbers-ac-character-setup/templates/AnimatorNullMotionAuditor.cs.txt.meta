@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c38a4190b7629844e9c2ed3e0b89d4bd
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.5.3d
+  assetPath: Assets/Malbers Animations/Common/AI Skills/malbers-ac-character-setup/templates/AnimatorNullMotionAuditor.cs.txt
+  uploadId: 1083314

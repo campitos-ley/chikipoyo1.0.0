@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 5:14pm
+// Last Change: 11/23/2026 5:57pm
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -10,6 +10,9 @@ using UnityEditor;
 namespace MalbersAnimations.Utilities
 {
     /// <summary>Static lookup from a Collider to the TriggerTarget living on its GameObject, plus every live TriggerTarget</summary>
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Cleans itself on scene load, unload and Play Mode changes
+#endif
     public static class TriggerRegistry
     {
         private static readonly HashSet<TriggerTarget> AllTargets = new();

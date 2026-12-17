@@ -232,7 +232,7 @@ Material:
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
-    - _Color: {r: 0.17367749, g: 0.17457163, b: 0.17735851, a: 1}
+    - _Color: {r: 0.15399782, g: 0.15565108, b: 0.16226411, a: 1}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Emission_Color: {r: 0, g: 0, b: 0, a: 0}

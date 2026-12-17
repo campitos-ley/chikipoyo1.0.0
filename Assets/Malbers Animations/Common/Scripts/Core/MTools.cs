@@ -1,4 +1,4 @@
-﻿// Last Change: 10/27/2026 1:06pm
+﻿// Last Change: 11/23/2026 5:57pm
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,6 +18,9 @@ using UnityEditor;
 namespace MalbersAnimations
 {
     /// <summary>Redundant functions to be used all over the assets</summary>
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Shared yield instructions and default curves, never reset
+#endif
     public static class MTools
     {
         /// <summary> Shared WaitForFixedUpdate for coroutines. It holds no state, so one instance can be yielded by every coroutine </summary>

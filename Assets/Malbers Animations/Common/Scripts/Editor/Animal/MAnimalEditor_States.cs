@@ -1,3 +1,4 @@
+// Last Change: 12/12/2026 12:20pm
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -13,6 +14,7 @@ namespace MalbersAnimations.Controller
     {
         #region States Stuff
 
+        /// <summary>Draws the States tab: list, selected State inspector and save buttons</summary>
         private void ShowStates()
         {
             using (new GUILayout.VerticalScope(EditorStyles.helpBox))
@@ -20,14 +22,7 @@ namespace MalbersAnimations.Controller
                 using (new GUILayout.HorizontalScope())
                 {
                     EditorGUILayout.PropertyField(OverrideStartState, G_OverrideStartState);
-                    CloneStates.boolValue = GUILayout.Toggle(CloneStates.boolValue, G_CloneStates, EditorStyles.miniButton, GUILayout.Width(85));
                     MalbersEditor.DrawDebugIcon(DebugStates, MTools.MBlue);
-                }
-                //  EditorGUI.indentLevel--;
-
-                if (!CloneStates.boolValue)
-                {
-                    EditorGUILayout.HelpBox("Disable Clone States only when you are setting values and debugging while playing. ", MessageType.Warning);
                 }
 
 
@@ -87,6 +82,12 @@ namespace MalbersAnimations.Controller
                             {
                                 if (StatePopupList.Length != m.states.Count) StateArray_Popup();
                                 SelectedState.intValue = EditorGUILayout.Popup(SelectedState.intValue, StatePopupList, popupStyle, GUILayout.Width(20));
+                            }
+
+                            if (Application.isPlaying && StateObj.Original != null &&
+                                GUILayout.Button(G_SaveState, GUILayout.Width(45)))
+                            {
+                                StateEd.SaveToOriginal(StateObj);
                             }
 
                             showStateEditor = MalbersEditor.Foldout(ShowStateInInspector, $"ID [{StateObj.ID.ID}] ");

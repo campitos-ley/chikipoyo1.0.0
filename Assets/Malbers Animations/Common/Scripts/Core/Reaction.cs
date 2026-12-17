@@ -1,4 +1,4 @@
-﻿// Last Change: 9/17/2026 5:33pm
+﻿// Last Change: 11/23/2026 5:57pm
 using MalbersAnimations.Conditions; //MWC — per-reaction condition gate
 using System;
 using UnityEngine;
@@ -26,10 +26,14 @@ namespace MalbersAnimations.Reactions
     }
 
     [Serializable]
-    public abstract class Reaction
+    public abstract partial class Reaction
     {
         [HideInInspector] public string desc = string.Empty;
 
+        /// <summary>Shared runner of the delayed Reactions, created on first use</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static MonoBehaviour Delay;
 
         /// <summary>Instant Reaction ... without considering Active or Delay parameters</summary>

@@ -1,3 +1,4 @@
+// Last Change: 11/23/2026 5:57pm
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,7 +21,7 @@ namespace MalbersAnimations.Controller
     /// </summary>
     [AddComponentMenu("Malbers/Animal Controller/Zone2 (Reaction Zone)")]
     [SelectionBase]
-    public class Zone2 : MonoBehaviour, IZone
+    public partial class Zone2 : MonoBehaviour, IZone
     {
         public bool debug;
 
@@ -105,6 +106,9 @@ namespace MalbersAnimations.Controller
         internal HashSet<Collider> m_Colliders = new();
 
         /// <summary>Keep a Track of all the Reaction Zones on the Scene</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static List<Zone2> Zones;
 
         /// <summary>Tags the entering collider needs (MWC: reads m_Tags, the list shown in the Inspector, like Zone does)</summary>
@@ -184,7 +188,7 @@ namespace MalbersAnimations.Controller
             m_Colliders = new();        //Clear the Colliders
             JustExitAnimal = null;
 
-            Zones.Remove(this);         //Remove the Reaction Zone from the global list
+            Zones?.Remove(this);         //Remove the Reaction Zone from the global list
         }
 
         private void OnValidate()

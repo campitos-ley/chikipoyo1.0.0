@@ -1,0 +1,115 @@
+using System.Collections.Generic;
+using MalbersAnimations;             // Stats, StatID, StatOption, StatModifier, StatElement, IMDamage
+using MalbersAnimations.Reactions;   // Reaction2
+using UnityEngine;
+
+namespace MyGame
+{
+    /// <summary>
+    /// Heals or hurts every character standing inside this trigger, once every 'interval' seconds
+    /// (lava, poison gas, healing spring, regeneration aura).
+    /// - Through Damageable = false: changes the Stat directly (no hit reaction, no damage events).
+    /// - Through Damageable = true: sends a real hit to the character's IMDamage (MDamageable), so the
+    ///   Damage reaction, element multipliers, profiles and OnReceivingDamage all apply.
+    /// Works from any assembly: it only uses public Animal Controller API.
+    /// </summary>
+    [RequireComponent(typeof(Collider))]
+    public class StatZone : MonoBehaviour
+    {
+        [Tooltip("Stat to change on the characters inside (E.g. Health)")]
+        public StatID stat;
+
+        [Tooltip("How to change it. SubstractValue hurts, AddValue heals")]
+        public StatOption option = StatOption.SubstractValue;
+
+        [Tooltip("Amount applied on every tick (the Stat Multiplier is applied on top)")]
+        public float amount = 5f;
+
+        [Tooltip("Seconds between ticks")]
+        [Min(0.05f)] public float interval = 1f;
+
+        [Tooltip("Send the change as a hit through the character's MDamageable (reaction, elements, profiles)")]
+        public bool throughDamageable = false;
+
+        [Tooltip("Optional element of the hit (only used when Through Damageable is on)")]
+        public StatElement element;
+
+        [Tooltip("Layers of the characters to affect. Animal Controller characters use the Animal layer (20)")]
+        public LayerMask layers = 1 << 20;
+
+        //Several colliders of the same character can be inside: count them so the character is removed only when all left
+        private readonly Dictionary<Stats, int> inside = new();
+        private readonly List<Stats> buffer = new();
+        private float timer;
+
+        private void Reset() => GetComponent<Collider>().isTrigger = true;
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.isTrigger || (layers.value & (1 << other.gameObject.layer)) == 0) return;
+
+            var stats = other.GetComponentInParent<Stats>();
+            if (stats == null) return;
+
+            inside.TryGetValue(stats, out var count);
+            inside[stats] = count + 1;
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            var stats = other.GetComponentInParent<Stats>();
+            if (stats == null || !inside.TryGetValue(stats, out var count)) return;
+
+            if (count <= 1) inside.Remove(stats);
+            else inside[stats] = count - 1;
+        }
+
+        private void OnDisable() => inside.Clear();
+
+        private void Update()
+        {
+            if (inside.Count == 0 || stat == null) return;
+
+            timer += Time.deltaTime;
+            if (timer < interval) return;
+            timer = 0f;
+
+            buffer.Clear();
+            buffer.AddRange(inside.Keys); //Copy: a tick can kill/disable a character and change the dictionary
+
+            foreach (var stats in buffer)
+            {
+                //A destroyed or disabled character never sends OnTriggerExit
+                if (stats == null || !stats.isActiveAndEnabled) { inside.Remove(stats); continue; }
+
+                Apply(stats);
+            }
+        }
+
+        private void Apply(Stats stats)
+        {
+            if (throughDamageable)
+            {
+                //The main Damageable usually sits on the same GameObject as the Stats and the MAnimal
+                var damageable = stats.GetComponent<IMDamage>();
+
+                if (damageable != null)
+                {
+                    var modifier = new StatModifier(stat, amount) { modify = option };
+                    var direction = (stats.transform.position - transform.position).normalized;
+
+                    damageable.ReceiveDamage(direction, stats.transform.position, gameObject, modifier,
+                        false,              //critical
+                        new Reaction2(),    //no custom reaction: the Damageable plays its own
+                        false,              //pure damage (true = skip the Damageable multipliers)
+                        element,
+                        false);             //missed
+                    return;
+                }
+            }
+
+            //Direct change. Respects the Stat Multiplier, Immune and Active, but plays no reaction
+            stats.Stat_ModifyValue(stat, amount, option);
+        }
+    }
+}

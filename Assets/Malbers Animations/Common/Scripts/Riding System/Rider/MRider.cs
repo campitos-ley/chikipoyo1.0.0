@@ -1,4 +1,4 @@
-﻿// Last Change: 9/24/2026 1:13pm
+﻿// Last Change: 12/6/2026 10:43am
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.Events;
@@ -8,8 +8,7 @@ using System.Linq;
 using System;
 using MalbersAnimations.Controller;
 using MalbersAnimations.Conditions;
-using MalbersAnimations.Reactions; //MWC: Reactions equivalent to the Rider UnityEvents
-
+using MalbersAnimations.Reactions;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -1794,7 +1793,7 @@ namespace MalbersAnimations.HAP
     [CustomEditor(typeof(MRider), true)]
     public class MRiderEd : Editor
     {
-        public readonly string version = "Riding System - HAP [4.5.3c]";
+        public readonly string version = "Riding System - HAP [4.5.3d]";
 
         protected MRider M;
 

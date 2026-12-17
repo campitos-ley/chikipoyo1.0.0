@@ -1,0 +1,203 @@
+using MalbersAnimations.Scriptables;
+using System.Collections.Generic;
+using UnityEngine;
+
+// Reference implementation for the creating-animal-states skill (Animal Controller 1.5.x).
+// Place this file INSIDE the MalbersAnimations assembly definition, i.e. anywhere under
+// Assets/Malbers Animations/Common/Scripts/ except the Editor folder
+// (e.g. Assets/Malbers Animations/Common/Scripts/Animal Controller/States/Custom/Dash.cs):
+//   - `internal override Reset()` only compiles inside that assembly
+//   - several helpers a State calls on the animal are internal too
+// (the MAnimal States [+] menu lists State classes from every assembly, so the menu is not the reason).
+// Also create a StateID asset named exactly "Dash" (Assets > Create > Malbers Animations > ID > State).
+//
+// Animations are required and come from the user: at least one clip in the Animator base layer, inside a
+// sub-state machine entered from Any State (StateOn + State == ID), with the Tag "Dash". Without it the State
+// activates and stays [Pending] forever. This example expects a looping clip and, optionally, a stop clip
+// played when StateExitStatus == 1.
+//
+// What it demonstrates:
+//   - input-driven activation with an extra world check (TryActivate)
+//   - capturing data at Activate(), acting only once the tagged animation plays (InCoreAnimation)
+//   - moving through animal.AdditivePosition, scaled by deltaTime and ScaleFactor
+//   - three exit paths: time, obstacle (with an Exit Status), and losing the ground (hand over to Fall)
+//   - StateFloat for blend trees, ResetStateValues vs RestoreAnimalOnExit, editor defaults and gizmos
+//
+// Animator: sub-state machine "Dash"; Any State -> Dash with [StateOn] AND [State Equals <Dash ID>];
+// the dash animation state tagged "Dash"; exit with [State NotEquals <Dash ID>].
+// Optional: a second animation for StateExitStatus == 1 (stopped by a wall).
+
+namespace MalbersAnimations.Controller
+{
+    /// <summary>Short burst of forward speed. Exits on time, on an obstacle ahead, or when the ground disappears.</summary>
+    [AddTypeMenu("Custom/Dash")]
+    public class Dash : State
+    {
+        /// <summary>Must equal the StateID asset name and the Animator tag.</summary>
+        public override string StateIDName => "Dash";
+
+        [Header("Dash Parameters")]
+        [Tooltip("Forward speed added on top of the current Speed Modifier (units per second)")]
+        public FloatReference DashSpeed = new(8f);
+
+        [Tooltip("How long the dash lasts, in seconds. Exit Status 0")]
+        public FloatReference DashTime = new(0.4f);
+
+        [Tooltip("Ray length ahead of the animal to look for obstacles")]
+        public FloatReference ObstacleRay = new(0.6f);
+
+        [Tooltip("Layers that stop the dash")]
+        public LayerReference ObstacleLayer = new(1);
+
+        [Tooltip("Exit Status sent to the Animator when a wall stops the dash")]
+        public int BlockedExitStatus = 1;
+
+        /// <summary>Seconds spent inside the core animation.</summary>
+        private float elapsed;
+
+        /// <summary>World direction captured at activation so the dash does not curve with later input.</summary>
+        private Vector3 dashDirection;
+
+        /// <summary>Input pressed (base) + grounded + nothing directly ahead.</summary>
+        public override bool TryActivate()
+        {
+            return base.TryActivate() && animal.Grounded && !ObstacleAhead();
+        }
+
+        /// <summary>Capture the dash direction. The animation has not started yet here.</summary>
+        public override void Activate()
+        {
+            base.Activate(); //Mandatory: sets ActiveState, Animator parameters, speed set, pending flag.
+
+            dashDirection = animal.Forward;
+            elapsed = 0f;
+
+            animal.UseCameraInput = false; //Dash is relative to the character, not the camera (restored on exit)
+        }
+
+        /// <summary>First frame of the animation tagged [Dash]. Pose-dependent setup goes here.</summary>
+        public override void EnterCoreAnimation()
+        {
+            Debugging("Dash core animation started");
+        }
+
+        /// <summary>Push the animal forward every frame while the tagged animation plays.</summary>
+        public override void OnStateMove(float deltaTime)
+        {
+            if (!InCoreAnimation) return; //Still transitioning in: do nothing
+
+            elapsed += deltaTime;
+
+            animal.AdditivePosition += DashSpeed * ScaleFactor * deltaTime * dashDirection;
+
+            SetFloat(Mathf.Clamp01(elapsed / DashTime)); //StateFloat 0..1, handy for a blend tree
+        }
+
+        /// <summary>Called only while CanExit is true. Every branch must end in an AllowExit call.</summary>
+        public override void TryExitState(float deltaTime)
+        {
+            if (!animal.Grounded)
+            {
+                Debugging("[Allow Exit] Lost the ground. Exit to Fall");
+                AllowExit(StateEnum.Fall);
+                return;
+            }
+
+            if (ObstacleAhead())
+            {
+                Debugging("[Allow Exit] Obstacle ahead");
+                AllowExit(-1, BlockedExitStatus); //No forced next state; StateExitStatus = 1 for a "bump" animation
+                return;
+            }
+
+            if (elapsed >= DashTime)
+            {
+                Debugging("[Allow Exit] Dash time elapsed");
+                AllowExit();
+            }
+        }
+
+        /// <summary>Clear only this state's own fields. No animal calls here.</summary>
+        public override void ResetStateValues()
+        {
+            elapsed = 0f;
+            dashDirection = Vector3.zero;
+        }
+
+        /// <summary>Undo everything Activate/OnStateMove changed on the animal.</summary>
+        public override void RestoreAnimalOnExit()
+        {
+            animal.ResetCameraInput();
+        }
+
+        /// <summary>Raycast from the main pivot along Forward for ObstacleRay units.</summary>
+        private bool ObstacleAhead()
+        {
+            var origin = animal.Main_Pivot_Point;
+            var distance = ObstacleRay * ScaleFactor;
+            var blocked = Physics.Raycast(origin, animal.Forward, distance, ObstacleLayer.Value, IgnoreTrigger);
+
+            if (GizmoDebug) MDebug.DrawRay(origin, animal.Forward * distance, blocked ? Color.red : Color.green);
+
+            return blocked;
+        }
+
+#if UNITY_EDITOR
+        /// <summary>Runs once when the state is added through the MAnimal [+] menu: gives it a Speed Set.</summary>
+        public override void SetSpeedSets(MAnimal animal)
+        {
+            const string setName = "Dash";
+
+            if (animal.SpeedSet_Get(setName) == null)
+            {
+                animal.speedSets.Add(new MSpeedSet()
+                {
+                    name = setName,
+                    StartVerticalIndex = new IntReference(1),
+                    TopIndex = new IntReference(1),
+                    states = new List<StateID>(1) { ID },
+                    Speeds = new List<MSpeed>() { new MSpeed(setName, 1, 4, 4) }
+                });
+            }
+        }
+
+        /// <summary>Editor defaults when the asset is created. base.Reset() finds the StateID asset named [StateIDName].</summary>
+        internal override void Reset()
+        {
+            base.Reset();
+
+            Input = "Dash";
+            EnterCooldown.Value = 0.5f;
+
+            General = new AnimalModifier()
+            {
+                modify = (modifier)(-1), //Apply every flag below; with modify == 0 nothing is applied
+                RootMotion = true,
+                RootMotionRotation = true,
+                Sprint = false,
+                Gravity = false,
+                Grounded = true,
+                OrientToGround = true,
+                CustomRotation = false,
+                FreeMovement = false,
+                AdditivePosition = true,
+                AdditiveRotation = false,
+                IgnoreLowerStates = true,
+                Persistent = false,
+                LockMovement = true,
+                LockInput = true,
+            };
+        }
+
+        /// <summary>Show the obstacle ray in the Scene view while not playing.</summary>
+        public override void StateGizmos(MAnimal animal)
+        {
+            if (!Application.isPlaying)
+            {
+                Gizmos.color = Color.cyan;
+                Gizmos.DrawRay(animal.Main_Pivot_Point, animal.Forward * ObstacleRay * animal.ScaleFactor);
+            }
+        }
+#endif
+    }
+}

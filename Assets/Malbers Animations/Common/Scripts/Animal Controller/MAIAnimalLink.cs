@@ -1,4 +1,4 @@
-﻿// Last Change: 11/7/2026 10:06am
+﻿// Last Change: 11/23/2026 5:57pm
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,8 +17,12 @@ namespace MalbersAnimations.Controller.AI
 {
     [AddComponentMenu("Malbers/AI/AI Animal Link")]
     [RequireComponent(typeof(NavMeshLink))]
-    public class MAIAnimalLink : MonoBehaviour
+    public partial class MAIAnimalLink : MonoBehaviour
     {
+        /// <summary>All the enabled AI Animal Links in the scene</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static List<MAIAnimalLink> OffMeshLinks;
         public bool BiDirectional = true;
 
@@ -95,7 +99,7 @@ namespace MalbersAnimations.Controller.AI
 
         protected virtual void OnDisable()
         {
-            OffMeshLinks.Remove(this);
+            OffMeshLinks?.Remove(this);
         }
 
         public virtual void Execute(IAIControl ai, MAnimal animal, Vector3 StartPoint, Vector3 EndPoint)

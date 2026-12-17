@@ -1,4 +1,4 @@
-// Last Change: 11/7/2026 11:23am
+// Last Change: 12/6/2026 10:43am
 using MalbersAnimations.Scriptables;
 using UnityEngine;
 
@@ -33,6 +33,9 @@ namespace MalbersAnimations.Controller
         public FloatReference RotationAngle = new(30f);
         [Tooltip("When Sliding the Animal will be able to Move horizontally with this value")]
         public FloatReference SideMovement = new(5f);
+        [Tooltip("The steering and the side movement follow the Camera direction (Horizontal and Forward input relative to the camera).\n" +
+            "Disabled: only the Horizontal input steers the slide, wherever the camera is looking")]
+        public BoolReference CameraInput = new(false);
 
         [Header("Exit Conditions")]
         [Tooltip("If the Speed is lower than this value the Slide state will end.")]
@@ -80,7 +83,15 @@ namespace MalbersAnimations.Controller
             //Add the additional Speed
             if (animal.InGroundChanger)
             {
-                animal.CurrentSpeedModifier.position.Value += animal.GroundChanger.SlideData.AdditiveForwardSpeed;
+                // MWC — was 'position.Value +=': MSpeed is a struct but its FloatReference is shared with the Speed Set,
+                // so every slide added the bonus to the base speed for good (and to a Global var for everyone).
+                // The bonus is now local to this animal and taken back on exit
+                RemoveSlideBonus(); // a re-entry without an exit must not stack the bonus
+                var speedPos = animal.CurrentSpeedModifier.position;
+                slideSpeedRef = speedPos;
+                slideSpeedBase = speedPos.Value;
+                slideSpeedWasLocal = speedPos.IsOverridden || speedPos.UseConstant || speedPos.Variable == null;
+                speedPos.SetLocal(slideSpeedBase + animal.GroundChanger.SlideData.AdditiveForwardSpeed);
                 IgnoreRotation = animal.GroundChanger.SlideData.IgnoreRotation;
                 additiveSide = animal.GroundChanger.SlideData.AdditiveHorizontalSpeed;
             }
@@ -90,6 +101,29 @@ namespace MalbersAnimations.Controller
             animal.ResetUPVector();
         }
         private float additiveSide;
+
+        /// <summary>Speed reference that received the Ground Changer forward bonus (null when no bonus is applied)</summary>
+        private FloatReference slideSpeedRef;
+        /// <summary>Speed value before the slide bonus was added</summary>
+        private float slideSpeedBase;
+        /// <summary>True when the bonus reference was already local (constant or overridden) before the slide</summary>
+        private bool slideSpeedWasLocal;
+
+        /// <summary>Removes the slide bonus from the speed reference it was added to</summary>
+        public override void ResetStateValues()
+        {
+            base.ResetStateValues();
+            RemoveSlideBonus();
+        }
+
+        /// <summary>Restores the speed reference that received the slide bonus</summary>
+        private void RemoveSlideBonus()
+        {
+            if (slideSpeedRef == null) return;
+            if (slideSpeedWasLocal) slideSpeedRef.SetLocal(slideSpeedBase);
+            else slideSpeedRef.ClearOverride();
+            slideSpeedRef = null;
+        }
 
         private bool TrySlideGround()
         {
@@ -126,7 +160,7 @@ namespace MalbersAnimations.Controller
             return false;
         }
 
-        /// <summary> Override the Input Axis to match the State movement   </summary>
+        /// <summary>Steers the slide with the Horizontal input alone, or with the camera relative input when Camera Input is on</summary>
         public override void InputAxisUpdate()
         {
             var move = animal.RawInputAxis;
@@ -139,7 +173,13 @@ namespace MalbersAnimations.Controller
             var NewInputDirection = Vector3.ProjectOnPlane(animal.SlopeDirection, animal.Up);
             var rightSlopeDirection = Vector3.Cross(animal.Up, animal.SlopeDirection);
 
-            if (animal.MainCamera)
+            if (!CameraInput.Value || !animal.MainCamera)
+            {
+                //Input only: left and right of the slope, the camera direction does not count
+                DeltaAngle = Mathf.Clamp(animal.RawInputAxis.x, -1f, 1f);
+                move = rightSlopeDirection * DeltaAngle;
+            }
+            else
             {
                 //Normalize the Camera Forward Depending the Up Vector IMPORTANT!
                 var Cam_Forward = Vector3.ProjectOnPlane(animal.MainCamera.forward, UpVector).normalized;

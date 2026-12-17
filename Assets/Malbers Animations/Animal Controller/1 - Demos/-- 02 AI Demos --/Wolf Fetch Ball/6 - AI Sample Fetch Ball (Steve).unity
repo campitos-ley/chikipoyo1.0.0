@@ -171,6 +171,14 @@ MonoBehaviour:
   repeatTime: 0.1
   target:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 0}
   conditions:
@@ -207,15 +215,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  ThenReactions:
+    reactions: []
+  ElseReactions:
+    reactions: []
   debug: 0
   SelectedState: -1
   showResponse: 1
+  Editor_Tabs1: 0
   references:
     version: 2
     RefIds:
     - rid: 5016934790858014793
       type: {class: C2_Transform, ns: MalbersAnimations.Conditions, asm: MalbersAnimations}
       data:
+        active: 1
         desc: 
         invert: 0
         OrAnd: 0
@@ -223,15 +237,39 @@ MonoBehaviour:
         debug: 0
         Target:
           UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 0}
         Condition: 1
         Value:
           UseConstant: 0
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
           ConstantValue: {fileID: 0}
           Variable: {fileID: 11400000, guid: 0c45a2c5e368c004eb9efaa6152aa0ea, type: 2}
         checkName:
           UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
           ConstantValue: 
           Variable: {fileID: 0}
 --- !u!1 &54300318
@@ -513,6 +551,14 @@ MonoBehaviour:
   ShowEvents: 0
   ID:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   Auto: 0
@@ -527,6 +573,14 @@ MonoBehaviour:
   debug: 0
   value:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   invert: 0
@@ -1815,8 +1869,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1002783973}
   - component: {fileID: 1002783976}
-  - component: {fileID: 1002783975}
   - component: {fileID: 1002783974}
+  - component: {fileID: 1002783977}
   m_Layer: 5
   m_Name: Desc
   m_TagString: Untagged
@@ -1858,7 +1912,15 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.234}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
---- !u!114 &1002783975
+--- !u!222 &1002783976
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002783972}
+  m_CullTransparentMesh: 0
+--- !u!114 &1002783977
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1867,7 +1929,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1002783972}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -1878,28 +1940,78 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 01cd679a1b9ee48bf9c546f6ce2cb97e, type: 3}
-    m_FontSize: 30
-    m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 1
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1
-  m_Text: Click to Throw
---- !u!222 &1002783976
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1002783972}
-  m_CullTransparentMesh: 0
+  m_text: Click to Throw
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 30
+  m_fontSizeBase: 30
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 0
+  m_fontSizeMax: 0
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 00000000
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 0
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &1146707651
 GameObject:
   m_ObjectHideFlags: 0
@@ -3173,6 +3285,14 @@ MonoBehaviour:
   ShowEvents: 0
   ID:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   Auto: 1
@@ -3192,15 +3312,39 @@ MonoBehaviour:
   debug: 1
   value:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 0}
   Condition: 2
   compareTo:
     UseConstant: 0
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 11400000, guid: 0c45a2c5e368c004eb9efaa6152aa0ea, type: 2}
   T_Name:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 
     Variable: {fileID: 0}
   Then:
@@ -3268,8 +3412,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2132869192}
   - component: {fileID: 2132869195}
-  - component: {fileID: 2132869194}
   - component: {fileID: 2132869193}
+  - component: {fileID: 2132869196}
   m_Layer: 5
   m_Name: Input Key
   m_TagString: Untagged
@@ -3311,7 +3455,15 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.3647059}
   m_EffectDistance: {x: 3, y: -3}
   m_UseGraphicAlpha: 1
---- !u!114 &2132869194
+--- !u!222 &2132869195
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132869191}
+  m_CullTransparentMesh: 0
+--- !u!114 &2132869196
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3320,7 +3472,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2132869191}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -3331,28 +3483,78 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 87c316b602156405d92e616621658222, type: 3}
-    m_FontSize: 88
-    m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 1
-    m_MaxSize: 139
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1
-  m_Text: "\u25B2"
---- !u!222 &2132869195
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2132869191}
-  m_CullTransparentMesh: 0
+  m_text: "\u25B2"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 88
+  m_fontSizeBase: 88
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 0
+  m_fontSizeMax: 0
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 00000000
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 0
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!65 &58641874554006497
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3457,38 +3659,113 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PickDelay:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.15
     Variable: {fileID: 0}
   DropDelay:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   coolDown:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Collectable:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ByAnimation:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_DestroyOnPick:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Amount:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
+  CanBePickedIf:
+    conditions: []
+    active: 0
   m_AutoPick:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ID:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 655925
     Variable: {fileID: 0}
   UseDropRotation: 0
@@ -3584,16 +3861,40 @@ MonoBehaviour:
   rb: {fileID: 0}
   DestroyRbOnPick:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_colliders:
   - {fileID: 58641874554006497}
   kinematicOnPick:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   disableColliders:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   debug: 0
@@ -3859,6 +4160,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   line: {fileID: 5736035092562225474}
+  Origin: {fileID: 5735270330425469215}
+  Layer:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue:
+      serializedVersion: 2
+      m_Bits: 1
+    Variable: {fileID: 0}
+  TriggerInteraction: 0
   HitPoint: {fileID: 0}
   StartWidth: 0.05
   EndWidth: 0.06
@@ -3866,6 +4183,7 @@ MonoBehaviour:
   endColor: {r: 0.6415094, g: 0.6415094, b: 0.6415094, a: 0.32941177}
   Step: 0.02
   MaxSteps: 50
+  debug: 0
 --- !u!114 &5736035092562225476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3881,10 +4199,26 @@ MonoBehaviour:
   index: 1
   m_Active:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_hitLayer:
     UseConstant: 0
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue:
       serializedVersion: 2
       m_Bits: 4294967295
@@ -3894,70 +4228,173 @@ MonoBehaviour:
   AttackDirection: 0
   triggerInteraction: 1
   owner: {fileID: 8942318350600416917}
-  m_HitEffect:
-    UseConstant: 1
-    ConstantValue: {fileID: 0}
-    Variable: {fileID: 0}
   hitEffects: {fileID: 0}
-  hitSound:
-    UseConstant: 1
-    ConstantValue: {fileID: 0}
-    Variable: {fileID: 0}
-  DestroyHitEffect: 0
+  HitEffectDuration: 5
   dontHitOwner:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
+    Variable: {fileID: 0}
+  dontHitAllies:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue: 0
     Variable: {fileID: 0}
   CustomReaction:
     reactions: []
   element: {fileID: 0}
   interactorID:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   interact:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   pureDamage:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   statModifier:
     ID: {fileID: 11400000, guid: d6b3e636d59a6c547a2cad40b69f4432, type: 2}
     modify: 3
+    from: 0
     MinValue:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     MaxValue:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 10
       Variable: {fileID: 0}
     enable:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     Base: {fileID: 0}
-    useBase: 0
+    part: 0
+    SourceStats: {fileID: 0}
+    sources: []
   m_MissChance:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_cChance:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   cMultiplier:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 2
     Variable: {fileID: 0}
   m_Force:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 20
     Variable: {fileID: 0}
   minForce:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 20
     Variable: {fileID: 0}
   forceMode: 2
@@ -3983,10 +4420,26 @@ MonoBehaviour:
   animator: {fileID: 0}
   AnimatorSpeed:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.05
     Variable: {fileID: 0}
   AnimatorStopTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.1
     Variable: {fileID: 0}
   Profiles: []
@@ -3995,147 +4448,271 @@ MonoBehaviour:
     modify: 0
     interact:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     interactorID:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     react:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     pureDamage:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     statModifier:
       ID: {fileID: 0}
       modify: 0
+      from: 0
       MinValue:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       MaxValue:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 10
         Variable: {fileID: 0}
       enable:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       Base: {fileID: 0}
-      useBase: 0
+      part: 0
+      SourceStats: {fileID: 0}
+      sources: []
     m_cChance:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     m_MissChance:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     cMultiplier:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     maxForce:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     minForce:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     forceMode: 0
-    m_HitEffect:
-      UseConstant: 1
-      ConstantValue: {fileID: 0}
-      Variable: {fileID: 0}
     CustomReaction:
       reactions: []
     element: {fileID: 0}
   debug: 0
-  m_audio: {fileID: 0}
-  impactBehaviour: 1
-  rotation: 1
-  projectileType: 0
-  deactivateProjectile: 0
-  rollingProjectileMaxDistance:
+  m_audio: {fileID: 5736035092562225477}
+  onImpact:
+    rid: 5692500941718683659
+  m_legacyImpactBehaviour: 1
+  movement:
+    rid: 5692500941718683660
+  rotationBehaviour:
+    rid: 5692500941718683661
+  m_projectileType: 0
+  m_legacyRotation: 0
+  m_legacyTorque:
     UseConstant: 1
-    ConstantValue: 20
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue: 50
     Variable: {fileID: 0}
-  rollingProjectileDestroyOnMaxDistance:
+  m_legacyTorqueAxis: {x: 0, y: 1, z: 0}
+  m_legacyTrajectoryRoll: 500
+  m_legacyAfterDistance:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
-  rollingProjectileDestroyOnLife:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
-  m_rollingProjectileGroundMask:
-    UseConstant: 1
-    ConstantValue:
-      serializedVersion: 2
-      m_Bits: 1
-    Variable: {fileID: 0}
-  rollingProjectileRollOnGroundOnly:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
-  rollingProjectileDistanceFromAimOrigin:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
-  rollingProjectileMaxUpSlopeAngle:
-    UseConstant: 1
-    ConstantValue: 30
-    Variable: {fileID: 0}
-  rollingProjectileMaxDownSlopeAngle:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
-  rollingProjectileMaxDeflectionAngle:
-    UseConstant: 1
-    ConstantValue: 30
-    Variable: {fileID: 0}
-  TrajectoryRoll: 500
-  TrajectoryRollOffset: {x: 0, y: 0, z: 0}
-  Penetration: 1
+  m_legacyPenetration: -1
   m_KeepDamageValues:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
-  gravity:
+  m_legacyGravity:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {x: 0, y: -9.81, z: 0}
-    Variable: {fileID: 0}
-  m_AfterDistance:
-    UseConstant: 1
-    ConstantValue: 0
     Variable: {fileID: 0}
   Life:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   LifeImpact:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   PushMultiplier:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
-  torque:
-    UseConstant: 1
-    ConstantValue: 50
-    Variable: {fileID: 0}
-  torqueAxis: {x: 0, y: 1, z: 0}
   m_PosOffset: {x: 0, y: 0, z: 0}
   m_RotOffset: {x: 0, y: 0, z: 0}
   m_ScaleOffset: {x: 0, y: 0, z: 0}
-  useRadius: 0
   Radius:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.1
     Variable: {fileID: 0}
   OnFire:
@@ -4156,26 +4733,101 @@ MonoBehaviour:
   OnHitTag:
     m_PersistentCalls:
       m_Calls: []
-  OnHitPositionWithoutImpact:
-    m_PersistentCalls:
-      m_Calls: []
-  OnHitTransformWithoutImpact:
-    m_PersistentCalls:
-      m_Calls: []
   OnReachedMaxDistance:
     m_PersistentCalls:
       m_Calls: []
   rb: {fileID: 5736035092562225480}
   m_collider: {fileID: 58641874554006497}
   m_trail: {fileID: 0}
-  DragOnImpact: 1
   OnRayCastHit:
     m_PersistentCalls:
       m_Calls: []
   Editor_Tabs1: 3
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5692500941718683659
+      type: {class: StickImpact, ns: MalbersAnimations.Weapons, asm: MalbersAnimations}
+      data:
+        penetration:
+          UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
+          ConstantValue: 1
+          Variable: {fileID: 0}
+        ignoreCollisionWithTarget: 1
+        alignOnImpact: 0
+        biteAxis: {x: 0, y: 0, z: 1}
+        upAxis: {x: 0, y: 1, z: 0}
+        rollOffset: 0
+    - rid: 5692500941718683660
+      type: {class: FlyingMovement, ns: MalbersAnimations.Weapons, asm: MalbersAnimations}
+      data:
+        m_timeMultiplier:
+          UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
+          ConstantValue: 1
+          Variable: {fileID: 0}
+        m_legacyRotation: 0
+        m_legacyTorque:
+          UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
+          ConstantValue: 50
+          Variable: {fileID: 0}
+        m_legacyTorqueAxis: {x: 0, y: 1, z: 0}
+        m_legacyAxisFollowTrajectory: 1
+        m_legacyTrajectoryRoll: 0
+        m_gravity:
+          UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
+          ConstantValue: {x: 0, y: -9.81, z: 0}
+          Variable: {fileID: 0}
+        m_afterDistance:
+          UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
+          ConstantValue: 0
+          Variable: {fileID: 0}
+        m_launchAngle: 0
+        m_launchAngleMode: 0
+    - rid: 5692500941718683661
+      type: {class: FollowTrajectoryRotation, ns: MalbersAnimations.Weapons, asm: MalbersAnimations}
+      data:
+        offset: {x: 0, y: 0, z: 0}
+        roll: 500
 --- !u!82 &5736035092562225477
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4288,10 +4940,26 @@ MonoBehaviour:
   index: 354818
   m_Active:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_hitLayer:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue:
       serializedVersion: 2
       m_Bits: 8388609
@@ -4301,70 +4969,173 @@ MonoBehaviour:
   AttackDirection: 0
   triggerInteraction: 1
   owner: {fileID: 5736035092562225473}
-  m_HitEffect:
-    UseConstant: 1
-    ConstantValue: {fileID: 0}
-    Variable: {fileID: 0}
   hitEffects: {fileID: 0}
-  hitSound:
-    UseConstant: 1
-    ConstantValue: {fileID: 0}
-    Variable: {fileID: 0}
-  DestroyHitEffect: 0
+  HitEffectDuration: 5
   dontHitOwner:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
+    Variable: {fileID: 0}
+  dontHitAllies:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue: 0
     Variable: {fileID: 0}
   CustomReaction:
     reactions: []
   element: {fileID: 0}
   interactorID:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   interact:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   pureDamage:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   statModifier:
     ID: {fileID: 0}
     modify: 3
+    from: 0
     MinValue:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     MaxValue:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 10
       Variable: {fileID: 0}
     enable:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     Base: {fileID: 0}
-    useBase: 0
+    part: 0
+    SourceStats: {fileID: 0}
+    sources: []
   m_MissChance:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_cChance:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   cMultiplier:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 2
     Variable: {fileID: 0}
   m_Force:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 30
     Variable: {fileID: 0}
   minForce:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 20
     Variable: {fileID: 0}
   forceMode: 2
@@ -4390,10 +5161,26 @@ MonoBehaviour:
   animator: {fileID: 0}
   AnimatorSpeed:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.05
     Variable: {fileID: 0}
   AnimatorStopTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.1
     Variable: {fileID: 0}
   Profiles: []
@@ -4402,62 +5189,157 @@ MonoBehaviour:
     modify: 0
     interact:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     interactorID:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     react:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     pureDamage:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     statModifier:
       ID: {fileID: 0}
       modify: 0
+      from: 0
       MinValue:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       MaxValue:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 10
         Variable: {fileID: 0}
       enable:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       Base: {fileID: 0}
-      useBase: 0
+      part: 0
+      SourceStats: {fileID: 0}
+      sources: []
     m_cChance:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     m_MissChance:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     cMultiplier:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     maxForce:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     minForce:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     forceMode: 0
-    m_HitEffect:
-      UseConstant: 1
-      ConstantValue: {fileID: 0}
-      Variable: {fileID: 0}
     CustomReaction:
       reactions: []
     element: {fileID: 0}
@@ -4466,14 +5348,38 @@ MonoBehaviour:
   m_UI: {fileID: 0}
   description:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 
     Variable: {fileID: 0}
   chargeTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 2
     Variable: {fileID: 0}
   m_MaxCharge:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   chargeCharMultiplier: 1
@@ -4520,49 +5426,137 @@ MonoBehaviour:
   m_holsterIndex: 0
   rightHand:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_rate:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Automatic:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_IgnoreDraw:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_IgnoreStore:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   stance: {fileID: 0}
   strafeOnAim:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   strafeOnEquip:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   strafeOnUnequip:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   AimIKRight: {fileID: 11400000, guid: 0cfd94105fdfc3b4cb7f4da50daecb04, type: 2}
   AimIKLeft: {fileID: 0}
   TwoHandIK:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   IKHandLeft:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 0}
   IKHandRight:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 0}
   HolsterOffset:
@@ -4625,51 +5619,135 @@ MonoBehaviour:
   aimAction: 1
   releaseDelay:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   releaseByAnimation:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_Projectile:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {fileID: 5736035092562225473}
     Variable: {fileID: 0}
   spreadAngle:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   spreadMult:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {x: 1, y: 1, z: 1}
     Variable: {fileID: 0}
   spreadMiss:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 5
     Variable: {fileID: 0}
   m_ProjectileInitialPoolSize:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ProjectileMaxPoolSize:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ProjectileParent: {fileID: 0}
-  gravity:
-    UseConstant: 1
-    ConstantValue: {x: 0, y: -9.81, z: 0}
-    Variable: {fileID: 0}
   UseAimAngle:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   HasFireAnim:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_AimAngle:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 15
     Variable: {fileID: 0}
   AimLimit:
@@ -4677,34 +5755,98 @@ MonoBehaviour:
     maxValue: 180
   noReload:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_Ammo:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: -1
     Variable: {fileID: 0}
   m_AmmoInChamber:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_ChamberSize:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ReloadTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1.5
     Variable: {fileID: 0}
   m_AutoReload:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_AutoReloadTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.25
     Variable: {fileID: 0}
   HasReloadAnim:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   OnBeforeFireProjectile:
@@ -4746,15 +5888,27 @@ MonoBehaviour:
     reactions: []
   m_UnequipOnAim:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
-  m_AfterDistance:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
+  movementOverride:
+    rid: -2
+  rotationOverride:
+    rid: -2
+  impactOverride:
+    rid: -2
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &5736035092562225479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4984,10 +6138,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Delayed:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   RepeatTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   Repeat: 0
@@ -5061,40 +6231,6 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 5c9ce45c6be249d408076e6484c917bc, type: 2}
---- !u!114 &8121271396576972146
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8153655929876369116}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 01cd679a1b9ee48bf9c546f6ce2cb97e, type: 3}
-    m_FontSize: 30
-    m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 1
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1
-  m_Text: Click to Pick
 --- !u!114 &8121564334017856230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5110,40 +6246,6 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.234}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
---- !u!114 &8121880494971544848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8153401641474902242}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 87c316b602156405d92e616621658222, type: 3}
-    m_FontSize: 88
-    m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 1
-    m_MaxSize: 139
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1
-  m_Text: "\u25B2"
 --- !u!1 &8151603082768698228
 GameObject:
   m_ObjectHideFlags: 0
@@ -5178,6 +6280,8 @@ MonoBehaviour:
   Events:
   - Event: {fileID: 11400000, guid: cfce411abff063746991a004eab64938, type: 2}
     active: 1
+    debug: 0
+    ignoreOwnerFilter: 0
     useInt: 0
     useFloat: 0
     useVoid: 1
@@ -5189,6 +6293,7 @@ MonoBehaviour:
     useVector2: 0
     useComponent: 0
     useSprite: 0
+    useSender: 0
     Response:
       m_PersistentCalls:
         m_Calls:
@@ -5205,6 +6310,9 @@ MonoBehaviour:
             m_BoolArgument: 0
           m_CallState: 2
     ResponseNull:
+      m_PersistentCalls:
+        m_Calls: []
+    ResponseSender:
       m_PersistentCalls:
         m_Calls: []
     ResponseFloat:
@@ -5302,10 +6410,32 @@ MonoBehaviour:
     InvertBool: 0
     multiplier:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   ShowEvents: 1
   SelectedEvent: 0
+  FilterMode: 0
+  OwnerFilter:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue: {fileID: 0}
+    Variable: {fileID: 0}
+  MatchHierarchy: 1
 --- !u!114 &8151603082768698230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5321,10 +6451,26 @@ MonoBehaviour:
   MainCamera: {fileID: 0}
   WorldTransform:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 0}
   UseChild:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 
     Variable: {fileID: 0}
   cycle: 1
@@ -5333,10 +6479,26 @@ MonoBehaviour:
   HideOnNull: 0
   Offset:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {x: 0, y: 0, z: 0}
     Variable: {fileID: 0}
   Scale:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {x: 1, y: 1, z: 1}
     Variable: {fileID: 0}
   OnTarget:
@@ -5357,6 +6519,14 @@ MonoBehaviour:
   ShowEvents: 1
   ID:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   Auto: 1
@@ -5366,6 +6536,14 @@ MonoBehaviour:
   debug: 0
   value:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   invert: 0
@@ -5412,8 +6590,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8232365247032229056}
   - component: {fileID: 8229296467517674594}
-  - component: {fileID: 8121880494971544848}
   - component: {fileID: 8153401641474902243}
+  - component: {fileID: 8232365247032229057}
   m_Layer: 5
   m_Name: Input Key
   m_TagString: Untagged
@@ -5463,8 +6641,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8232211229983386794}
   - component: {fileID: 8229964281630136230}
-  - component: {fileID: 8121271396576972146}
   - component: {fileID: 8121564334017856230}
+  - component: {fileID: 8232211229983386795}
   m_Layer: 5
   m_Name: Desc
   m_TagString: Untagged
@@ -5528,6 +6706,98 @@ RectTransform:
   m_AnchoredPosition: {x: 87, y: -28}
   m_SizeDelta: {x: 234.5, y: 64.8}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8232211229983386795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8153655929876369116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Click to Pick
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 30
+  m_fontSizeBase: 30
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 0
+  m_fontSizeMax: 0
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 00000000
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 0
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!224 &8232365247032229056
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5547,6 +6817,98 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 104}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8232365247032229057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8153401641474902242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\u25B2"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 88
+  m_fontSizeBase: 88
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 0
+  m_fontSizeMax: 0
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 00000000
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 0
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!224 &8232579330762793206
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5628,10 +6990,26 @@ MonoBehaviour:
   index: 1
   m_Active:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_hitLayer:
     UseConstant: 0
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue:
       serializedVersion: 2
       m_Bits: 4294967295
@@ -5641,70 +7019,173 @@ MonoBehaviour:
   AttackDirection: 0
   triggerInteraction: 1
   owner: {fileID: 8942318350600416917}
-  m_HitEffect:
-    UseConstant: 1
-    ConstantValue: {fileID: 0}
-    Variable: {fileID: 0}
   hitEffects: {fileID: 0}
-  hitSound:
-    UseConstant: 1
-    ConstantValue: {fileID: 0}
-    Variable: {fileID: 0}
-  DestroyHitEffect: 0
+  HitEffectDuration: 5
   dontHitOwner:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
+    Variable: {fileID: 0}
+  dontHitAllies:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue: 0
     Variable: {fileID: 0}
   CustomReaction:
     reactions: []
   element: {fileID: 0}
   interactorID:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   interact:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   pureDamage:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   statModifier:
     ID: {fileID: 11400000, guid: d6b3e636d59a6c547a2cad40b69f4432, type: 2}
     modify: 3
+    from: 0
     MinValue:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     MaxValue:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 10
       Variable: {fileID: 0}
     enable:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     Base: {fileID: 0}
-    useBase: 0
+    part: 0
+    SourceStats: {fileID: 0}
+    sources: []
   m_MissChance:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_cChance:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   cMultiplier:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 2
     Variable: {fileID: 0}
   m_Force:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 20
     Variable: {fileID: 0}
   minForce:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 20
     Variable: {fileID: 0}
   forceMode: 2
@@ -5730,10 +7211,26 @@ MonoBehaviour:
   animator: {fileID: 0}
   AnimatorSpeed:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.05
     Variable: {fileID: 0}
   AnimatorStopTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.1
     Variable: {fileID: 0}
   Profiles: []
@@ -5742,147 +7239,271 @@ MonoBehaviour:
     modify: 0
     interact:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     interactorID:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     react:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     pureDamage:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     statModifier:
       ID: {fileID: 0}
       modify: 0
+      from: 0
       MinValue:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       MaxValue:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 10
         Variable: {fileID: 0}
       enable:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       Base: {fileID: 0}
-      useBase: 0
+      part: 0
+      SourceStats: {fileID: 0}
+      sources: []
     m_cChance:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     m_MissChance:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     cMultiplier:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     maxForce:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     minForce:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     forceMode: 0
-    m_HitEffect:
-      UseConstant: 1
-      ConstantValue: {fileID: 0}
-      Variable: {fileID: 0}
     CustomReaction:
       reactions: []
     element: {fileID: 0}
   debug: 1
   m_audio: {fileID: 0}
-  impactBehaviour: 3
-  rotation: 2
-  projectileType: 0
-  deactivateProjectile: 0
-  rollingProjectileMaxDistance:
+  onImpact:
+    rid: 5692500941718683656
+  m_legacyImpactBehaviour: 3
+  movement:
+    rid: 5692500941718683657
+  rotationBehaviour:
+    rid: 5692500941718683658
+  m_projectileType: 0
+  m_legacyRotation: 0
+  m_legacyTorque:
     UseConstant: 1
-    ConstantValue: 20
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue: 50
     Variable: {fileID: 0}
-  rollingProjectileDestroyOnMaxDistance:
+  m_legacyTorqueAxis: {x: 0, y: 1, z: 0}
+  m_legacyTrajectoryRoll: 0
+  m_legacyAfterDistance:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
-  rollingProjectileDestroyOnLife:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
-  m_rollingProjectileGroundMask:
-    UseConstant: 1
-    ConstantValue:
-      serializedVersion: 2
-      m_Bits: 1
-    Variable: {fileID: 0}
-  rollingProjectileRollOnGroundOnly:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
-  rollingProjectileDistanceFromAimOrigin:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
-  rollingProjectileMaxUpSlopeAngle:
-    UseConstant: 1
-    ConstantValue: 30
-    Variable: {fileID: 0}
-  rollingProjectileMaxDownSlopeAngle:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
-  rollingProjectileMaxDeflectionAngle:
-    UseConstant: 1
-    ConstantValue: 30
-    Variable: {fileID: 0}
-  TrajectoryRoll: 0
-  TrajectoryRollOffset: {x: 0, y: 0, z: 0}
-  Penetration: 0.1
+  m_legacyPenetration: -1
   m_KeepDamageValues:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
-  gravity:
+  m_legacyGravity:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {x: 0, y: -9.81, z: 0}
-    Variable: {fileID: 0}
-  m_AfterDistance:
-    UseConstant: 1
-    ConstantValue: 0
     Variable: {fileID: 0}
   Life:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   LifeImpact:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   PushMultiplier:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
-  torque:
-    UseConstant: 1
-    ConstantValue: 50
-    Variable: {fileID: 0}
-  torqueAxis: {x: 0, y: 1, z: 0}
   m_PosOffset: {x: 0, y: 0, z: 0}
   m_RotOffset: {x: 0, y: 0, z: 0}
   m_ScaleOffset: {x: 0, y: 0, z: 0}
-  useRadius: 0
   Radius:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.075
     Variable: {fileID: 0}
   OnFire:
@@ -5891,26 +7512,94 @@ MonoBehaviour:
   OnHitTag:
     m_PersistentCalls:
       m_Calls: []
-  OnHitPositionWithoutImpact:
-    m_PersistentCalls:
-      m_Calls: []
-  OnHitTransformWithoutImpact:
-    m_PersistentCalls:
-      m_Calls: []
   OnReachedMaxDistance:
     m_PersistentCalls:
       m_Calls: []
   rb: {fileID: 8942318350600416920}
   m_collider: {fileID: 4062292018540874366}
   m_trail: {fileID: 0}
-  DragOnImpact: 1
   OnRayCastHit:
     m_PersistentCalls:
       m_Calls: []
   Editor_Tabs1: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5692500941718683656
+      type: {class: ActivateRigidbodyImpact, ns: MalbersAnimations.Weapons, asm: MalbersAnimations}
+      data: 
+    - rid: 5692500941718683657
+      type: {class: FlyingMovement, ns: MalbersAnimations.Weapons, asm: MalbersAnimations}
+      data:
+        m_timeMultiplier:
+          UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
+          ConstantValue: 1
+          Variable: {fileID: 0}
+        m_legacyRotation: 0
+        m_legacyTorque:
+          UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
+          ConstantValue: 50
+          Variable: {fileID: 0}
+        m_legacyTorqueAxis: {x: 0, y: 1, z: 0}
+        m_legacyAxisFollowTrajectory: 1
+        m_legacyTrajectoryRoll: 0
+        m_gravity:
+          UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
+          ConstantValue: {x: 0, y: -9.81, z: 0}
+          Variable: {fileID: 0}
+        m_afterDistance:
+          UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
+          ConstantValue: 0
+          Variable: {fileID: 0}
+        m_launchAngle: 0
+        m_launchAngleMode: 0
+    - rid: 5692500941718683658
+      type: {class: RandomRotation, ns: MalbersAnimations.Weapons, asm: MalbersAnimations}
+      data:
+        torque:
+          UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
+          ConstantValue: 50
+          Variable: {fileID: 0}
 --- !u!114 &8942318350600416919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5925,38 +7614,113 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PickDelay:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.3
     Variable: {fileID: 0}
   DropDelay:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.1
     Variable: {fileID: 0}
   coolDown:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Collectable:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ByAnimation:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_DestroyOnPick:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Amount:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
+  CanBePickedIf:
+    conditions: []
+    active: 0
   m_AutoPick:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ID:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 25
     Variable: {fileID: 0}
   UseDropRotation: 0
@@ -6055,15 +7819,39 @@ MonoBehaviour:
   rb: {fileID: 0}
   DestroyRbOnPick:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_colliders: []
   kinematicOnPick:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   disableColliders:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   debug: 0
@@ -6088,6 +7876,14 @@ MonoBehaviour:
         abilityStatus: 0
         Ability:
           UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         HasCoolDown: 1
@@ -6111,6 +7907,14 @@ MonoBehaviour:
         abilityStatus: 0
         Ability:
           UseConstant: 1
+          UseMember: 0
+          Member:
+            target: {fileID: 0}
+            memberName: 
+            memberKind: 0
+            args: []
+            paramSignature: 
+            invert: 0
           ConstantValue: 2
           Variable: {fileID: 0}
         HasCoolDown: 1
@@ -6329,10 +8133,26 @@ MonoBehaviour:
   index: 219431
   m_Active:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_hitLayer:
     UseConstant: 0
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue:
       serializedVersion: 2
       m_Bits: 4294967295
@@ -6342,70 +8162,173 @@ MonoBehaviour:
   AttackDirection: 0
   triggerInteraction: 1
   owner: {fileID: 8942318350600416917}
-  m_HitEffect:
-    UseConstant: 1
-    ConstantValue: {fileID: 0}
-    Variable: {fileID: 0}
   hitEffects: {fileID: 0}
-  hitSound:
-    UseConstant: 1
-    ConstantValue: {fileID: 0}
-    Variable: {fileID: 0}
-  DestroyHitEffect: 0
+  HitEffectDuration: 5
   dontHitOwner:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
+    Variable: {fileID: 0}
+  dontHitAllies:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue: 0
     Variable: {fileID: 0}
   CustomReaction:
     reactions: []
   element: {fileID: 0}
   interactorID:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   interact:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   pureDamage:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   statModifier:
     ID: {fileID: 0}
     modify: 3
+    from: 0
     MinValue:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     MaxValue:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 10
       Variable: {fileID: 0}
     enable:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     Base: {fileID: 0}
-    useBase: 0
+    part: 0
+    SourceStats: {fileID: 0}
+    sources: []
   m_MissChance:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_cChance:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   cMultiplier:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 2
     Variable: {fileID: 0}
   m_Force:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 15
     Variable: {fileID: 0}
   minForce:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 10
     Variable: {fileID: 0}
   forceMode: 2
@@ -6431,10 +8354,26 @@ MonoBehaviour:
   animator: {fileID: 0}
   AnimatorSpeed:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.05
     Variable: {fileID: 0}
   AnimatorStopTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.1
     Variable: {fileID: 0}
   Profiles: []
@@ -6443,62 +8382,157 @@ MonoBehaviour:
     modify: 0
     interact:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     interactorID:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     react:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     pureDamage:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     statModifier:
       ID: {fileID: 0}
       modify: 0
+      from: 0
       MinValue:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       MaxValue:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 10
         Variable: {fileID: 0}
       enable:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       Base: {fileID: 0}
-      useBase: 0
+      part: 0
+      SourceStats: {fileID: 0}
+      sources: []
     m_cChance:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     m_MissChance:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     cMultiplier:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     maxForce:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     minForce:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     forceMode: 0
-    m_HitEffect:
-      UseConstant: 1
-      ConstantValue: {fileID: 0}
-      Variable: {fileID: 0}
     CustomReaction:
       reactions: []
     element: {fileID: 0}
@@ -6507,14 +8541,38 @@ MonoBehaviour:
   m_UI: {fileID: 0}
   description:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 
     Variable: {fileID: 0}
   chargeTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_MaxCharge:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   chargeCharMultiplier: 1
@@ -6561,49 +8619,137 @@ MonoBehaviour:
   m_holsterIndex: 0
   rightHand:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_rate:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Automatic:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_IgnoreDraw:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_IgnoreStore:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   stance: {fileID: 0}
   strafeOnAim:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   strafeOnEquip:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   strafeOnUnequip:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   AimIKRight: {fileID: 11400000, guid: 4fd94c1920c197849b8938c181d53a5c, type: 2}
   AimIKLeft: {fileID: 0}
   TwoHandIK:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   IKHandLeft:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 0}
   IKHandRight:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 0}
   HolsterOffset:
@@ -6666,51 +8812,135 @@ MonoBehaviour:
   aimAction: 1
   releaseDelay:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.2
     Variable: {fileID: 0}
   releaseByAnimation:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Projectile:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {fileID: 8942318350600416917}
     Variable: {fileID: 0}
   spreadAngle:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   spreadMult:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: {x: 1, y: 1, z: 1}
     Variable: {fileID: 0}
   spreadMiss:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 5
     Variable: {fileID: 0}
   m_ProjectileInitialPoolSize:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ProjectileMaxPoolSize:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ProjectileParent: {fileID: 0}
-  gravity:
-    UseConstant: 1
-    ConstantValue: {x: 0, y: -9.81, z: 0}
-    Variable: {fileID: 0}
   UseAimAngle:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   HasFireAnim:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_AimAngle:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 20
     Variable: {fileID: 0}
   AimLimit:
@@ -6718,34 +8948,98 @@ MonoBehaviour:
     maxValue: 180
   noReload:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_Ammo:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: -1
     Variable: {fileID: 0}
   m_AmmoInChamber:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_ChamberSize:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ReloadTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1.5
     Variable: {fileID: 0}
   m_AutoReload:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_AutoReloadTime:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0.25
     Variable: {fileID: 0}
   HasReloadAnim:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   OnBeforeFireProjectile:
@@ -6811,15 +9105,27 @@ MonoBehaviour:
     reactions: []
   m_UnequipOnAim:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
-  m_AfterDistance:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
+  movementOverride:
+    rid: -2
+  rotationOverride:
+    rid: -2
+  impactOverride:
+    rid: -2
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &8942318350600416928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6833,6 +9139,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   line: {fileID: 8942318350600416921}
+  Origin: {fileID: 8942318350600416923}
+  Layer:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue:
+      serializedVersion: 2
+      m_Bits: 1
+    Variable: {fileID: 0}
+  TriggerInteraction: 0
   HitPoint: {fileID: 0}
   StartWidth: 0.05
   EndWidth: 0.06
@@ -6840,6 +9162,7 @@ MonoBehaviour:
   endColor: {r: 0.6415094, g: 0.6415094, b: 0.6415094, a: 0.32941177}
   Step: 0.02
   MaxSteps: 50
+  debug: 0
 --- !u!114 &8942318350600416929
 MonoBehaviour:
   m_ObjectHideFlags: 0

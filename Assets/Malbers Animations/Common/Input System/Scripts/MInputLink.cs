@@ -1,4 +1,4 @@
-﻿// Last Change: 10/25/2026 12:00pm
+﻿// Last Change: 11/23/2026 5:57pm
 using MalbersAnimations.Events;
 using MalbersAnimations.Scriptables;
 
@@ -58,6 +58,9 @@ namespace MalbersAnimations.InputSystem
 
 #if ENABLE_INPUT_SYSTEM
         ///// <summary> Current Active Action Map Index</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static List<MInputLink> MInputLinks { get; protected set; }
 
         public readonly string versionInput = "Malbers New Unity Input System.";
@@ -412,7 +415,7 @@ namespace MalbersAnimations.InputSystem
         private void OnDisable()
         {
             //Remove all Links from the list
-            MInputLinks.Remove(this);
+            MInputLinks?.Remove(this);
             //I NEED TO CHECK IF ANY OTHER MLINK IS USING THE SAME ACTION MAP
             DisconnectActionMap();
 
@@ -1223,6 +1226,9 @@ namespace MalbersAnimations.InputSystem
 
     /// <summary> Input Class. Translate Unity Input System Callback to Malbers Input System -> Bool values </summary>
     [System.Serializable]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //UIHits is a scratch buffer
+#endif
     public class MInputAction : IInputAction
     {
         public InputActionReference reference;

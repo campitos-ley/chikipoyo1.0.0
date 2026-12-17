@@ -1,4 +1,4 @@
-// Last Change: 10/29/2026 12:00pm
+// Last Change: 12/12/2026 12:37pm
 using MalbersAnimations.Conditions; // MWC — Conditions2 support on the IK Processor
 using System;
 using UnityEngine;
@@ -17,6 +17,24 @@ namespace MalbersAnimations.IK
         [Tooltip("Target transform reference from the IK Set [Targets Array]. Index Value. Target applied to the Avatar IK Goal")]
         [Hide("showIndex")]
         [Min(-1)] public int TargetIndex = 0;
+
+        [Tooltip("Local time to smoothly Enable this Processor when the IK Set gets enabled.\n0 uses the IK Set Enable Time")]
+        [Min(0)] public float EnableTime = 0f;
+
+        [Tooltip("Local time to smoothly Disable this Processor when the IK Set gets disabled.\n0 uses the IK Set Disable Time")]
+        [Min(0)] public float DisableTime = 0f;
+
+        /// <summary>True when the Processor overrides the IK Set Enable or Disable Time.</summary>
+        public bool HasLocalFadeTime => EnableTime > 0 || DisableTime > 0;
+
+        /// <summary>Local Enable/Disable fade (0-1). Used instead of the Set Weight when the Processor has a local fade time.</summary>
+        public float FadeWeight { get; internal set; } = 1f;
+
+        /// <summary>Smoothed weight of this Processor when it has a local fade time (its own Final Weight).</summary>
+        public float FinalWeight { get; internal set; }
+
+        /// <summary>Fade value this Processor had when the current Enable/Disable fade started (runtime only).</summary>
+        internal float FadeStart;
 
         //MWC — legacy single Anim Parameter. Kept ONLY so old assets can migrate into [AnimParameters]. Do not read it.
         [HideInInspector] public string AnimParameter;

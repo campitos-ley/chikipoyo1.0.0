@@ -1,4 +1,4 @@
-﻿// Last Change: 11/9/2026 11:46am
+﻿// Last Change: 12/12/2026 11:56am
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,13 +13,9 @@ namespace MalbersAnimations.Controller
         #region INPUTS
 
         /// <summary>Disconnect and Reconnect the States and Modes to the Input Source</summary>
-        public virtual void ResetInputSource()
-        {
-            UpdateInputSource(false); //Disconnect
-            UpdateInputSource(true); //Reconnect
-        }
+        public virtual void ResetInputSource() => UpdateInputSource(true); //Connecting always disconnects first
 
-        /// <summary>Updates all the Input from Malbers Input in case needed (Rewired connection(</summary>
+        /// <summary>Connects or disconnects the States, Modes and Stances to the Input Source. Connecting disconnects first, so the listeners are never added twice</summary>
         public virtual void UpdateInputSource(bool connect)
         {
             //CustomPatch: corrected null check for possible Unity object type
@@ -28,15 +24,25 @@ namespace MalbersAnimations.Controller
 
             if (!InputSource.IsUnityRefNull())
             {
+                //The Input Sources do not check for duplicates: connecting twice (Timeline exit, State_Replace) made every Input fire twice
                 foreach (var state in states)
-                    state.ConnectInput(InputSource, connect);
+                {
+                    if (state == null) continue;
+                    state.ConnectInput(InputSource, false);
+                    if (connect) state.ConnectInput(InputSource, true);
+                }
 
                 foreach (var mode in modes)
-                    mode.ConnectInput(InputSource, connect);
-
+                {
+                    mode.ConnectInput(InputSource, false);
+                    if (connect) mode.ConnectInput(InputSource, true);
+                }
 
                 foreach (var stance in Stances)
-                    stance.ConnectInput(InputSource, connect);
+                {
+                    stance.ConnectInput(InputSource, false);
+                    if (connect) stance.ConnectInput(InputSource, true);
+                }
             }
         }
 
@@ -72,7 +78,26 @@ namespace MalbersAnimations.Controller
 
             OnPreTeleport.Invoke(newPos); //Invoke the Pre Teleport Event
             Teleport_Internal(newPos);
+            Teleport_ResetFall();
             OnTeleport.Invoke(newPos);
+        }
+
+        /// <summary>Clears the fall after a Teleport in the air: the distance counted by the Fall State, the stored Gravity and the vertical momentum. A Teleport kept all of it (fall damage on landing from the old height; in Normal mode the animal went through the floor)</summary>
+        private void Teleport_ResetFall()
+        {
+            if (Grounded) return;
+
+            if (ActiveState is Fall fall)
+            {
+                fall.FallCurrentDistance = 0;
+                fall.MaxHeight = float.NegativeInfinity; //The Fall blend is measured again from the new place
+            }
+
+            if (UseGravity)
+            {
+                ResetUPVector(); //Removes the vertical velocity and resets the Gravity values
+                UpInertia_Clear();
+            }
         }
 
         /// <summary>Used by the States to Teleport without sending the Event </summary>
@@ -85,11 +110,14 @@ namespace MalbersAnimations.Controller
             if (!Physics.autoSyncTransforms) Physics.SyncTransforms(); //With Auto Sync Transforms off, queries would see the old pose until the next simulation step
             Reset_Platform(); //Reset any platform the animal was on
 
-            JustTeleported = true; //Set the Just Teleported to true for a short time
-            this.Delay_Action(5, () => JustTeleported = false); //Give a cooldown of 5 Update cycles
+            teleportFrame = Time.frameCount; //Give a cooldown of 5 Update cycles
         }
 
-        private bool JustTeleported { get; set; } = false;
+        /// <summary>Frame of the last Teleport</summary>
+        private int teleportFrame = -1000;
+
+        /// <summary>True for 5 frames after a Teleport. Frame based: the old coroutine never ran on a disabled animal (or was stopped by OnDisable) and blocked every later Teleport</summary>
+        private bool JustTeleported => Time.frameCount - teleportFrame < 5;
 
 
 
@@ -436,7 +464,9 @@ namespace MalbersAnimations.Controller
         /// <summary>Find an old State and replace it for  a new one at Runtime </summary>
         public void State_Replace(State NewState)
         {
-            var oldState = states.Find(s => s.ID == NewState.ID);
+            var oldState = states.Find(s => s != null && s.ID == NewState.ID);
+
+            if (!oldState) return; //There is no State to replace (it also avoids cloning a State that will never be used)
 
             if (NewState == oldState)
             {
@@ -445,13 +475,12 @@ namespace MalbersAnimations.Controller
                 return;
             }
 
-            if (CloneStates)
-            {
-                //MWC: removed CreateInstance call whose result was immediately overwritten by Instantiate (leaked a ScriptableObject per replace)
-                State instance = ScriptableObject.Instantiate(NewState);                           //Create a clone from the Original Scriptable Objects! IMPORTANT
-                instance.name = instance.name.Replace("(Clone)", "(C)");
-                NewState = instance;
-            }
+            //Always clone the new State so the asset is never modified at runtime
+            var original = NewState.Original != null ? NewState.Original : NewState;
+            State instance = ScriptableObject.Instantiate(NewState);                           //Create a clone from the Original Scriptable Objects! IMPORTANT
+            instance.name = instance.name.Replace("(Clone)", "(C)");
+            instance.Original = original;
+            NewState = instance;
 
 
             if (oldState)
@@ -461,7 +490,10 @@ namespace MalbersAnimations.Controller
                 var index = states.IndexOf(oldState);
                 var oldStatePriority = oldState.Priority;
 
-                if (CloneStates) Destroy(oldState); //Destroy the Clone
+                //Disconnect the old State before it is replaced, its Input listeners stayed alive on the Input Source
+                if (!InputSource.IsUnityRefNull()) oldState.ConnectInput(InputSource, false);
+
+                if (oldState.Original != null) Destroy(oldState); //Destroy the Clone (never the asset)
 
                 oldState = NewState;
                 oldState.AwakeState(this);
@@ -474,12 +506,14 @@ namespace MalbersAnimations.Controller
 
                 //MWC: keep the fast-lookup dictionary in sync with the replaced state
                 if (states_Dict != null && oldState.ID != null) states_Dict[oldState.ID.ID] = oldState;
+                if (states_C != null && index < states_C.Count && states_C[index] != null) states_C[index].state = oldState;
 
                 UpdateInputSource(true); //Need to Update the Sources
 
                 if (wasActiveState)
                 {
                     oldState.ForceActivate();
+                    oldState.IsPending = false; //The Animator is already on this State animations: the events are raised right below
                     AnimStateTag = -1;
                     OnStateChange.Invoke(oldState.ID);//Invoke the Event only when the State is no longer Pending
                     OnState?.Invoke(oldState.ID);
@@ -531,20 +565,29 @@ namespace MalbersAnimations.Controller
         public virtual void State_Enable(StateID ID) => State_Enable(ID.ID);
         public virtual void State_Disable(StateID ID) => State_Disable(ID.ID);
 
-        public virtual void State_Enable(int ID)
+        /// <summary>Enables a State by its ID value</summary>
+        public virtual void State_Enable(int ID) => State_SetActive(ID, true);
+
+        /// <summary>Disables a State by its ID value</summary>
+        public virtual void State_Disable(int ID) => State_SetActive(ID, false);
+
+        /// <summary>Enables or disables a State and keeps its local Active value (states_C) in sync</summary>
+        private void State_SetActive(int ID, bool active)
         {
-            State_Get(ID)?.Enable(true);
+            State_Get(ID)?.Enable(active);
 
-            var cache = states_C.Find(x => x.state.ID == ID);
-            if (cache != null) cache.active = true;
-        }
+            if (states_C == null) return;
 
-        public virtual void State_Disable(int ID)
-        {
-            State_Get(ID)?.Enable(false);
+            for (int i = 0; i < states_C.Count; i++)
+            {
+                var cache = states_C[i];
 
-            var cache = states_C.Find(x => x.state.ID == ID);
-            if (cache != null) cache.active = false; //MWC: was 'true' — disabling a state left it marked active in the states_C cache
+                if (cache != null && cache.state != null && cache.state.ID == ID)
+                {
+                    cache.active = active;
+                    break;
+                }
+            }
         }
 
         public virtual void ActiveState_Persistent(bool value) => ActiveState.IsPersistent = value;
@@ -1344,7 +1387,7 @@ namespace MalbersAnimations.Controller
         {
             var set = SpeedSet_Get(name);
 
-            if (set != null && index < set.Speeds.Count)
+            if (set != null && index >= 1 && index <= set.Speeds.Count) //The index starts at 1: the last Speed was unreachable and 0 threw
                 return set[index - 1];
 
             return MSpeed.Default;
@@ -1624,21 +1667,18 @@ namespace MalbersAnimations.Controller
         public virtual void ActivateDamager(int ID, int prof)
         {
             if ((Sleep || !enabled) && ID != 0) return;
+            if (Attack_Triggers == null) return;
 
-            if (ID == -1)                         //Enable all Attack Triggers
-            {
-                foreach (var dam in Attack_Triggers) dam.DoDamage(true, prof);
-            }
-            else if (ID == 0)                     //Disable all Attack Triggers
-            {
-                foreach (var dam in Attack_Triggers) dam.DoDamage(false, prof);
-            }
-            else
-            {
-                var Att_T = Attack_Triggers.FindAll(x => x.Index == ID);        //Enable just a trigger with an index
+            var enable = ID != 0;                           //0 Disables all the Attack Triggers
+            var all = ID == -1 || ID == 0;                  //-1 Enables all the Attack Triggers, any other value just the ones with that Index
 
-                if (Att_T != null)
-                    foreach (var dam in Att_T) dam.DoDamage(true, prof);
+            for (int i = 0; i < Attack_Triggers.Count; i++)
+            {
+                var dam = Attack_Triggers[i];
+
+                if (dam.IsUnityRefNull()) continue;         //The list is cached: skip the Triggers that were destroyed after it was built
+
+                if (all || dam.Index == ID) dam.DoDamage(enable, prof);
             }
         }
         public void DamagerAnimationStart(int hash) { }
@@ -1714,6 +1754,24 @@ namespace MalbersAnimations.Controller
         /// <summary>Enable/Disable All Colliders on the animal. Avoid the Triggers </summary>
         public virtual void EnableColliders(bool active)
         {
+            CollidersHiddenByModifier = false; //An outside call owns the colliders now, the modifiers will not restore them
+            SetCollidersEnabled(active);
+        }
+
+        /// <summary>True while an Animation Tag (Animal Modifier) has hidden the Main and Internal Colliders</summary>
+        public bool CollidersHiddenByModifier { get; private set; }
+
+        /// <summary>Hide (or restore) the Main and Internal Colliders from an Animal Modifier. Only restores the colliders a modifier hid</summary>
+        public void Modifier_HideColliders(bool hide)
+        {
+            if (hide == CollidersHiddenByModifier) return; //Nothing changed
+            CollidersHiddenByModifier = hide;
+            SetCollidersEnabled(!hide);
+        }
+
+        /// <summary>Enable/Disable the Main and Internal Colliders without touching the modifier ownership</summary>
+        private void SetCollidersEnabled(bool active)
+        {
             foreach (var item in colliders)
             {
                 if (item)
@@ -1745,8 +1803,7 @@ namespace MalbersAnimations.Controller
 #endif
 
             Sleep = isOnTimeline;
-            InTimeline = isOnTimeline;
-            RB.isKinematic = isOnTimeline; //Make Sure the Animal is set to Kinematic\
+            InTimeline = isOnTimeline; //It also sets the Rigidbody Kinematic value: On Enter if [Kinematic Timeline] is true, On Exit back to its default
 
             //  RB.collisionDetectionMode = isOnTimeline ? CollisionDetectionMode.ContinuousSpeculative : CollisionDetectionMode.Discrete;
 

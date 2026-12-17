@@ -1,5 +1,64 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &544233903350626182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7740868448456144973}
+  - component: {fileID: 2317422714075708458}
+  m_Layer: 30
+  m_Name: Left Hand Goal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7740868448456144973
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 544233903350626182}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.000002773478, y: 0.000002302229, z: 0.7636599, w: 0.64561874}
+  m_LocalPosition: {x: -0.418, y: -0.296, z: -0.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5856697518067214257}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 99.576}
+--- !u!114 &2317422714075708458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 544233903350626182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4de088e089c164bb239be84964ea4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  UseColliders: 0
+  gizmoType: 2
+  debugSize: 0.03
+  height: 2
+  DebugColor: {r: 0.5666931, g: 0.79469, b: 0.8442097, a: 0.16796243}
+  DrawAxis: 0
+  AxisSize: 0.65
+  _colliders: []
+  HasColliders: 0
+  DrawLineTo: 0
+  ConnectTo: {fileID: 0}
+  Rect: {x: 1, y: 3.98, z: 9.46}
+  Center: {x: 0, y: 0, z: 0}
+  FirstSearch: 1
+  CapsuleMesh: {fileID: 0}
 --- !u!1 &1280417221596728623
 GameObject:
   m_ObjectHideFlags: 0
@@ -86,6 +145,65 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2431676685728877285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 911259530769881637}
+  - component: {fileID: 5491289721776570025}
+  m_Layer: 30
+  m_Name: 'Right Hand Goal '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &911259530769881637
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2431676685728877285}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.1544646, y: 0.25535232, z: -0.7382791, w: 0.6048801}
+  m_LocalPosition: {x: 0.397, y: -0.291, z: -0.434}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5856697518067214257}
+  m_LocalEulerAnglesHint: {x: 34.326, y: 5.618, z: -99.608}
+--- !u!114 &5491289721776570025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2431676685728877285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4de088e089c164bb239be84964ea4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  UseColliders: 0
+  gizmoType: 2
+  debugSize: 0.03
+  height: 2
+  DebugColor: {r: 0.30688018, g: 0.26341075, b: 0.8966719, a: 0.5007724}
+  DrawAxis: 0
+  AxisSize: 0.65
+  _colliders: []
+  HasColliders: 0
+  DrawLineTo: 0
+  ConnectTo: {fileID: 0}
+  Rect: {x: 3.69, y: 1.53, z: 4.14}
+  Center: {x: 0, y: 0, z: 0}
+  FirstSearch: 1
+  CapsuleMesh: {fileID: 0}
 --- !u!1 &4900030317268400669
 GameObject:
   m_ObjectHideFlags: 0
@@ -240,6 +358,8 @@ Transform:
   - {fileID: 5492345667596879040}
   - {fileID: 343413169629490572}
   - {fileID: 8368496379958952007}
+  - {fileID: 7740868448456144973}
+  - {fileID: 911259530769881637}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &7067443815921505402
@@ -312,6 +432,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   DropDelay:
@@ -324,6 +445,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   coolDown:
@@ -336,6 +458,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Collectable:
@@ -348,6 +471,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ByAnimation:
@@ -360,6 +484,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_DestroyOnPick:
@@ -372,6 +497,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_Amount:
@@ -384,6 +510,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   CanBePickedIf:
@@ -399,6 +526,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_ID:
@@ -411,6 +539,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   UseDropRotation: 0
@@ -489,6 +618,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   m_colliders:
@@ -503,6 +633,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   disableColliders:
@@ -515,6 +646,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   debug: 0
@@ -604,6 +736,7 @@ MonoBehaviour:
           conditions: []
           active: 0
         action: 0
+        UseProfile: 0
         IKSet:
           UseConstant: 1
           UseMember: 0
@@ -614,8 +747,10 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: Carry Box
           Variable: {fileID: 0}
+        Profile: {fileID: 0}
         SetScale: 0
         Scale:
           UseConstant: 1
@@ -627,6 +762,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         targetAction: 0
@@ -642,7 +778,8 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
-            ConstantValue: {fileID: 8368496379958952007}
+            UseGlobalInstance: 0
+            ConstantValue: {fileID: 911259530769881637}
             Variable: {fileID: 0}
         - ID: {fileID: 11400000, guid: 668c3fca452816d4787acd9b77e992d6, type: 2}
           Value:
@@ -655,7 +792,8 @@ MonoBehaviour:
               args: []
               paramSignature: 
               invert: 0
-            ConstantValue: {fileID: 343413169629490572}
+            UseGlobalInstance: 0
+            ConstantValue: {fileID: 7740868448456144973}
             Variable: {fileID: 0}
     - rid: 5692501122492137599
       type: {class: SIManagerGlobalReaction, ns: MalbersAnimations.Items, asm: MalbersAnimations}
@@ -680,6 +818,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         floatValue:
@@ -692,6 +831,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 3
           Variable: {fileID: 0}
     - rid: 5692501122492137600
@@ -776,6 +916,7 @@ MonoBehaviour:
           conditions: []
           active: 0
         action: 1
+        UseProfile: 0
         IKSet:
           UseConstant: 1
           UseMember: 0
@@ -786,8 +927,10 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: Carry Box
           Variable: {fileID: 0}
+        Profile: {fileID: 0}
         SetScale: 0
         Scale:
           UseConstant: 1
@@ -799,6 +942,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 1
           Variable: {fileID: 0}
         targetAction: 2
@@ -826,6 +970,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 0
           Variable: {fileID: 0}
         floatValue:
@@ -838,6 +983,7 @@ MonoBehaviour:
             args: []
             paramSignature: 
             invert: 0
+          UseGlobalInstance: 0
           ConstantValue: 3
           Variable: {fileID: 0}
 --- !u!1001 &6658887224874936692

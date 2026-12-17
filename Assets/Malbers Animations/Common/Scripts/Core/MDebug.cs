@@ -1,4 +1,4 @@
-// Last Change: 11/7/2026 11:23am
+// Last Change: 11/23/2026 5:57pm
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -6,6 +6,9 @@ using UnityEngine;
 namespace MalbersAnimations
 {
     /// <summary> Malbers Debug Class to Draw Different debug shapes  </summary>
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Debug mesh cache, kept between Play sessions
+#endif
     public static class MDebug
     {
         /// <summary> Default segment count for the Debug.DrawLine based shapes (spheres, circles, capsules). Was 36: with many animals it drew 100k+ lines per frame </summary>

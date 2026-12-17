@@ -1,4 +1,4 @@
-// Last Change: 9/21/2026 9:40am
+// Last Change: 11/23/2026 5:57pm
 using System.Collections.Generic;
 using System.Globalization; //MWC — invariant formatting when migrating legacy typed keys
 using UnityEngine;
@@ -11,7 +11,7 @@ using UnityEditor;
 namespace MalbersAnimations.Scriptables
 {
     [AddComponentMenu("Malbers/Utilities/Managers/Scriptable Var to Player Pref (Save|Load)")] //MWC — fixed "Scritable" typo
-    public class ScriptableVarToPlayerPref : MonoBehaviour
+    public partial class ScriptableVarToPlayerPref : MonoBehaviour
     {
         /// <summary>Current storage format; bumped whenever the key encoding changes so old saves can be migrated.</summary>
         public const int PrefsFormatVersion = 1;
@@ -54,6 +54,9 @@ namespace MalbersAnimations.Scriptables
         public UnityEvent OnPreferencesSaved = new();
 
         /// <summary>The manager that owns the preferences; later duplicates destroy themselves.</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static ScriptableVarToPlayerPref Main { get; private set; }
 
         /// <summary>Frame of the last pause-driven save, so OnDisable does not immediately flush to disk again.</summary>

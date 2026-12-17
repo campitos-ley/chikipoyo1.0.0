@@ -1,4 +1,4 @@
-﻿// Last Change: 11/9/2026 1:50pm
+﻿// Last Change: 11/23/2026 5:57pm
 using UnityEngine;
 using MalbersAnimations.Events;
 using MalbersAnimations.Scriptables;
@@ -28,6 +28,9 @@ namespace MalbersAnimations.Utilities
     /// This is used when the collider is in a different gameObject and you need to check the Collider Events
     /// Create this component at runtime and subscribe to the UnityEvents </summary>
     [AddComponentMenu("Malbers/Utilities/Colliders/Trigger Proxy")]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //s_QueryHits is a scratch buffer
+#endif
     public class TriggerProxy : MonoBehaviour
     {
         [Tooltip("Hit Layer for the Trigger Proxy")]

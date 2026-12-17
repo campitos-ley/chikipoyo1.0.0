@@ -13,26 +13,65 @@ MonoBehaviour:
   m_Name: Human Underwater
   m_EditorClassIdentifier: 
   Active: 1
-  animal: {fileID: 0}
   Input: 
   ExitInput:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 
     Variable: {fileID: 0}
   enterInputValue:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   exitInputValue:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_StateProfile:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   AlwaysForward:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   Priority: 13
@@ -96,6 +135,14 @@ MonoBehaviour:
   stances: []
   noModes:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   OverrideCapsule: 0
@@ -111,27 +158,75 @@ MonoBehaviour:
     modify: 0
   TryLoop:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   Duration:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   EnterTag:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 
     Variable: {fileID: 0}
   ExitTag:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 
     Variable: {fileID: 0}
   ExitOnMain: 1
   EnterCooldown:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   ExitCooldown:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   CanStrafe: 0
@@ -139,57 +234,161 @@ MonoBehaviour:
   MovementStrafe: 1
   IdleStrafe: 1
   m_debug: 1
-  Editor_Tabs1: 2
+  Editor_Tabs1: 4
   selectedSpeed: 0
   SpeedTabs: 1
+  EnterExitEvent:
+    ID: {fileID: 0}
+    OnEnter:
+      m_PersistentCalls:
+        m_Calls: []
+    OnExit:
+      m_PersistentCalls:
+        m_Calls: []
   SpeedSets:
   - name: UnderWater
     StartVerticalIndex:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     TopIndex:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 2
       Variable: {fileID: 0}
     m_SprintIndex:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 10
       Variable: {fileID: 0}
     m_LockIndex:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     m_LockSpeed:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0
       Variable: {fileID: 0}
     m_RootMotionPos:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     m_RootMotionRot:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 1
       Variable: {fileID: 0}
     BackSpeedMult:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 0.5
       Variable: {fileID: 0}
     PitchLerpOn:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 2
       Variable: {fileID: 0}
     PitchLerpOff:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 2
       Variable: {fileID: 0}
     BankLerp:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 6
       Variable: {fileID: 0}
     UpDownMult:
       UseConstant: 1
+      UseMember: 0
+      Member:
+        target: {fileID: 0}
+        memberName: 
+        memberKind: 0
+        args: []
+        paramSignature: 
+        invert: 0
       ConstantValue: 2
       Variable: {fileID: 0}
     states:
@@ -199,83 +398,243 @@ MonoBehaviour:
     - name: Normal
       Vertical:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       position:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 2
         Variable: {fileID: 0}
       lerpPosition:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 2
         Variable: {fileID: 0}
       lerpPosAnim:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 5
         Variable: {fileID: 0}
       rotation:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 5
         Variable: {fileID: 0}
       lerpRotAnim:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       animator:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       lerpAnimator:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 4
         Variable: {fileID: 0}
       strafeSpeed:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       lerpStrafe:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 4
         Variable: {fileID: 0}
     - name: Sprint
       Vertical:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       position:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 8
         Variable: {fileID: 0}
       lerpPosition:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 2
         Variable: {fileID: 0}
       lerpPosAnim:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 2
         Variable: {fileID: 0}
       rotation:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 5
         Variable: {fileID: 0}
       lerpRotAnim:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 1
         Variable: {fileID: 0}
       animator:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 1.333
         Variable: {fileID: 0}
       lerpAnimator:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 4
         Variable: {fileID: 0}
       strafeSpeed:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 0
         Variable: {fileID: 0}
       lerpStrafe:
         UseConstant: 1
+        UseMember: 0
+        Member:
+          target: {fileID: 0}
+          memberName: 
+          memberKind: 0
+          args: []
+          paramSignature: 
+          invert: 0
         ConstantValue: 4
         Variable: {fileID: 0}
   ID: {fileID: 11400000, guid: 4dba83308a0851f4897d08125b3b9420, type: 2}

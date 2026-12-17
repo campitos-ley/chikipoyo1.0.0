@@ -1,4 +1,4 @@
-// Last Change: 9/18/2026 9:45am
+// Last Change: 11/23/2026 5:57pm
 using System.Collections.Generic;
 using System.Text;
 
@@ -11,6 +11,9 @@ namespace MalbersAnimations.Items
     /// a repeated Block by the same owner cannot leave a stray count behind.
     /// Owners are the ItemAction whose Block Actions Processor placed the block, or <see cref="ReactionOwner"/> for Reactions.
     /// </summary>
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Scratch list and a constant owner
+#endif
     public class BlockedActionSet
     {
         /// <summary> Owners blocking each Action ID. An ID is present only while it has at least one owner </summary>

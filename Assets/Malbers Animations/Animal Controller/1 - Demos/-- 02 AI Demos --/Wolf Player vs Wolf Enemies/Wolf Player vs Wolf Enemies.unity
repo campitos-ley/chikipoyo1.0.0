@@ -2789,47 +2789,6 @@ PrefabInstance:
       propertyPath: MovingTargetInterval
       value: 0.1
       objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: debug
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 1439867349}
-    - target: {fileID: 0}
-      propertyPath: AutoInteract
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: currentState
-      value: 
-      objectReference: {fileID: 11400000, guid: 7aeddc7f19f7d9a48b115fe9c0581668,
-        type: 2}
-    - target: {fileID: 0}
-      propertyPath: walkDistance
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: AutoNextTarget
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_StoppingDistance
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: updateTargetPosition
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: LookAtTargetOnArrival
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: MoveAgentOnMovingTarget
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4479,12 +4438,12 @@ PrefabInstance:
         type: 3}
       propertyPath: OnEnterExitStates.Array.data[0].OnExit.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1753256201}
+      objectReference: {fileID: 0}
     - target: {fileID: 3696115590862623544, guid: cee82014b2fbce7418429456a3996ca2,
         type: 3}
       propertyPath: OnEnterExitStates.Array.data[0].OnEnter.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 1753256201}
+      objectReference: {fileID: 0}
     - target: {fileID: 3696115590862623544, guid: cee82014b2fbce7418429456a3996ca2,
         type: 3}
       propertyPath: OnEnterExitStates.Array.data[0].OnExit.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
@@ -7268,10 +7227,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 1646953466215614, guid: fdc543c62e4b91e43b1c0c5b70977453, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1795918694968982, guid: fdc543c62e4b91e43b1c0c5b70977453, type: 3}
       propertyPath: m_Name
       value: Help Panel (01)
@@ -7279,11 +7234,6 @@ PrefabInstance:
     - target: {fileID: 1900875354261152, guid: fdc543c62e4b91e43b1c0c5b70977453, type: 3}
       propertyPath: m_IsActive
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 114661760566520698, guid: fdc543c62e4b91e43b1c0c5b70977453,
-        type: 3}
-      propertyPath: m_Text
-      value: Dash
       objectReference: {fileID: 0}
     - target: {fileID: 224134698776149054, guid: fdc543c62e4b91e43b1c0c5b70977453,
         type: 3}
@@ -7570,11 +7520,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -5
       objectReference: {fileID: 0}
-    - target: {fileID: 1845180644769016304, guid: fdc543c62e4b91e43b1c0c5b70977453,
-        type: 3}
-      propertyPath: m_Text
-      value: Speed -
-      objectReference: {fileID: 0}
     - target: {fileID: 1861164810872212247, guid: fdc543c62e4b91e43b1c0c5b70977453,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -7640,6 +7585,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -2.5
       objectReference: {fileID: 0}
+    - target: {fileID: 3027279684242686692, guid: fdc543c62e4b91e43b1c0c5b70977453,
+        type: 3}
+      propertyPath: m_text
+      value: Dash
+      objectReference: {fileID: 0}
     - target: {fileID: 3274542530500051938, guid: fdc543c62e4b91e43b1c0c5b70977453,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -7679,6 +7629,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3510978064100116618, guid: fdc543c62e4b91e43b1c0c5b70977453,
+        type: 3}
+      propertyPath: m_text
+      value: Speed -
       objectReference: {fileID: 0}
     - target: {fileID: 3819338827108896517, guid: fdc543c62e4b91e43b1c0c5b70977453,
         type: 3}
@@ -7730,11 +7685,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -5
       objectReference: {fileID: 0}
-    - target: {fileID: 5261686170776639047, guid: fdc543c62e4b91e43b1c0c5b70977453,
-        type: 3}
-      propertyPath: m_Text
-      value: Speed +
-      objectReference: {fileID: 0}
     - target: {fileID: 5338382257225771449, guid: fdc543c62e4b91e43b1c0c5b70977453,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -7755,11 +7705,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -2.5
       objectReference: {fileID: 0}
-    - target: {fileID: 5422204894072521751, guid: fdc543c62e4b91e43b1c0c5b70977453,
-        type: 3}
-      propertyPath: m_Text
-      value: Dodge
-      objectReference: {fileID: 0}
     - target: {fileID: 5511088443636043076, guid: fdc543c62e4b91e43b1c0c5b70977453,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -7780,10 +7725,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6850799655317494163, guid: fdc543c62e4b91e43b1c0c5b70977453,
+    - target: {fileID: 6563107682433154863, guid: fdc543c62e4b91e43b1c0c5b70977453,
         type: 3}
-      propertyPath: m_IsActive
-      value: 0
+      propertyPath: m_text
+      value: Fireball
       objectReference: {fileID: 0}
     - target: {fileID: 6912324795868444685, guid: fdc543c62e4b91e43b1c0c5b70977453,
         type: 3}
@@ -7844,6 +7789,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7061512420478066611, guid: fdc543c62e4b91e43b1c0c5b70977453,
+        type: 3}
+      propertyPath: m_text
+      value: Speed +
       objectReference: {fileID: 0}
     - target: {fileID: 7652742780001341912, guid: fdc543c62e4b91e43b1c0c5b70977453,
         type: 3}
@@ -7855,15 +7805,13 @@ PrefabInstance:
       propertyPath: m_Spacing
       value: 13.51
       objectReference: {fileID: 0}
-    - target: {fileID: 8187590377190648416, guid: fdc543c62e4b91e43b1c0c5b70977453,
-        type: 3}
-      propertyPath: m_Text
-      value: Fireball
+    - target: {fileID: 0}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8615023668812878898, guid: fdc543c62e4b91e43b1c0c5b70977453,
-        type: 3}
-      propertyPath: m_Text
-      value: Crouch
+    - target: {fileID: 0}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14247,11 +14195,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1632616270110873765, guid: 8034030d3588d8143aff9b260982b089,
-        type: 3}
-      propertyPath: m_Text
-      value: Bolt
-      objectReference: {fileID: 0}
     - target: {fileID: 1673493139128079463, guid: 8034030d3588d8143aff9b260982b089,
         type: 3}
       propertyPath: m_IsActive
@@ -20162,47 +20105,6 @@ PrefabInstance:
       propertyPath: MovingTargetInterval
       value: 0.1
       objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: debug
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 1439867349}
-    - target: {fileID: 0}
-      propertyPath: AutoInteract
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: currentState
-      value: 
-      objectReference: {fileID: 11400000, guid: 7aeddc7f19f7d9a48b115fe9c0581668,
-        type: 2}
-    - target: {fileID: 0}
-      propertyPath: walkDistance
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: AutoNextTarget
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_StoppingDistance
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: updateTargetPosition
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: LookAtTargetOnArrival
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: MoveAgentOnMovingTarget
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21196,47 +21098,6 @@ PrefabInstance:
       propertyPath: MovingTargetInterval
       value: 0.1
       objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: debug
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 1439867349}
-    - target: {fileID: 0}
-      propertyPath: AutoInteract
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: currentState
-      value: 
-      objectReference: {fileID: 11400000, guid: 7aeddc7f19f7d9a48b115fe9c0581668,
-        type: 2}
-    - target: {fileID: 0}
-      propertyPath: walkDistance
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: AutoNextTarget
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_StoppingDistance
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: updateTargetPosition
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: LookAtTargetOnArrival
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: MoveAgentOnMovingTarget
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21302,18 +21163,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 306575672}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1753256201 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3665632190651245399, guid: cee82014b2fbce7418429456a3996ca2,
-    type: 3}
-  m_PrefabInstance: {fileID: 306575672}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 580e703fe3c4ea64a855a7104b1d92f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1760541209
 GameObject:
   m_ObjectHideFlags: 3

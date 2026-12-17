@@ -1,0 +1,38 @@
+using MalbersAnimations;
+using UnityEngine;
+
+// Custom ID type template (same pattern as StatID, MAction, ItemActionID).
+// - Create assets with Assets > Create > Malbers Animations > ID > Quest.
+// - Reset() gives each new asset the next free int among all QuestID assets (FindID<T> is editor-only).
+// - The generic ID drawer (dropdown picker, "Set Name" / "Find ID" buttons) works for it automatically,
+//   and it can be used in IDList<QuestID>, IDListCheck<QuestID>, IDPair<QuestID, T> and MEvent.Invoke(IDs).
+// - A custom asmdef must reference "MalbersAnimations"; Assembly-CSharp already does.
+namespace MyGame
+{
+    [System.Serializable]
+    [CreateAssetMenu(menuName = "Malbers Animations/ID/Quest", fileName = "New Quest ID", order = -1000)]
+    public class QuestID : IDs
+    {
+#if UNITY_EDITOR
+        private void Reset() => GetID();
+
+        /// <summary>Assigns the next unused ID value. Also called by the inspector "Find ID" button.</summary>
+        [ContextMenu("Get ID")]
+        public void GetID() => FindID<QuestID>();
+#endif
+
+        // Optional: colour of the pill in ID lists
+        // public override Color IDColor => new(0.9f, 0.6f, 0.1f, 1f);
+    }
+}
+
+// Usage in a component:
+//
+//   public class QuestGiver : MonoBehaviour
+//   {
+//       public QuestID quest;                                  // single ID (implicit int: int id = quest;)
+//       public IDList<QuestID> requiredQuests = new();         // pill list
+//       public IDListCheck<QuestID> allowed = new();           // pill list with Include / Exclude
+//
+//       public bool CanStart(QuestID q) => allowed.Check(q, true);   // true when the list is empty
+//   }

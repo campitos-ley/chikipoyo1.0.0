@@ -1,4 +1,5 @@
-﻿using MalbersAnimations.Scriptables;
+﻿// Last Change: 12/6/2026 10:43am
+using MalbersAnimations.Scriptables;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -168,6 +169,9 @@ namespace MalbersAnimations.Controller
     }
     [System.Serializable]
     /// <summary>Position, Rotation and Animator Modifiers for the Animals</summary>
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Default is a constant
+#endif
     public struct MSpeed
     {
         /// <summary>Default value for an MSpeed</summary>

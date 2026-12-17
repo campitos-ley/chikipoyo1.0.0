@@ -288,7 +288,7 @@ MonoBehaviour:
   MovementStrafe: 1
   IdleStrafe: 1
   m_debug: 1
-  Editor_Tabs1: 0
+  Editor_Tabs1: 4
   selectedSpeed: 0
   SpeedTabs: 0
   EnterExitEvent:

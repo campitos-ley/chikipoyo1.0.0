@@ -1,4 +1,4 @@
-﻿// Last Change: 10/27/2026 1:06pm
+﻿// Last Change: 12/6/2026 10:43am
 using MalbersAnimations.Events; //MWC: TrajectoryData, pushed by launchers that are not an IThrower
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;

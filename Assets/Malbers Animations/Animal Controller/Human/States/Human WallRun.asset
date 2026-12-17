@@ -24,6 +24,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: Crouch
     Variable: {fileID: 0}
   enterInputValue:
@@ -36,6 +37,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   exitInputValue:
@@ -48,6 +50,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_StateProfile:
@@ -60,6 +63,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   AlwaysForward:
@@ -72,6 +76,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   Priority: 7
@@ -95,6 +100,7 @@ MonoBehaviour:
     IgnoreLowerStates: 1
     LockMovement: 0
     LockInput: 0
+    HideColliders: 0
   GeneralMessage: []
   TagModifiers: []
   UseSendMessage: 0
@@ -146,6 +152,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   OverrideCapsule: 0
@@ -169,6 +176,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 2
     Variable: {fileID: 0}
   Duration:
@@ -181,6 +189,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 2
     Variable: {fileID: 0}
   EnterTag:
@@ -193,6 +202,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 
     Variable: {fileID: 0}
   ExitTag:
@@ -205,6 +215,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 
     Variable: {fileID: 0}
   ExitOnMain: 1
@@ -218,6 +229,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0.5
     Variable: {fileID: 0}
   ExitCooldown:
@@ -230,6 +242,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   CanStrafe: 0
@@ -237,7 +250,7 @@ MonoBehaviour:
   MovementStrafe: 1
   IdleStrafe: 1
   m_debug: 1
-  Editor_Tabs1: 1
+  Editor_Tabs1: 2
   selectedSpeed: 0
   SpeedTabs: 0
   EnterExitEvent:
@@ -266,6 +279,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   InputPressed:
@@ -278,6 +292,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   Center:
@@ -290,6 +305,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: {x: 0, y: 1, z: 0}
     Variable: {fileID: 0}
   WallCheck:
@@ -302,6 +318,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1.2
     Variable: {fileID: 0}
   WallDistance:
@@ -314,6 +331,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0.57
     Variable: {fileID: 0}
   StartHeight:
@@ -326,6 +344,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0.2
     Variable: {fileID: 0}
   Layer:
@@ -338,6 +357,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue:
       serializedVersion: 2
       m_Bits: 1
@@ -352,6 +372,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: WallRun
     Variable: {fileID: 0}
   AlignLerp:
@@ -364,6 +385,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 20
     Variable: {fileID: 0}
   RotationLerp:
@@ -376,6 +398,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 10
     Variable: {fileID: 0}
   Bank:
@@ -388,6 +411,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   ExitAngle:
@@ -400,6 +424,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 30
     Variable: {fileID: 0}
   ExitAngleTime:
@@ -412,11 +437,39 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0.2
     Variable: {fileID: 0}
   PushStates:
   - {fileID: 11400000, guid: 9ae07cd2f8f4c054687fecf634f8e5b3, type: 2}
   - {fileID: 11400000, guid: 8078fbdb01991b44b9c1351f444b5efe, type: 2}
+  ExitPushTime:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    UseGlobalInstance: 0
+    ConstantValue: 0.4
+    Variable: {fileID: 0}
+  ExitPushBlend:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    UseGlobalInstance: 0
+    ConstantValue: 0.3
+    Variable: {fileID: 0}
+  ExitPushSteer: 0
   GravityPush:
     UseConstant: 1
     UseMember: 0
@@ -427,6 +480,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0.2
     Variable: {fileID: 0}
   UpDrag: 0

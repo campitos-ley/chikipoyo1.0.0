@@ -1,0 +1,106 @@
+using UnityEngine;
+
+// Template for the malbers-ac-ik-aim skill: a HUMANOID IK Processor (Avatar IK in OnAnimatorIK).
+//
+// Place this file in ANY assembly that references MalbersAnimations (your own scripts folder /
+// Assembly-CSharp works). The IK Set [+] menu lists every non-abstract IKProcessor subclass in the
+// project. Only the internal hooks (OnSceneGUI, OnValidate) need the file inside the
+// MalbersAnimations assembly; this template does not use them.
+//
+// What it does: moves one Avatar IK Goal (hand or foot) to a target transform plus an offset,
+// with a smoothed position. The offset is multiplied by the IK Scale Multiplier (IK Manager x Set),
+// like the built-in processors do, so one Set fits scaled copies of the character.
+//
+// THE RULE THIS TEMPLATE SHOWS: OnAnimatorIK is called once PER Animator layer that has "IK Pass"
+// enabled, not once per frame. Anything that integrates over time (smoothing, accumulating, reading
+// GetIKPosition and adding to it) must be SOLVED once per tick and only WRITTEN on every pass.
+// Otherwise the smoothing runs N times faster and offsets are applied N times.
+//
+// Requirements: IK Manager on the Animator GameObject, Humanoid Avatar, at least one Animator layer
+// with IK Pass on. Give the processor an IK Tag (Global Targets) or a Target Index.
+
+namespace MalbersAnimations.IK
+{
+    [System.Serializable]
+    [AddTypeMenu("Custom/Humanoid Goal Follow")]
+    public class HumanIKGoalFollow : IKProcessorOnAnimIK      // adds [Layer Index]: 0 = every IK layer, >0 = only that layer
+    {
+        [Tooltip("Avatar IK Goal to move")]
+        public AvatarIKGoal goal = AvatarIKGoal.RightHand;
+
+        [Tooltip("Position offset in the LOCAL space of the target. Multiplied by the IK Scale Multiplier")]
+        public Vector3 PositionOffset;
+
+        [Tooltip("Also match the target rotation")]
+        public bool Rotation = true;
+
+        [Tooltip("How fast the goal follows the target. Zero = no smoothing")]
+        [Min(0)] public float Smooth = 10f;
+
+        public override bool RequireTargets => true;
+
+        // Runtime state, never serialized (the Set may live in a shared IKSetProfile asset)
+        [System.NonSerialized] private double m_LastTick = -1;
+        [System.NonSerialized] private Vector3 m_Position;
+        [System.NonSerialized] private Quaternion m_Rotation = Quaternion.identity;
+        [System.NonSerialized] private bool m_HasValue;
+
+        /// <summary>Reset the smoothing when the Set/Manager is enabled so it does not pop from an old position.</summary>
+        public override void OnEnable(IKSet set, Animator anim, int index) => m_HasValue = false;
+
+        /// <summary>Humanoid pass. Only called when the final weight is above zero.</summary>
+        public override void OnAnimatorIK(IKSet set, Animator anim, int index, float weight)
+        {
+            var target = Bone != null ? Bone : GetTarget(set); // Bone was resolved in Start; retry if it was assigned later
+            if (target == null) return;
+
+            // Same tick definition the IK system uses: physics step when the Animator is Fixed, else the render frame
+            // (UnityVersionCompat.AnimatorFixed = AnimatorUpdateMode.Fixed on Unity 6, AnimatePhysics on 2022)
+            var fixedMode = anim.updateMode == UnityVersionCompat.AnimatorFixed;
+            double tick = fixedMode ? Time.fixedTimeAsDouble : Time.frameCount;
+
+            if (m_LastTick != tick) // FIRST IK pass of this tick: solve once
+            {
+                m_LastTick = tick;
+                var dt = fixedMode ? Time.fixedDeltaTime : Time.deltaTime;
+
+                // OffsetScale(set) = IK Manager Scale Multiplier x Set Scale Multiplier (positions only)
+                var desiredPos = target.TransformPoint(PositionOffset * OffsetScale(set));
+                var desiredRot = target.rotation;
+
+                if (!m_HasValue || Smooth <= 0)
+                {
+                    m_Position = desiredPos;
+                    m_Rotation = desiredRot;
+                    m_HasValue = true;
+                }
+                else
+                {
+                    var t = 1f - Mathf.Exp(-Smooth * dt); // frame-rate independent
+                    m_Position = Vector3.Lerp(m_Position, desiredPos, t);
+                    m_Rotation = Quaternion.Slerp(m_Rotation, desiredRot, t);
+                }
+            }
+
+            // EVERY pass: write the stored absolute result (never GetIKPosition() + offset)
+            anim.SetIKPositionWeight(goal, weight);
+            anim.SetIKPosition(goal, m_Position);
+
+            if (Rotation)
+            {
+                anim.SetIKRotationWeight(goal, weight);
+                anim.SetIKRotation(goal, m_Rotation);
+            }
+        }
+
+        public override void Verify(IKManager manager, IKSet set, Animator animator, int index)
+        {
+            if (animator == null || !animator.isHuman)
+                Debug.LogWarning($"[IK Processor: {name}] needs a Humanoid Animator", animator);
+            else if (GetTarget(set) == null)
+                Debug.LogWarning($"[IK Processor: {name}] has no Target. Assign an IK Tag with a Global Target, or a Target Index with a Transform", animator);
+            else
+                Debug.Log($"<B>[IK Processor: {name}][Humanoid Goal Follow]</B>  <color=yellow>[OK]</color>");
+        }
+    }
+}

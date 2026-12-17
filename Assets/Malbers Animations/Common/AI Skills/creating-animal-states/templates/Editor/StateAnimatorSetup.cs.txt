@@ -1,0 +1,353 @@
+#if UNITY_EDITOR
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEngine;
+
+// Editor helper for the creating-animal-states skill (Animal Controller 1.5.x).
+// Place it in an Editor folder that can see the MalbersAnimations assembly, e.g.
+// Assets/Malbers Animations/Common/Scripts/Editor/Custom/StateAnimatorSetup.cs
+//
+// It has no menu items on purpose: an agent with Editor access (or a person in a tiny editor script)
+// calls the static methods directly.
+//
+//   StateAnimatorSetup.Report(controller)            -> what the base layer already has (read only)
+//   StateAnimatorSetup.ListClips("Assets/MyAnims")    -> clips the user can choose from (read only)
+//   StateAnimatorSetup.Build(controller, stateID, loopClip, enterClip, exitClip)
+//                                                     -> creates the sub-state machine (one Undo step)
+//
+// Build() never touches an existing sub-state machine with the same name: it logs and returns null.
+//
+// More complex animation sets are added on top of what Build() made (each call is one Undo step):
+//
+//   StateAnimatorSetup.SetLoopBlendTree1D(controller, stateID, "Horizontal", clips, thresholds)
+//   StateAnimatorSetup.SetLoopBlendTree2D(controller, stateID, "Horizontal", "Vertical", clips, positions)
+//                                                     -> the loop becomes a blend tree (directional movement)
+//   StateAnimatorSetup.AddEntryVariant(controller, stateID, clip, "StateEnterStatus", 1)
+//                                                     -> another first animation, picked on entry by an int parameter
+//                                                        (StateEnterStatus, LastState, StateProfile)
+//   StateAnimatorSetup.AddExitVariant(controller, stateID, clip, 2)
+//                                                     -> another exit animation, played when StateExitStatus == 2
+//
+// Every clip passed to these methods comes from the user. Never fill a missing role with a clip the user did not name.
+
+namespace MalbersAnimations.Controller
+{
+    /// <summary>Reads and builds the Animator side of a custom AC State (base layer only).</summary>
+    public static class StateAnimatorSetup
+    {
+        /// <summary>Parameters every AC controller must have for States to work.</summary>
+        public static readonly string[] RequiredParameters = { "State", "StateOn", "LastState", "StateEnterStatus", "StateExitStatus", "StateFloat" };
+
+        /// <summary>Text report of the controller parameters, base-layer sub-state machines, tags and Any State entries.</summary>
+        public static string Report(AnimatorController controller)
+        {
+            if (controller == null) return "No controller.";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"Controller: {AssetDatabase.GetAssetPath(controller)}");
+
+            sb.AppendLine("Parameters:");
+            foreach (var p in controller.parameters) sb.AppendLine($"  {p.name} ({p.type})");
+
+            foreach (var req in RequiredParameters)
+                if (!controller.parameters.Any(p => p.name == req)) sb.AppendLine($"  MISSING required parameter: {req}");
+
+            var root = controller.layers[0].stateMachine;
+            sb.AppendLine($"Base layer [{controller.layers[0].name}] sub-state machines:");
+
+            foreach (var child in root.stateMachines)
+            {
+                sb.AppendLine($"  [{child.stateMachine.name}]");
+                foreach (var st in child.stateMachine.states)
+                {
+                    var s = st.state;
+                    var motion = s.motion == null ? "none" : s.motion is BlendTree bt ? $"{s.motion.name} (blend tree, {bt.children.Length} clips)" : s.motion.name;
+                    var tag = string.IsNullOrEmpty(s.tag) ? "UNTAGGED" : s.tag;
+                    var isDefault = child.stateMachine.defaultState == s ? "  (default)" : "";
+                    sb.AppendLine($"    {s.name}  tag: {tag}  motion: {motion}{isDefault}");
+                }
+
+                //Entry transitions pick the first animation (StateEnterStatus, LastState, StateProfile...). Checked top to bottom, default last
+                foreach (var e in child.stateMachine.entryTransitions)
+                {
+                    var conditions = string.Join(", ", e.conditions.Select(c => $"{c.parameter} {c.mode} {c.threshold}"));
+                    sb.AppendLine($"    entry -> {(e.destinationState != null ? e.destinationState.name : "?")}  [{conditions}]");
+                }
+            }
+
+            foreach (var st in root.states)
+                sb.AppendLine($"  (root) {st.state.name}  tag: {(string.IsNullOrEmpty(st.state.tag) ? "UNTAGGED" : st.state.tag)}");
+
+            sb.AppendLine("Any State transitions:");
+            foreach (var t in root.anyStateTransitions)
+            {
+                var target = t.destinationStateMachine != null ? t.destinationStateMachine.name : t.destinationState != null ? t.destinationState.name : "?";
+                var conditions = string.Join(", ", t.conditions.Select(c => $"{c.parameter} {c.mode} {c.threshold}"));
+                sb.AppendLine($"  -> {target}  [{conditions}]  duration {t.duration}  interruption {t.interruptionSource}");
+            }
+
+            return sb.ToString();
+        }
+
+        /// <summary>Text list of every AnimationClip under a folder (FBX sub-clips included), with length, loop and root-motion info.</summary>
+        public static string ListClips(string folder)
+        {
+            var sb = new StringBuilder();
+            var paths = AssetDatabase.FindAssets("t:AnimationClip", new[] { folder })
+                .Select(AssetDatabase.GUIDToAssetPath).Distinct();
+
+            foreach (var path in paths)
+            {
+                foreach (var clip in AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>())
+                {
+                    if (clip.name.StartsWith("__preview__")) continue;
+                    sb.AppendLine($"{clip.name}  {clip.length:0.00}s  loop: {clip.isLooping}  humanoid: {clip.humanMotion}  rootMotion: {clip.hasMotionCurves || clip.hasRootCurves}  ({path})");
+                }
+            }
+
+            return sb.Length > 0 ? sb.ToString() : $"No clips under {folder}";
+        }
+
+        /// <summary>
+        /// Creates the sub-state machine for a State on the base layer:
+        /// Any State → [Enter] → Loop → [Exit], every animation tagged with the StateID name.
+        /// Enter → Loop by exit time. Loop → Exit when StateExitStatus == exitStatus; the Exit clip gets an
+        /// AllowExitBehaviour so the State is allowed to leave near the end of it.
+        /// </summary>
+        public static AnimatorStateMachine Build(AnimatorController controller, StateID id, AnimationClip loop,
+            AnimationClip enter = null, AnimationClip exit = null, int exitStatus = 1, float anyStateDuration = 0.2f)
+        {
+            if (controller == null || id == null || loop == null)
+            {
+                Debug.LogError("StateAnimatorSetup.Build needs a controller, a StateID and at least the loop clip.");
+                return null;
+            }
+
+            var root = controller.layers[0].stateMachine;
+
+            if (root.stateMachines.Any(c => c.stateMachine.name == id.name))
+            {
+                Debug.LogWarning($"[{id.name}] sub-state machine already exists in [{controller.name}]. Nothing was changed.");
+                return null;
+            }
+
+            foreach (var req in RequiredParameters)
+            {
+                if (!controller.parameters.Any(p => p.name == req))
+                {
+                    Debug.LogError($"[{controller.name}] is missing the AC parameter [{req}]. Use an AC controller as the base.");
+                    return null;
+                }
+            }
+
+            Undo.RegisterCompleteObjectUndo(controller, $"Create State [{id.name}] Animator");
+
+            var sm = root.AddStateMachine(id.name, new Vector3(600, 100 + 60 * root.stateMachines.Length, 0));
+
+            var loopState = AddState(sm, id.name, loop, id.name, new Vector3(300, 0, 0));
+            sm.defaultState = loopState;
+
+            AnimatorState enterState = null;
+            if (enter != null)
+            {
+                enterState = AddState(sm, $"{id.name} Enter", enter, id.name, new Vector3(0, 0, 0));
+                sm.defaultState = enterState;
+
+                var t = enterState.AddTransition(loopState);
+                t.hasExitTime = true;
+                t.exitTime = 0.9f;
+                t.duration = 0.1f;
+            }
+
+            if (exit != null)
+            {
+                var exitState = AddState(sm, $"{id.name} Exit", exit, id.name, new Vector3(600, 0, 0));
+
+                var t = loopState.AddTransition(exitState);
+                t.hasExitTime = false;
+                t.duration = 0.15f;
+                t.AddCondition(AnimatorConditionMode.Equals, exitStatus, "StateExitStatus");
+
+                var allow = exitState.AddStateMachineBehaviour<AllowExitBehaviour>();
+                allow.m_time = 0.8f;
+            }
+
+            //Entry from the base layer Any State: StateOn + State == ID (same values AC's own builders use)
+            var any = root.AddAnyStateTransition(sm);
+            any.name = id.name;
+            any.hasExitTime = false;
+            any.duration = anyStateDuration;
+            any.offset = 0;
+            any.interruptionSource = TransitionInterruptionSource.Destination;
+            any.canTransitionToSelf = true;
+            any.AddCondition(AnimatorConditionMode.If, 0, "StateOn");
+            any.AddCondition(AnimatorConditionMode.Equals, id.ID, "State");
+
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssets();
+
+            Debug.Log($"Created [{id.name}] (ID {id.ID}) in [{controller.name}]: {sm.states.Length} animation state(s), all tagged [{id.name}].");
+            return sm;
+        }
+
+        /// <summary>Replaces the loop motion of the State with a 1D blend tree (e.g. left / forward / right on "Horizontal").</summary>
+        public static BlendTree SetLoopBlendTree1D(AnimatorController controller, StateID id, string parameter, AnimationClip[] clips, float[] thresholds)
+        {
+            if (clips == null || thresholds == null || clips.Length == 0 || clips.Length != thresholds.Length)
+            {
+                Debug.LogError("SetLoopBlendTree1D needs the same number of clips and thresholds.");
+                return null;
+            }
+
+            var loop = FindLoop(controller, id);
+            if (loop == null || !HasParameter(controller, parameter, AnimatorControllerParameterType.Float)) return null;
+
+            Undo.RegisterCompleteObjectUndo(controller, $"State [{id.name}] Blend Tree");
+
+            var tree = NewTree(controller, id.name, BlendTreeType.Simple1D, parameter);
+            for (int i = 0; i < clips.Length; i++) tree.AddChild(clips[i], thresholds[i]);
+
+            return Finish(controller, loop, tree);
+        }
+
+        /// <summary>Replaces the loop motion of the State with a 2D blend tree (e.g. idle + 8 directions on "Horizontal" x "Vertical").</summary>
+        public static BlendTree SetLoopBlendTree2D(AnimatorController controller, StateID id, string parameterX, string parameterY, AnimationClip[] clips, Vector2[] positions)
+        {
+            if (clips == null || positions == null || clips.Length == 0 || clips.Length != positions.Length)
+            {
+                Debug.LogError("SetLoopBlendTree2D needs the same number of clips and positions.");
+                return null;
+            }
+
+            var loop = FindLoop(controller, id);
+            if (loop == null
+                || !HasParameter(controller, parameterX, AnimatorControllerParameterType.Float)
+                || !HasParameter(controller, parameterY, AnimatorControllerParameterType.Float)) return null;
+
+            Undo.RegisterCompleteObjectUndo(controller, $"State [{id.name}] Blend Tree");
+
+            var tree = NewTree(controller, id.name, BlendTreeType.FreeformCartesian2D, parameterX);
+            tree.blendParameterY = parameterY;
+            for (int i = 0; i < clips.Length; i++) tree.AddChild(clips[i], positions[i]);
+
+            return Finish(controller, loop, tree);
+        }
+
+        /// <summary>
+        /// Adds another first animation to the State, picked when the sub-state machine is entered and the int parameter equals value:
+        /// "StateEnterStatus" (the script chose it), "LastState" (where the character came from) or "StateProfile".
+        /// The animation blends into the loop by exit time. tag: leave empty to use the StateID name, or pass a Tag Modifier tag of the State.
+        /// </summary>
+        public static AnimatorState AddEntryVariant(AnimatorController controller, StateID id, AnimationClip clip, string parameter, int value, string tag = null)
+        {
+            var sm = FindMachine(controller, id);
+            var loop = FindLoop(controller, id);
+            if (sm == null || loop == null || clip == null || !HasParameter(controller, parameter, AnimatorControllerParameterType.Int)) return null;
+
+            Undo.RegisterCompleteObjectUndo(controller, $"State [{id.name}] Entry Variant");
+
+            var state = AddState(sm, clip.name, clip, string.IsNullOrEmpty(tag) ? id.name : tag, new Vector3(0, 70 * sm.states.Length, 0));
+
+            var toLoop = state.AddTransition(loop);
+            toLoop.hasExitTime = true;
+            toLoop.exitTime = 0.9f;
+            toLoop.duration = 0.1f;
+
+            //Entry transitions are checked top to bottom; the default state is used when none matches
+            var entry = sm.AddEntryTransition(state);
+            entry.AddCondition(AnimatorConditionMode.Equals, value, parameter);
+
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssets();
+            return state;
+        }
+
+        /// <summary>
+        /// Adds another exit animation, played from the loop when StateExitStatus == exitStatus. It gets an AllowExitBehaviour,
+        /// so the script only writes SetExitStatus(exitStatus) and the animation releases the State near its end.
+        /// </summary>
+        public static AnimatorState AddExitVariant(AnimatorController controller, StateID id, AnimationClip clip, int exitStatus, string tag = null)
+        {
+            var sm = FindMachine(controller, id);
+            var loop = FindLoop(controller, id);
+            if (sm == null || loop == null || clip == null) return null;
+
+            Undo.RegisterCompleteObjectUndo(controller, $"State [{id.name}] Exit Variant");
+
+            var state = AddState(sm, clip.name, clip, string.IsNullOrEmpty(tag) ? id.name : tag, new Vector3(600, 70 * sm.states.Length, 0));
+
+            var t = loop.AddTransition(state);
+            t.hasExitTime = false;
+            t.duration = 0.15f;
+            t.AddCondition(AnimatorConditionMode.Equals, exitStatus, "StateExitStatus");
+
+            var allow = state.AddStateMachineBehaviour<AllowExitBehaviour>();
+            allow.m_time = 0.8f;
+
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssets();
+            return state;
+        }
+
+        /// <summary>Sub-state machine of the State on the base layer (the one Build() created).</summary>
+        private static AnimatorStateMachine FindMachine(AnimatorController controller, StateID id)
+        {
+            if (controller == null || id == null) { Debug.LogError("A controller and a StateID are needed."); return null; }
+
+            var sm = controller.layers[0].stateMachine.stateMachines.Select(c => c.stateMachine).FirstOrDefault(m => m.name == id.name);
+            if (sm == null) Debug.LogError($"[{controller.name}] has no [{id.name}] sub-state machine on the base layer. Call Build() first.");
+            return sm;
+        }
+
+        /// <summary>Loop animation state of the State: the one named after the StateID.</summary>
+        private static AnimatorState FindLoop(AnimatorController controller, StateID id)
+        {
+            var sm = FindMachine(controller, id);
+            if (sm == null) return null;
+
+            var loop = sm.states.Select(s => s.state).FirstOrDefault(s => s.name == id.name);
+            if (loop == null) Debug.LogError($"[{id.name}] sub-state machine has no animation state named [{id.name}] (the loop).");
+            return loop;
+        }
+
+        /// <summary>The controller has the parameter with the expected type.</summary>
+        private static bool HasParameter(AnimatorController controller, string parameter, AnimatorControllerParameterType type)
+        {
+            if (controller.parameters.Any(p => p.name == parameter && p.type == type)) return true;
+
+            Debug.LogError($"[{controller.name}] has no {type} parameter named [{parameter}].");
+            return false;
+        }
+
+        /// <summary>New blend tree stored inside the controller asset.</summary>
+        private static BlendTree NewTree(AnimatorController controller, string name, BlendTreeType type, string parameter)
+        {
+            var tree = new BlendTree { name = name, blendType = type, blendParameter = parameter, useAutomaticThresholds = false, hideFlags = HideFlags.HideInHierarchy };
+            AssetDatabase.AddObjectToAsset(tree, controller);
+            return tree;
+        }
+
+        /// <summary>Assigns the tree to the loop state and saves the controller.</summary>
+        private static BlendTree Finish(AnimatorController controller, AnimatorState loop, BlendTree tree)
+        {
+            loop.motion = tree;
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssets();
+            return tree;
+        }
+
+        /// <summary>Adds a tagged animation state. Write Defaults on and Foot IK off, like most states in the shipped AC controllers.</summary>
+        private static AnimatorState AddState(AnimatorStateMachine sm, string name, Motion motion, string tag, Vector3 position)
+        {
+            var state = sm.AddState(name, position);
+            state.motion = motion;
+            state.tag = tag;
+            state.iKOnFeet = false;
+            state.writeDefaultValues = true;
+            return state;
+        }
+    }
+}
+#endif

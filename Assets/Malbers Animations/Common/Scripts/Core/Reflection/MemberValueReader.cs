@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 6:05pm
+// Last Change: 11/23/2026 5:57pm
 using System;
 using System.Globalization;
 using System.Reflection;
@@ -107,6 +107,9 @@ namespace MalbersAnimations
 
     /// <summary> Reads a value from a member on a Component resolved at runtime from the target GameObject. </summary>
     [Serializable]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //NoArgs is a constant
+#endif
     public class MemberValueReader
     {
         /// <summary>Component type the member is read from. Always resolved from the target GameObject.</summary>

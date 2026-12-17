@@ -1,3 +1,4 @@
+// Last Change: 11/23/2026 5:57pm
 using System;
 using System.Globalization;
 using System.Reflection;
@@ -101,6 +102,9 @@ namespace MalbersAnimations
     public enum MMemberKind { None, Property, Field, Method }
 
     [Serializable]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //NoArgs is a constant
+#endif
     public class MemberValuesSetter
     {
         /// <summary>Component type the member is written to. Always resolved from the target GameObject.</summary>

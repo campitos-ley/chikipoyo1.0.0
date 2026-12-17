@@ -1,0 +1,55 @@
+using MalbersAnimations;
+using MalbersAnimations.Items;
+using UnityEngine;
+
+/// <summary>
+/// TEMPLATE — drive a character's SuperItemManager from your own code (cutscenes, mobile buttons, custom AI,
+/// networking). Every call goes through the same path as a real input press, so Priority, Conditions,
+/// Blocked Actions, Cooldowns and Fast Weapons all still apply.
+/// The one-argument methods can also be wired directly from a UnityEvent / MEventListener to the Manager
+/// (Action_Press(ItemActionID), Action_Release(ItemActionID), Action_Tap(ItemActionID), Item_Draw_From_Holster(HolsterID)).
+/// </summary>
+public class SuperItemCommands : MonoBehaviour
+{
+    [Tooltip("Super Item Manager of the character (usually on the character root, next to the Animator)")]
+    public SuperItemManager manager;
+
+    [Tooltip("Action to press, e.g. the 'Attack' Item Action ID")]
+    public ItemActionID attack;
+
+    [Tooltip("Optional: only use the Action of this Item (e.g. 'Bow'). Leave empty for any equipped Item")]
+    public SuperItemID item;
+
+    [Tooltip("Holster to draw from, e.g. 'Back Holster 1'")]
+    public HolsterID holster;
+
+    private void Reset() => manager = GetComponentInParent<SuperItemManager>();
+
+    /// <summary>Hold the Action (e.g. Aim or Block) until Release() is called</summary>
+    public void Press() { if (manager) manager.Action_Press(attack, item); }
+
+    /// <summary>Release a held Action (fires the [On Action Released] processors: e.g. a charged shot)</summary>
+    public void Release() { if (manager) manager.Action_Release(attack, item); }
+
+    /// <summary>Press and release after holdTime seconds (0 = next frame). Returns false when the press was refused</summary>
+    public bool Tap(float holdTime) => manager && manager.Action_Tap(attack, item, holdTime);
+
+    /// <summary>Draw whatever is stored in the holster (never stores it back)</summary>
+    public void Draw() { if (manager) manager.Item_Draw_From_Holster(holster); }
+
+    /// <summary>Put everything away instantly</summary>
+    public void HolsterAll() { if (manager) manager.Item_HolsterAll(); }
+
+    /// <summary>Force-stop the Action on every equipped Item</summary>
+    public void Stop() { if (manager) manager.Action_Interrupt(attack); }
+
+    /// <summary>Example query: is the Action currently playing on the chosen Item?</summary>
+    public bool IsAttacking => manager && manager.IsActionPlaying(item, attack);
+
+    /// <summary>Example: find which equipped Item/Action would answer the press right now</summary>
+    public void LogAnswer()
+    {
+        if (manager && manager.TryGet_Action(attack, out var answeringItem, out var action, item))
+            Debug.Log($"{answeringItem.name} → [{action.Name}] Playing: {action.IsPlaying} Priority: {action.Priority}", answeringItem);
+    }
+}

@@ -1,4 +1,4 @@
-// Last Change: 10/21/2026 4:13pm
+// Last Change: 12/6/2026 10:43am
 using MalbersAnimations.Conditions;
 using MalbersAnimations.Controller;
 using MalbersAnimations.Events; //BoolEvent (OnLocked)
@@ -498,7 +498,12 @@ namespace MalbersAnimations.Items
         [SerializeField] private int SelectedHolster;
         [SerializeField] private int SelectedHolsterSlot; //MWC — Slot selected in the Slots list: the only one the Scene handles can edit
         [SerializeField] private bool debug;
+
+
+#pragma warning disable 414
         [SerializeField] private bool ShowWarnings = true; //MWC — show/hide the validation Warnings help box in the inspector
+#pragma warning restore 414
+
         [SerializeField] private bool EditOffsetsItems;
         /// <summary>Editor only: the Scene handles move/rotate/scale the selected Equip Point or Holster Slot Transform itself.</summary>
         [SerializeField] private bool EditPoints;
@@ -533,7 +538,7 @@ namespace MalbersAnimations.Items
                 var c = layered as Component;
                 if (c == null || c.gameObject == gameObject) continue;          //Skip the character root (Aim lives there)
                 if (c.GetComponentInParent<SuperItem>() != null) continue;    //Items apply the override themselves
-                if (layered is MDamager damager) damager.m_hitLayer = new LayerReference(OverrideLayer); //Detach from a shared Layer Variable before writing
+                if (layered is MDamager damager) damager.SetLayerLocal(OverrideLayer); // MWC — local without a new LayerReference; Attack Triggers also update their proxy
                 else layered.Layer = OverrideLayer;
             }
         }

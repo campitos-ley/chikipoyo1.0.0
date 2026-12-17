@@ -149,6 +149,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   - Event: {fileID: 11400000, guid: f871acb72d0966245abfa3647afb1512, type: 2}
@@ -279,6 +280,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   - Event: {fileID: 11400000, guid: f4ae1ede4f65b884dbbd4a40d2690e07, type: 2}
@@ -373,6 +375,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   - Event: {fileID: 11400000, guid: d90802e16232cb9458e3607cf827b02c, type: 2}
@@ -467,6 +470,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   - Event: {fileID: 11400000, guid: 42e8e011e038e3840bad20396017d8ef, type: 2}
@@ -561,6 +565,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   - Event: {fileID: 11400000, guid: 214b51183d6e6c2499b63a2fac1123a3, type: 2}
@@ -655,6 +660,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   - Event: {fileID: 11400000, guid: 7262d1ba614598443812662b632f5e02, type: 2}
@@ -749,6 +755,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   - Event: {fileID: 11400000, guid: 9395cf544f26c3140adc96e392869c2e, type: 2}
@@ -855,6 +862,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   - Event: {fileID: 11400000, guid: 41b24907a82d687488f4e8af1b603ee4, type: 2}
@@ -961,6 +969,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   - Event: {fileID: 11400000, guid: 93d173f0fc336cf4bad444be50d54c5b, type: 2}
@@ -1067,6 +1076,7 @@ MonoBehaviour:
         args: []
         paramSignature: 
         invert: 0
+      UseGlobalInstance: 0
       ConstantValue: 1
       Variable: {fileID: 0}
   ShowEvents: 1
@@ -1082,6 +1092,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: {fileID: 0}
     Variable: {fileID: 0}
   MatchHierarchy: 1

@@ -1,4 +1,4 @@
-﻿// Last Change: 9/24/2026 1:13pm
+﻿// Last Change: 12/6/2026 10:43am
 using MalbersAnimations.Weapons;
 using System.Collections;
 using System.Collections.Generic;
@@ -86,7 +86,7 @@ namespace MalbersAnimations
                 var c = layered as Component;
                 if (c == null || c.gameObject == gameObject) continue;          //Skip the character root (Aim lives there)
                 if (c.GetComponentInParent<MWeapon>() != null) continue;      //Weapons get the override on equip
-                if (layered is Controller.MDamager damager) damager.m_hitLayer = new Scriptables.LayerReference(OverrideWeaponLayer.Value); //Detach from a shared Layer Variable before writing
+                if (layered is Controller.MDamager damager) damager.SetLayerLocal(OverrideWeaponLayer.Value); // MWC — local without a new LayerReference; Attack Triggers also update their proxy
                 else layered.Layer = OverrideWeaponLayer;
             }
         }

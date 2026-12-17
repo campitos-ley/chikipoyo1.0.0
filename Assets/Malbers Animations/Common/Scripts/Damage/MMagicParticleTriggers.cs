@@ -1,3 +1,4 @@
+// Last Change: 12/6/2026 10:43am
 /*using MalbersAnimations.Events;
 using MalbersAnimations.Scriptables;
 using UnityEngine;
@@ -93,7 +94,7 @@ namespace MalbersAnimations.Weapons
 
             if (whatParticleMakesDamage <= 0)
             {
-                whatParticleMakesDamage.Value = 1;
+                whatParticleMakesDamage.SetLocal(1);
             }
 
             if (this.gameObject.GetComponentsInChildren<ParticleSystem>().Length > 0)

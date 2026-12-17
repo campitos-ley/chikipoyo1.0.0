@@ -1,4 +1,4 @@
-// Last Change: 9/17/2026 5:33pm
+// Last Change: 12/7/2026 2:09pm
 #if !UNITY_6000_0_OR_NEWER
 using AudioResource = UnityEngine.AudioClip;
 #endif
@@ -176,8 +176,45 @@ namespace MalbersAnimations
         [Tooltip("Terrain Layer diffuse textures and/or mesh material main textures that identify this surface")]
         public List<Texture> textures = new();
 
-        [Tooltip("Sound played when stepping on this surface (AudioClip or Audio Random Container)")]
+        [Tooltip("Sound played when stepping on this surface (AudioClip or Audio Random Container). Ignored when [Random Clips] has clips")]
         public AudioResource sound;
+
+        [Tooltip("Plays a random clip from this list on every step, instead of [Sound]. Plain clips avoid the JobTempAlloc warnings Unity logs when Audio Random Container voices end")]
+        public List<AudioClip> randomClips = new();
+
+        [Tooltip("Random pitch range applied to every [Random Clips] step")]
+        [MinMaxRange(-3, 3)] public RangedFloat randomPitch = new(0.9f, 1.1f);
+
+        [Tooltip("Random volume range applied to every [Random Clips] step. Multiplied by the Steps Manager [Steps Volume]")]
+        [MinMaxRange(0, 1)] public RangedFloat randomVolume = new(0.8f, 1f);
+
+        [Tooltip("Never play the same [Random Clips] clip twice in a row")]
+        public bool avoidRepeat = true;
+
+        /// <summary>Index of the last clip played from [Random Clips] (runtime only)</summary>
+        [System.NonSerialized] private int lastClipIndex = -1;
+
+        /// <summary>True when [Random Clips] has at least one clip, so it is used instead of [Sound]</summary>
+        public bool HasRandomClips => randomClips != null && randomClips.Exists(c => c != null);
+
+        /// <summary>Picks a random clip from [Random Clips], skipping null slots and (with [Avoid Repeat]) the last one played. Null when the list has no clips</summary>
+        public AudioClip GetRandomClip()
+        {
+            if (randomClips == null || randomClips.Count == 0) return null;
+
+            int count = randomClips.Count;
+            int index = Random.Range(0, count);
+
+            if (avoidRepeat && count > 1 && index == lastClipIndex)
+                index = (index + Random.Range(1, count)) % count; //Shift to any other slot
+
+            for (int i = 0; i < count; i++) //Skip empty slots
+            {
+                int k = (index + i) % count;
+                if (randomClips[k] != null) { lastClipIndex = k; return randomClips[k]; }
+            }
+            return null;
+        }
 
         // MWC — None: use the Step Manager default Tracks | Disable: no tracks on this surface | Override: use [TrackOverride]
         [Tooltip("Tracks on this surface. None: use the Step Manager default | Disable: no Tracks | Override: use a custom Particle System")]
@@ -254,7 +291,17 @@ namespace MalbersAnimations
                         EditorGUILayout.LabelField("[" + elm.name + "]", EditorStyles.boldLabel);
                         EditorGUI.indentLevel++;
                         EditorGUILayout.PropertyField(Element.FindPropertyRelative("textures"), true);
-                        EditorGUILayout.PropertyField(Element.FindPropertyRelative("sound"));
+                        var randomClips = Element.FindPropertyRelative("randomClips");
+                        using (new EditorGUI.DisabledGroupScope(elm.HasRandomClips))
+                            EditorGUILayout.PropertyField(Element.FindPropertyRelative("sound"));
+
+                        EditorGUILayout.PropertyField(randomClips, true);
+                        if (elm.HasRandomClips)
+                        {
+                            EditorGUILayout.PropertyField(Element.FindPropertyRelative("randomPitch"), new GUIContent("Pitch"));
+                            EditorGUILayout.PropertyField(Element.FindPropertyRelative("randomVolume"), new GUIContent("Volume"));
+                            EditorGUILayout.PropertyField(Element.FindPropertyRelative("avoidRepeat"));
+                        }
 
                         // MWC — Track/Dust modes; show the custom Particle System field only when the mode is [Override]
                         EditorGUILayout.PropertyField(Element.FindPropertyRelative("TrackMode"));

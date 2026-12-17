@@ -1,4 +1,4 @@
-﻿// Last Change: 9/21/2026 9:40am
+﻿// Last Change: 12/3/2026 12:29pm
 using UnityEngine;
 using MalbersAnimations.Events;
 using MalbersAnimations.Controller;
@@ -13,6 +13,44 @@ using UnityEditor;
 
 namespace MalbersAnimations.PathCreation
 {
+    /// <summary> How a Path Tag Profile lets the character enter the paths that carry its Tag </summary>
+    public enum PathAutoEnter
+    {
+        [Tooltip("Automatic paths are entered as soon as the search sphere touches them")]
+        Always,
+        [Tooltip("Automatic entry only while the character is not grounded. On the ground the path waits for the Path Input (Try Enter Path)")]
+        AirborneOnly,
+        [Tooltip("Never automatic. The path always waits for the Path Input (Try Enter Path)")]
+        InputOnly,
+    }
+
+    /// <summary> Search and alignment values the Path Constraint uses for every Path whose GameObject carries a given Tag (E.g. a Zipline searched at the head) </summary>
+    [System.Serializable]
+    public class PathTagProfile
+    {
+        [Tooltip("Paths with a Tags component holding this Tag use this profile instead of the default Interaction values")]
+        public Tag tag;
+
+        [Tooltip("Radius to check if the Character can Enter the paths with this Tag")]
+        [Min(0)] public float Radius = 0.3f;
+
+        [Tooltip("Local Offset of the search sphere for the paths with this Tag (E.g. near the head for a Zipline)")]
+        public Vector3 Offset = new(0, 1.8f, 0);
+
+        [Tooltip("Stretches the search sphere into a capsule: local vector from the Offset to the other end of the capsule. Zero = sphere.\n" +
+            "E.g. (0, 0.6, 0) catches the line at more heights of a jump. (0, 0, 0.8) catches a line crossed fast from the side")]
+        public Vector3 Capsule = Vector3.zero;
+
+        [Tooltip("Local point of the character that is snapped to the path. Zero = the root. (E.g. the hands grip height for a Zipline, so the body hangs below the line)")]
+        public Vector3 Pivot = Vector3.zero;
+
+        [Tooltip("Keep the character upright: only the Yaw follows the path direction, even when the path has Ignore Vertical disabled")]
+        public bool KeepUpright = false;
+
+        [Tooltip("When can the paths with this Tag be entered automatically")]
+        public PathAutoEnter AutoEnter = PathAutoEnter.Always;
+    }
+
     [AddComponentMenu("Malbers/Animal Controller/Path Constraint")]
     [HelpURL("https://malbersanimations.gitbook.io/animal-controller/main-components/path-constraint")]
     /// <summary>Constraint the Animal to a path </summary>
@@ -45,6 +83,12 @@ namespace MalbersAnimations.PathCreation
         //Replaces the per-path 'interval' + trigger coroutine. 0 = every frame.
         [Tooltip("How often (seconds) the character searches for nearby paths to enter")]
         [Min(0)] public float SearchInterval = 0.1f;
+
+        [Tooltip("Search and alignment overrides for the paths that carry a Tag (Tags component on the Path).\nPaths with a matching Tag are ONLY detected with the values of their profile; every other path uses the default Interaction values")]
+        public List<PathTagProfile> TagProfiles = new();
+
+        /// <summary> Tag Profile of the Path the character is on. Null when the path uses the default values </summary>
+        public PathTagProfile ActiveProfile { get; private set; }
 
         [Tooltip("Smoothness to orient the animal to the Path")]
         public float OrientSmoothness = 5f;
@@ -113,6 +157,44 @@ namespace MalbersAnimations.PathCreation
 
 
         public Vector3 ContraintPos => transform.TransformPoint(Offset);
+
+        /// <summary> World offset from the animal root to the point that is snapped to the path (Tag Profile Pivot). Zero with no profile </summary>
+        public Vector3 PivotOffset => ActiveProfile != null ? animal.Rotation * (ActiveProfile.Pivot * animal.ScaleFactor) : Vector3.zero;
+
+        /// <summary> Finds the Tag Profile that matches the Tags of a path. Null when the path uses the default search values </summary>
+        public PathTagProfile GetProfile(MPath path)
+        {
+            if (TagProfiles == null || path == null || path.PathTags == null) return null;
+
+            for (int i = 0; i < TagProfiles.Count; i++)
+            {
+                var profile = TagProfiles[i];
+                if (profile != null && profile.tag != null && path.HasTag(profile.tag)) return profile;
+            }
+            return null;
+        }
+
+        /// <summary> World position of the search sphere: the profile Offset, or the default Offset when the profile is null </summary>
+        public Vector3 SearchPosition(PathTagProfile profile) => transform.TransformPoint(profile != null ? profile.Offset : Offset);
+
+        /// <summary> World position of the other end of the search capsule (profile Offset + Capsule). Same as the Search Position when there is no capsule </summary>
+        public Vector3 SearchEndPosition(PathTagProfile profile) => transform.TransformPoint(profile != null ? profile.Offset + profile.Capsule : Offset);
+
+        /// <summary> Radius of the search sphere: the profile Radius, or the default Radius when the profile is null </summary>
+        public float SearchRadius(PathTagProfile profile) => profile != null ? profile.Radius : Radius;
+
+        /// <summary> True if an Automatic path can be entered without the Path Input, using the Auto Enter rule of its profile </summary>
+        public bool CanAutoEnter(PathTagProfile profile)
+        {
+            if (profile == null) return true;
+
+            return profile.AutoEnter switch
+            {
+                PathAutoEnter.AirborneOnly => !animal.Grounded,
+                PathAutoEnter.InputOnly => false,
+                _ => true,
+            };
+        }
 
         // public Vector3 PathDirection { get; private set; }
 
@@ -281,6 +363,7 @@ namespace MalbersAnimations.PathCreation
                 if (NextPath == path) NextPath = null; //CLEAR NEXT PATH
 
                 Path = path;
+                ActiveProfile = GetProfile(path); //Tagged paths (E.g. Zipline) snap the profile Pivot instead of the root
 
                 SetCanEnter(path, false); //MWC: lower the manual "can enter" prompt now that we're on it
 
@@ -290,12 +373,17 @@ namespace MalbersAnimations.PathCreation
 
                 //MWC: Removed dead 10-step sampling loop. Its result (MinNormalizedPoint) was never used;
                 //GetClosestTimeOnPath below already finds the entry point.
-                var position = animal.transform.position;
+                var position = animal.transform.position + PivotOffset;
 
                 var FrontPivot = position + (animal.Forward * (ForwardOffset * animal.ScaleFactor));
 
                 PathRootPoint = Path.Path.GetClosestTimeOnPath(position);
                 PathFrontPoint = Path.Path.GetClosestTimeOnPath(FrontPivot);
+
+                //Offset ACROSS the path at entry: the align phase blends it to zero and leaves the movement along the path free
+                var entryRotation = Path.Path.GetPathRotation(PathRootPoint);
+                var entryPathPos = Path.Path.GetPointAtTime(PathRootPoint) + entryRotation * Path.AlignmentOffset;
+                EntryOffset = Vector3.ProjectOnPlane(position - entryPathPos, entryRotation * Vector3.forward);
 
                 if (PathRootPoint < 0.1f)
                     Path.EnterFromStart.React(animal);
@@ -339,9 +427,12 @@ namespace MalbersAnimations.PathCreation
 
 
         private Quaternion StartRotation;
+        /// <summary>Offset of the snapped point from the path at entry, across the path (no part along it). Blended to zero while the Align Weight grows</summary>
+        private Vector3 EntryOffset;
         private Vector3 StartPosition;
 
 
+        /// <summary>Snaps and orients the character to the path. While the Align Weight is below 1 (just entered) it only pulls it across the path, never along it</summary>
         public void MoveOnPath(float weight)
         {
             if (TryExitPath()) return; //Check if we can exit the path
@@ -352,9 +443,13 @@ namespace MalbersAnimations.PathCreation
             var position = animal.Position;
             var rotation = animal.Rotation;
 
-            var FrontPivot = position + (animal.Forward * (ForwardOffset * animal.ScaleFactor));
+            //Point of the character snapped to the path: the root, or the Tag Profile Pivot (E.g. the hands on a Zipline)
+            var pivotOffset = PivotOffset;
+            var pivotPos = position + pivotOffset;
 
-            PathRootPoint = Path.Path.GetClosestTimeOnPath(position);
+            var FrontPivot = pivotPos + (animal.Forward * (ForwardOffset * animal.ScaleFactor));
+
+            PathRootPoint = Path.Path.GetClosestTimeOnPath(pivotPos);
             PathFrontPoint = Path.Path.GetClosestTimeOnPath(FrontPivot);
 
 
@@ -378,7 +473,7 @@ namespace MalbersAnimations.PathCreation
             {
                 // PathDirection = RootPathDirection; //USE THE REAL PATH DIRECTION FROM START TO END
 
-                if (Path.FollowDirection == PathFollowDir.None)
+                if (Path.FollowDirection == PathFollowDir.Both)
                 {
                     var Dir = Vector3.Dot(animal.Forward, PathDirection) >= 0;
                     PathDirection *= (Dir ? 1 : -1);
@@ -420,6 +515,12 @@ namespace MalbersAnimations.PathCreation
                 var N1 = Vector3.Cross(PathDirection, animal.UpVector);
                 PathDirectionNoY = Vector3.ProjectOnPlane(Path.LockRotation ? PathDirection : animal.Move_Direction, N1).normalized;
             }
+            else if (ActiveProfile != null && ActiveProfile.KeepUpright)
+            {
+                //Upright profile: the Yaw follows the path, the position still follows it vertically
+                var flatDir = Vector3.ProjectOnPlane(PathDirection, animal.UpVector);
+                if (flatDir.sqrMagnitude > 0.0001f) PathDirectionNoY = flatDir.normalized;
+            }
 
             //Disable Grounded
             if (Path.IgnoreGrounded)
@@ -439,14 +540,15 @@ namespace MalbersAnimations.PathCreation
             {
                 animal.Rotation = Quaternion.Lerp(StartRotation, AlignRot, weight);
 
-                var TargetPos = (RootPos + PathPosOffset);
+                //Blend the offset ACROSS the path from the entry offset to zero, and leave the movement ALONG the path free,
+                //so the character keeps its speed while it aligns (lerping the whole position from the entry point dragged it back and stopped it)
+                var CurrentOffset = Vector3.ProjectOnPlane(pivotPos - (RootPos + PathPosOffset), RootPathDirection);
+                var EntryCorrection = Vector3.ProjectOnPlane(EntryOffset * (1 - weight), RootPathDirection) - CurrentOffset;
 
                 if (Path.IgnoreVertical)
-                {
-                    TargetPos.y = StartPosition.y; //Orient Correctly when Ignore vertical (HACK WITHOUT NO GRAVITY CHANGE)
-                }
+                    EntryCorrection = Vector3.ProjectOnPlane(EntryCorrection, animal.UpVector); //Orient Correctly when Ignore vertical
 
-                animal.Position = Vector3.Lerp(StartPosition, TargetPos, weight);
+                animal.Position += EntryCorrection;
 
                 return;
             }
@@ -499,7 +601,7 @@ namespace MalbersAnimations.PathCreation
                 animal.MovementAxis.z = 0;
             }
 
-            Vector3 Difference = (RootPos + PathPosOffset) - position; //What need to be substract to the Position of the animal
+            Vector3 Difference = (RootPos + PathPosOffset) - pivotPos; //What need to be substract to the Position of the animal
 
             if (Path.IgnoreVertical)
             {
@@ -547,6 +649,7 @@ namespace MalbersAnimations.PathCreation
 
             LastPath.Add(Path);
             Path = null;
+            ActiveProfile = null;
             Weight = 0;
             NextPath = null;
 
@@ -594,19 +697,19 @@ namespace MalbersAnimations.PathCreation
                 #region On Lock Rotation = True
                 if (Path.LockRotation)
                 {
-                    if (Path.FollowDirection == PathFollowDir.None)
+                    if (Path.FollowDirection == PathFollowDir.Both)
                     {
                         if (Path.CanExitOnStart && InStartOfThePath)
                         {
                             Debugging("Exit on the Path-Start LockRotation");
-                            ExitPath();
+                            ExitOnPathEnd();
                             return true;
                         }
 
                         if (Path.CanExitOnEnd && InEndOfThePath)
                         {
                             Debugging("Exit on the Path-End LockRotation");
-                            ExitPath();
+                            ExitOnPathEnd();
                             return true;
                         }
 
@@ -620,14 +723,14 @@ namespace MalbersAnimations.PathCreation
                             if (Path.CanExitOnStart && PathRootPoint <= StartPathTolerance && GoingDirection <= 0)
                             {
                                 Debugging("Exit on the Path-Start LockRotation (FORWARD)");
-                                ExitPath();
+                                ExitOnPathEnd();
                                 return true;
                             }
 
                             if (Path.CanExitOnEnd && PathFrontPoint >= EndPathTolerance && GoingDirection >= 0)
                             {
                                 Debugging("Exit on the Path-End LockRotation (FORWARD)");
-                                ExitPath();
+                                ExitOnPathEnd();
                                 return true;
                             }
                         }
@@ -636,14 +739,14 @@ namespace MalbersAnimations.PathCreation
                             if (Path.CanExitOnStart && PathFrontPoint <= StartPathTolerance && GoingDirection <= 0)
                             {
                                 Debugging("Exit on the Path-Start LockRotation (Backwards)");
-                                ExitPath();
+                                ExitOnPathEnd();
                                 return true;
                             }
 
                             if (Path.CanExitOnEnd && PathRootPoint >= EndPathTolerance && GoingDirection >= 0)
                             {
                                 Debugging("Exit on the Path-End LockRotation (Backwards)");
-                                ExitPath();
+                                ExitOnPathEnd();
                                 return true;
                             }
                         }
@@ -657,19 +760,42 @@ namespace MalbersAnimations.PathCreation
                 if (Path.CanExitOnStart && PathFrontPoint <= StartPathTolerance)
                 {
                     Debugging("Exit Path on Start");
-                    ExitPath();
+                    ExitOnPathEnd();
                     return true;
                 }
                 if (Path.CanExitOnEnd && PathFrontPoint >= EndPathTolerance)
                 {
                     Debugging("Exit Path on End");
-                    ExitPath();
+                    ExitOnPathEnd();
                     return true;
                 }
                 #endregion
             }
 
             return false;
+        }
+
+        /// <summary>Leaves the path at one of its ends, unless a connected path in range takes over first (the State never drops to Fall between them)</summary>
+        private void ExitOnPathEnd()
+        {
+            var endingPath = Path;
+
+            //Search now instead of waiting for the Search Interval: at speed the end can be passed between two searches
+            m_SearchTimer = 0;
+            SearchNearbyPaths();
+
+            //A path without Auto Change Path only queues itself as the Next Path. This path is over, so there is nothing to wait for:
+            //take the queued path now (it would be entered anyway right after the exit, with a Fall in between)
+            var queued = NextPath;
+
+            if (Path == endingPath && queued != null && queued != endingPath && queued.isActiveAndEnabled
+                && queued.Automatic.Value && !LastPath.Contains(queued) && CanAutoEnter(GetProfile(queued)))
+            {
+                EnterPath(queued);
+            }
+
+            if (Path == endingPath) ExitPath(); //No path took over
+            else Debugging($"Changed from [{endingPath.name}] at its end");
         }
 
         private void ExitCoolDown(MPath mPath)
@@ -734,6 +860,30 @@ namespace MalbersAnimations.PathCreation
                     Gizmos.color = Color.white;
                     Gizmos.DrawWireSphere(Vector3.forward * ForwardOffset, 0.1f);
                     Gizmos.DrawLine(Vector3.zero, Vector3.forward * ForwardOffset);
+
+                    if (TagProfiles != null)
+                    {
+                        foreach (var profile in TagProfiles)
+                        {
+                            if (profile == null) continue;
+                            Gizmos.color = profile.tag != null ? profile.tag.Color : Color.magenta;
+                            Gizmos.DrawWireSphere(profile.Offset, profile.Radius);  //Search sphere of the Tag
+
+                            if (profile.Capsule != Vector3.zero)                    //Search capsule of the Tag
+                            {
+                                var capsuleEnd = profile.Offset + profile.Capsule;
+                                var side = Vector3.Cross(profile.Capsule, Mathf.Abs(profile.Capsule.normalized.y) > 0.9f ? Vector3.forward : Vector3.up).normalized * profile.Radius;
+                                var side2 = Vector3.Cross(profile.Capsule, side).normalized * profile.Radius;
+
+                                Gizmos.DrawWireSphere(capsuleEnd, profile.Radius);
+                                Gizmos.DrawLine(profile.Offset + side, capsuleEnd + side);
+                                Gizmos.DrawLine(profile.Offset - side, capsuleEnd - side);
+                                Gizmos.DrawLine(profile.Offset + side2, capsuleEnd + side2);
+                                Gizmos.DrawLine(profile.Offset - side2, capsuleEnd - side2);
+                            }
+                            Gizmos.DrawSphere(profile.Pivot, 0.03f);                //Point snapped to the path
+                        }
+                    }
                 }
             }
         }
@@ -754,7 +904,7 @@ namespace MalbersAnimations.PathCreation
         private readonly string[] Tabs = new string[2] { "General", "Events" };
 
         private SerializedProperty Editor_Tabs1, animal, m_Path, AutoMove, //PathPosition,
-            Radius, Offset, ForwardOffset, SearchInterval, OrientSmoothness, AlignSmoothness,
+            Radius, Offset, ForwardOffset, SearchInterval, OrientSmoothness, AlignSmoothness, TagProfiles,
 
 
             OnEnterPath, OnExitPath, debug;
@@ -782,6 +932,7 @@ namespace MalbersAnimations.PathCreation
             SearchInterval = serializedObject.FindProperty("SearchInterval");
             OrientSmoothness = serializedObject.FindProperty("OrientSmoothness");
             AlignSmoothness = serializedObject.FindProperty("AlignSmoothness");
+            TagProfiles = serializedObject.FindProperty("TagProfiles");
 
         }
 
@@ -832,6 +983,13 @@ namespace MalbersAnimations.PathCreation
 
             using (new GUILayout.VerticalScope(EditorStyles.helpBox))
             {
+                EditorGUI.indentLevel++;
+                EditorGUILayout.PropertyField(TagProfiles, true);
+                EditorGUI.indentLevel--;
+            }
+
+            using (new GUILayout.VerticalScope(EditorStyles.helpBox))
+            {
                 OrientSmoothness.isExpanded = MalbersEditor.Foldout(OrientSmoothness.isExpanded, "Alignment");
                 if (OrientSmoothness.isExpanded)
                 {
@@ -853,6 +1011,7 @@ namespace MalbersAnimations.PathCreation
 
 
                         EditorGUILayout.LabelField($"Next Path", M.NextPath != null ? M.NextPath.name : "-");
+                        EditorGUILayout.LabelField($"Tag Profile", M.ActiveProfile != null && M.ActiveProfile.tag != null ? M.ActiveProfile.tag.name : "-");
                         EditorGUILayout.FloatField($"Align Weight", M.Weight);
                         EditorGUILayout.FloatField($"Path Front Point", M.PathFrontPoint);
                         EditorGUILayout.FloatField($"Path Root Point", M.PathRootPoint);

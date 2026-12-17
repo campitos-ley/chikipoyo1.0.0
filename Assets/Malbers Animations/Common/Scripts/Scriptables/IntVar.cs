@@ -1,4 +1,4 @@
-﻿// Last Change: 9/17/2026 6:05pm
+﻿// Last Change: 12/6/2026 10:43am
 using System;
 using System.Globalization; //MWC — invariant parsing/formatting for the text serialization API
 using UnityEngine;
@@ -84,10 +84,13 @@ namespace MalbersAnimations.Scriptables
         public int Value
         {
             get => UseMember ? Member.GetInt(ConstantValue) : //MWC — Use Reference mode reads the member; ConstantValue is the fallback
+                m_LocalOverride ? m_Override : IsInstance(Variable != null) ? ReadInstance() :
                 UseConstant || Variable == null ? ConstantValue : Variable.Value;
             set
             {
                 if (BlockedByMember()) return; //MWC — read-only while using a member reference
+
+                if (WritesInstance(Variable != null)) { m_Override = value; m_LocalOverride = true; return; } // MWC — Global Instance (or a SetLocal copy): writes stay on this reference
 
                 if (UseConstant || Variable == null)
                     ConstantValue = value;
@@ -95,6 +98,33 @@ namespace MalbersAnimations.Scriptables
                     Variable.Value = value;
             }
         }
+        /// <summary>Runtime value used while this instance overrides its Global variable</summary>
+        [System.NonSerialized] private int m_Override;
+
+        /// <summary>Writes this instance only: the constant when local, otherwise a runtime override that leaves the Global variable untouched</summary>
+        public void SetLocal(int value)
+        {
+            if (BlockedByMember()) return;
+            if (WritesOverride(Variable != null)) { m_Override = value; m_LocalOverride = true; }
+            else ConstantValue = value;
+        }
+
+        /// <summary>Reset for this instance: a constant takes the given value, a Global variable is read again</summary>
+        public void ResetLocal(int constantValue)
+        {
+            if (UseConstant || Variable == null) ConstantValue = constantValue;
+            ClearOverride();
+        }
+
+        /// <summary>Copies the Global variable into the runtime copy and returns it (first read of a Global Instance)</summary>
+        private int ReadInstance() { m_Override = Variable.Value; m_LocalOverride = true; return m_Override; }
+
+        /// <summary>Global Instance: copies the current Global value into this reference, dropping its local changes</summary>
+        public void ReadGlobalInstance() { if (Variable != null && (m_LocalOverride || IsInstance(true))) ReadInstance(); }
+
+        /// <summary>Global Instance: writes this reference's value to the Global variable, so every Global user sees it</summary>
+        public void WriteGlobalInstance() { if (Variable != null && m_LocalOverride) Variable.Value = m_Override; }
+
         #region Operators
         public static implicit operator int(IntReference reference) => reference.Value;
 

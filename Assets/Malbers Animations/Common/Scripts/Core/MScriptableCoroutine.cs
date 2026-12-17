@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿// Last Change: 11/23/2026 5:57pm
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,9 +8,13 @@ namespace MalbersAnimations
     /// <summary> Monobehaviour used to call Coroutines in Scriptable Objects </summary> 
     [DefaultExecutionOrder(500000000)]
     [AddComponentMenu("Malbers/Scriptable Coroutines")]
-    public class MScriptableCoroutine : MonoBehaviour
+    public partial class MScriptableCoroutine : MonoBehaviour
     {
         internal List<ScriptableCoroutine> ScriptableCoroutines;
+        /// <summary>The persistent runner of every Scriptable Coroutine</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static MScriptableCoroutine Main;
 
         public bool debug = false; //Debug the Scriptable Coroutines

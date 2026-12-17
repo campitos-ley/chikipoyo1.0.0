@@ -11,9 +11,12 @@ namespace MalbersAnimations
 {
     [AddComponentMenu("Malbers/Camera/Third Person Follow Target (Cinemachine)")]
     //[AddComponentMenu("Malbers/Camera/Third Person Follow Target (CM3)")]
-    public class ThirdPersonFollowTarget : MonoBehaviour
+    public partial class ThirdPersonFollowTarget : MonoBehaviour
     {
         /// <summary> List of all the scene Third Person Follow Cameras (using the same brain)! </summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static HashSet<ThirdPersonFollowTarget> TPFCameras { get; set; }
 
         [Tooltip("Cinemachine Brain Camera")]
@@ -174,7 +177,7 @@ namespace MalbersAnimations
         {
             CinemachineCore.CameraUpdatedEvent.RemoveListener(UpdateCameraEvent); //Remove Listener to the Camera Updated Event
             StopAllCoroutines();
-            TPFCameras.Remove(this);
+            TPFCameras?.Remove(this);
 
 
             if (CurrentDevice.Variable != null)

@@ -1,4 +1,4 @@
-// Last Change: 10/21/2026 1:35pm
+// Last Change: 12/12/2026 12:20pm
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -9,12 +9,12 @@ using UnityEngine;
 
 namespace MalbersAnimations.Controller
 {
-    // MWC - split into partial classes: _General, _States, _Stances, _Modes, _Advanced, _Debug
+    //  - split into partial classes: _General, _States, _Stances, _Modes, _Advanced, _Debug
     [CustomEditor(typeof(MAnimal))]
     public partial class MAnimalEditor : Editor
     {
-        // MWC - single version constant; ACUpdateChecker reads this so both stay in sync automatically
-        public const string Version = "1.5.3c"; // MWC — bumped for the Super Item release
+        //  - single version constant; ACUpdateChecker reads this so both stay in sync automatically
+        public const string Version = "1.5.3d"; //  — bumped for the Super Item release
         public readonly string version = $"Animal Controller [{Version}]";
 
         private List<Type> StatesType = new();
@@ -63,7 +63,7 @@ namespace MalbersAnimations.Controller
             AlignRotLerp, m_gravity, m_gravityPower, useCameraUp, ground_Changes_Gravity,
              useSprintGlobal, SmoothVertical,
             TurnMultiplier, TurnLimit, InPlaceDamp,
-            OverrideStartState, CloneStates, S_Speed_List, UseCameraInput,// TerrainSlopeLimit,
+            OverrideStartState, S_Speed_List, UseCameraInput,// TerrainSlopeLimit,
             SlopeLimit, SlideThreshold, SlideAmount, SlideDamp, AnimalMaterial,
 
             DefaultPlatform
@@ -281,7 +281,6 @@ namespace MalbersAnimations.Controller
 
 
             OverrideStartState = serializedObject.FindProperty("OverrideStartState");
-            CloneStates = serializedObject.FindProperty("CloneStates");
             RootBone = serializedObject.FindProperty("RootBone");
             Editor_EventTabs = serializedObject.FindProperty("Editor_EventTabs");
 
@@ -622,7 +621,7 @@ namespace MalbersAnimations.Controller
         private readonly GUIContent G_AbilityIndex = new("Active", "Active Ability Index \n(if set to -99 it will Play a Random Ability )\n(if set to 0 it wont play anything)");
         private readonly GUIContent G_DefaultIndex = new("Default", "Default Ability Index to return to when exiting the mode \n(if set to -99 it will Play a Random Ability )");
         private readonly GUIContent G_ResetToDefault = new("R", "Reset to Default:\nWhen Exiting the Mode\nthe Active Index will reset\nto the Default");
-        private readonly GUIContent G_CloneStates = new("Clone States", "Creates instances of the States so they cannot be overwritten by other animals using the same scriptable objects");
+        private readonly GUIContent G_SaveState = new("Save", "Play Mode: store the changes made on this runtime State copy onto its original State asset");
 
         private readonly GUIContent G_GroundLayer = new("Ground Layer", "Layers the Animal considers ground");
         private readonly GUIContent G_AlignPosLerp = new("Align Pos Lerp", "Smoothness value to Snap to ground while Grounded");
@@ -660,6 +659,8 @@ namespace MalbersAnimations.Controller
             {
                 if (MStateHandles.DrawStateHandles(m.states[index], m)) Repaint();
             }
+
+            if (Application.isPlaying && Editor_Tabs2.intValue == 3) DrawFreezeScenePanel(); //Debug Tab
 
             foreach (var pivot in m.pivots)
             {

@@ -1,4 +1,4 @@
-﻿// Last Change: 10/21/2026 1:35pm
+﻿// Last Change: 12/12/2026 12:20pm
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
 using System;
@@ -51,6 +51,9 @@ namespace MalbersAnimations.Controller
 
         /// <summary>Reference for the Animal that Holds this State</summary>
         public MAnimal animal { get; set; }
+
+        /// <summary>Original State asset this runtime copy was cloned from (null on the asset itself)</summary>
+        [NonSerialized] public State Original;
 
         /// <summary>Height from the ground to the hip multiplied for the Scale Factor</summary>
         protected float Height => animal.Height;
@@ -164,11 +167,47 @@ namespace MalbersAnimations.Controller
         [Tooltip("Which stances are allowed during this State. Leave empty to include all")]
         public IDListCheck<StanceID> allowedStances;
 
+        [Tooltip("Automatic Activation: the State tries to activate without its Enter Input while the Active State is on this list.\n" +
+            "✓ Include: only from these States. ✕ Exclude: from every State except these (empty ✕ = from all States).\n" +
+            "Empty ✓ (default) = Off: the State keeps its own activation rules")]
+        public IDListCheck<StateID> autoActivateFromState = new();
+
+        [Tooltip("Extra filter for the Automatic Activation: the Active Stance needs to pass this list. Empty = any Stance")]
+        public IDListCheck<StanceID> autoActivateFromStance = new();
+
         [Tooltip("Pause the Editor when the state is active")]
         public bool pauseOnActivate = false;
 
         /// <summary>  Has some Reset From States  </summary>
         public bool HasResetFrom => !resetFrom.Empty;
+
+        /// <summary>The Auto Activate From State list is On (it has States, or it is set to Exclude)</summary>
+        public bool HasAutoActivate => autoActivateFromState != null && (autoActivateFromState.Valid || !autoActivateFromState.include);
+
+        /// <summary>The Active State and Stance allow this State to activate automatically (without its Enter Input)</summary>
+        public bool AutoActivate => HasAutoActivate && animal != null && AutoActivateCheckState(animal.ActiveStateID) && AutoActivateCheckStance(animal.Stance);
+
+        /// <summary>Checks a State against the Auto Activate From State list. An empty Exclude list lets every State pass</summary>
+        public bool AutoActivateCheckState(StateID state)
+        {
+            if (state == null) return false;
+            return autoActivateFromState.Empty ? !autoActivateFromState.include : autoActivateFromState.Check(state);
+        }
+
+        /// <summary>Checks a Stance against the Auto Activate From Stance list. An empty list lets every Stance pass</summary>
+        public bool AutoActivateCheckStance(StanceID stance)
+        {
+            if (autoActivateFromStance == null || autoActivateFromStance.Empty) return true;
+            return stance == null ? !autoActivateFromStance.include : autoActivateFromStance.Check(stance);
+        }
+
+        /// <summary>Moves a legacy per-State automatic list into Auto Activate From State, only while that list is still Off</summary>
+        protected bool MigrateAutoActivate(List<StateID> legacy, bool include = true)
+        {
+            if (HasAutoActivate || legacy == null || legacy.Count == 0) return false;
+            autoActivateFromState = new(new List<StateID>(legacy), include);
+            return true;
+        }
 
         [HideInInspector] public List<ModeID> SleepFromMode = new();            //OLD WAY it will be replaced by the IDList. In future updates, this will be removed   
         [HideInInspector] public List<StateID> SleepFromState = new();          //OLD WAY it will be replaced by the IDList. In future updates, this will be removed   
@@ -577,6 +616,9 @@ namespace MalbersAnimations.Controller
         /// This is after INPUT UPDATE</summary>
         public virtual Vector3 Speed_Direction() => animal.Forward * Mathf.Abs(animal.VerticalSmooth);
 
+        /// <summary>True when Speed_Direction already includes the Vertical and Horizontal input, so the Animal must not scale it by the Vertical input again</summary>
+        public virtual bool SpeedDirectionHasInput => false;
+
 
         /// <summary>Check if the State is Queued</summary>
         public bool CheckQueuedState()
@@ -672,7 +714,7 @@ namespace MalbersAnimations.Controller
         /// <summary>Activate the State. Override must call base.Activate()</summary>
         public virtual void Activate()
         {
-            if (CheckQueuedState()) { return; }
+            if (!forcing && CheckQueuedState()) { return; } //A forced activation ignores the Queue
 
             //CHECK IF CURRENT STATE is PENDING AND IS it HAS LOWER PRIORITY
             if (ActiveState.IsPending)
@@ -689,14 +731,17 @@ namespace MalbersAnimations.Controller
             if (animal.LastState != this)
                 DisableModes_Temp(false, animal.LastState.disableModes); //Release the modes
 
-            //Wake UP the State that is no longer on QUEUE and it was activated! (PRIORITY FOR THE QUEDED STATES)!
-            if (animal.QueueReleased)
+            if (!forcing) //A forced activation always goes through
             {
-                animal.QueueState.ActivateQueued();
-                return;
-            }
+                //Wake UP the State that is no longer on QUEUE and it was activated! (PRIORITY FOR THE QUEDED STATES)!
+                if (animal.QueueReleased)
+                {
+                    animal.QueueState.ActivateQueued();
+                    return;
+                }
 
-            if (animal.JustActivateState) { return; } //Do not activate any state if a new state has being activated in the same frame.
+                if (animal.JustActivateState) { return; } //Do not activate any state if a new state has being activated in the same frame.
+            }
 
             Debugging($"Activated");
 
@@ -785,42 +830,26 @@ namespace MalbersAnimations.Controller
             AllowExit();
         }
 
+        /// <summary>True while ForceActivate runs: Activate() skips the Queue and the "another State was just activated" gates</summary>
+        private bool forcing;
+
+        /// <summary>Activates the State skipping every activation check, keeping its current Enter Status</summary>
         public virtual void ForceActivate() => ForceActivate(-1);
 
+        /// <summary>Activates the State skipping every activation check. Runs the same sequence as Activate(): the previous State stays as Last State and the State is Pending until its animation starts</summary>
         public virtual void ForceActivate(int enterStatus)
         {
             Debugging($"<Color=cyan>[Force Activated {enterStatus}] </color>");
 
-            //EXIT EVENT FORCED! 
-            if (ActiveState != null) ActiveState.EnterExitEvent?.OnExit?.Invoke();
+            //Activate() does the whole change: Last State = the previous State (not this one), exit/enter events,
+            //Speed Set, Disable Modes, and IsPending so OnStateChange is raised when the State animation starts.
+            //(Setting ActiveState = this before calling it made Activate() store this State as its own Last State, run its
+            //own ExitState() and leave on the JustActivateState gate)
+            forcing = true;
+            try { Activate(enterStatus); }
+            finally { forcing = false; }
 
-            animal.LastState = ActiveState;             //Set a new Last State
-            animal.ActiveState = this;                  //Update to the Current State ?????
-            Activate(enterStatus);
-            SetSpeed();                                 //Set the Speed on the New State
-
-            //  IsActiveState = true;                       //Set this state as the Active State
-            CanExit = false;
-            // CurrentEnterTime = Time.time;
-
-            animal.AnimStateTag = -1;
-
-            if (animal.LastState != ActiveState)
-            {
-                //We need to set is as pending since we have not enter this states animations yet IMPORTANT IF we are not activating ourselves
-                IsPending = true;
-                // PendingExit = true;
-
-                // animal.LastState.EnterExitEvent?.OnExit.Invoke();
-            }
-            else
-            {
-                animal.AnimStateTag = -1;
-                IsPending = false;
-                //Clear the Anim Tag so it can enter again to the same Animation Again
-                //  Debug.Log("ENTERING FROM THE SAME STATE ");
-            }
-            EnterExitEvent?.OnEnter?.Invoke();
+            animal.AnimStateTag = -1; //Clear the Anim Tag so the State animation tag is read again
         }
 
         /// <summary>Search on the Internal Speed Set which one it can be used</summary>
@@ -915,6 +944,7 @@ namespace MalbersAnimations.Controller
             ResetStateValues();
             ResetState();
             RestoreAnimalOnExit();
+            animal.Modifier_HideColliders(false); //Restore the colliders a Tag Modifier of this State hid
 
             if (C_Duration != null) { animal.StopCoroutine(C_Duration); C_Duration = null; }//Make sure the Duration is interrupted
 
@@ -1253,8 +1283,8 @@ namespace MalbersAnimations.Controller
         public bool InternalTryActivate() => EnterConditions.Evaluate(animal) && TryActivate(); //First evaluate the enter conditions
 
 
-        /// <summary>Logic Needed to Try to Activate the State, By Default is the Input Value for the State </summary>
-        public virtual bool TryActivate() => InputValue && CanBeActivated;
+        /// <summary>Logic Needed to Try to Activate the State, By Default is the Input Value or the Auto Activate From State/Stance lists</summary>
+        public virtual bool TryActivate() => (InputValue || AutoActivate) && CanBeActivated;
 
         /// <summary>Try Override is an extra Value you can change outside the Animal Controller 
         /// to have an extra filter to set the Automatic Try Activate state
@@ -1362,7 +1392,12 @@ namespace MalbersAnimations.Controller
                 disableModes = new(DisableModes);
                 DisableModes = null;
             }
+
+            OnValidateState();
         }
+
+        /// <summary>OnValidate for derived States (States that declare their own OnValidate hide this one)</summary>
+        protected virtual void OnValidateState() { }
     }
 
     /// <summary>When an new Animation State Enters and it have a tag = "AnimationTag"</summary>
@@ -1424,11 +1459,19 @@ namespace MalbersAnimations.Controller
         /// <summary>Enable/Disable is AllInputs on the Animal</summary>
         public bool LockInput;
 
+        /// <summary>Hide the Main and Internal Colliders while this modifier is the last one applied</summary>
+        public bool HideColliders;
 
+
+        /// <summary>Apply the selected modifications to the Animal</summary>
         public readonly void Modify(MAnimal animal)
         {
-            if (modify == 0) return; //Means that the animal have no modification
             if (animal == null) return; //Animal is missing
+
+            //Runs even with no modifications: any modifier that does not hide the colliders restores the ones a previous modifier hid
+            animal.Modifier_HideColliders(Modify(modifier.HideColliders) && HideColliders);
+
+            if (modify == 0) return; //Means that the animal have no modification
 
             if (Modify(modifier.IgnoreLowerStates)) { animal.ActiveState.IgnoreLowerStates = IgnoreLowerStates; }
             if (Modify(modifier.AdditivePositionSpeed)) { animal.UseAdditivePos = AdditivePosition; }
@@ -1468,6 +1511,7 @@ namespace MalbersAnimations.Controller
         AdditivePositionSpeed = 2048,
         FreeMovement = 4096,
         RootMotionRotation = 8192,
+        HideColliders = 16384,
     }
 
     #region Inspector
@@ -1497,7 +1541,7 @@ namespace MalbersAnimations.Controller
 
             RemoveForceOnEnter, ForceDamping
 
-            , stances, allowedStances, SleepFromStance;
+            , stances, allowedStances, SleepFromStance, AutoActivateFromState, AutoActivateFromStance;
 
         State M;
 
@@ -1605,6 +1649,8 @@ namespace MalbersAnimations.Controller
             stances = serializedObject.FindProperty("stances");
             allowedStances = serializedObject.FindProperty("allowedStances");
             SleepFromStance = serializedObject.FindProperty("sleepFromStance");
+            AutoActivateFromState = serializedObject.FindProperty("autoActivateFromState");
+            AutoActivateFromStance = serializedObject.FindProperty("autoActivateFromStance");
 
             noModes = serializedObject.FindProperty("noModes");
             DisableModes = serializedObject.FindProperty("disableModes");
@@ -1664,6 +1710,10 @@ namespace MalbersAnimations.Controller
         private void LoadPreviewAnimal()
         {
             previewLoaded = true;
+
+            //A runtime copy always previews on the animal that owns it
+            if (M.animal != null) { previewAnimal = M.animal; return; }
+
             var saved = SessionState.GetString(PreviewKey, string.Empty);
 
             if (!string.IsNullOrEmpty(saved) && GlobalObjectId.TryParse(saved, out var id))
@@ -1694,21 +1744,18 @@ namespace MalbersAnimations.Controller
         private void DrawHandlesBar()
         {
             G_EditHandles ??= new GUIContent(" Edit Handles", EditorGUIUtility.IconContent("d_EditCollider").image,
-                "Edit the State gizmo values with Handles in the Scene View (Edit Mode only).\n" +
+                "Edit the State gizmo values with Handles in the Scene View.\n" +
                 "Hover a handle to see its value. Click a pivot dot to show its Move handle");
 
             using (new GUILayout.HorizontalScope(EditorStyles.helpBox))
             {
-                using (new EditorGUI.DisabledGroupScope(Application.isPlaying))
-                {
-                    var dBg = GUI.backgroundColor;
-                    if (MStateHandles.Editing) GUI.backgroundColor = new Color(0.2f * 2f, 0.5f * 2f, 1f * 2f, 1f);
+                var dBg = GUI.backgroundColor;
+                if (MStateHandles.Editing) GUI.backgroundColor = new Color(0.2f * 2f, 0.5f * 2f, 1f * 2f, 1f);
 
-                    var edit = GUILayout.Toggle(MStateHandles.Editing, G_EditHandles, EditorStyles.miniButton, GUILayout.Width(105), GUILayout.Height(20));
-                    GUI.backgroundColor = dBg;
+                var edit = GUILayout.Toggle(MStateHandles.Editing, G_EditHandles, EditorStyles.miniButton, GUILayout.Width(105), GUILayout.Height(20));
+                GUI.backgroundColor = dBg;
 
-                    if (edit != MStateHandles.Editing) MStateHandles.Editing = edit;
-                }
+                if (edit != MStateHandles.Editing) MStateHandles.Editing = edit;
 
                 if (Selection.activeObject == target)
                 {
@@ -1727,6 +1774,33 @@ namespace MalbersAnimations.Controller
 
         public GUIContent Deb;
 
+        private static readonly GUIContent G_SaveToOriginal = new("Save to Original",
+            "Store the changes made on this runtime copy onto its original State asset.\nThe asset keeps its name, Active and Priority");
+
+        /// <summary>Copies a runtime State copy's serialized values onto its original State asset</summary>
+        public static void SaveToOriginal(State runtime)
+        {
+            var original = runtime != null ? runtime.Original : null;
+            if (original == null || original == runtime) return;
+
+            //Keep the asset's own name, Active and Priority (Active and Priority are per-animal values on the MAnimal list)
+            var assetName = original.name;
+            var active = original.Active;
+            var priority = original.Priority;
+
+            Undo.RecordObject(original, "Save Runtime State");
+            EditorUtility.CopySerialized(runtime, original);
+
+            original.name = assetName;
+            original.Active = active;
+            original.Priority = priority;
+
+            EditorUtility.SetDirty(original);
+            AssetDatabase.SaveAssetIfDirty(original);
+            Debug.Log($"State [{assetName}] saved from its runtime copy.", original);
+        }
+
+        /// <summary>Draws the State inspector tabs (plus Save to Original on a selected runtime copy)</summary>
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
@@ -1734,6 +1808,19 @@ namespace MalbersAnimations.Controller
 
             if (GreatLabel == null)
                 GreatLabel = new GUIStyle(EditorStyles.largeLabel) { fontStyle = FontStyle.Bold, fontSize = 14 };
+
+            //Runtime copy selected directly: offer to store its changes on the original asset
+            if (M.Original != null && Selection.activeObject == target)
+            {
+                using (new GUILayout.HorizontalScope())
+                {
+                    using (new EditorGUI.DisabledGroupScope(true))
+                        EditorGUILayout.ObjectField(M.Original, typeof(State), false);
+
+                    if (GUILayout.Button(G_SaveToOriginal, GUILayout.Width(110)))
+                        SaveToOriginal(M);
+                }
+            }
 
             Editor_Tabs1.intValue = GUILayout.Toolbar(Editor_Tabs1.intValue, Tabs);
 
@@ -1861,6 +1948,12 @@ namespace MalbersAnimations.Controller
 
             using (new GUILayout.VerticalScope(EditorStyles.helpBox))
             {
+                EditorGUILayout.PropertyField(AutoActivateFromState);
+                EditorGUILayout.PropertyField(AutoActivateFromStance);
+            }
+
+            using (new GUILayout.VerticalScope(EditorStyles.helpBox))
+            {
                 EditorGUILayout.PropertyField(OverrideCapsule);
                 if (OverrideCapsule.boolValue)
                 {
@@ -1979,6 +2072,7 @@ namespace MalbersAnimations.Controller
                             EditorGUILayout.ToggleLeft("On Hold by Reset", M.OnHoldByReset);
                             EditorGUILayout.ToggleLeft("Enter Input Value", M.InputValue);
                             EditorGUILayout.ToggleLeft("Exit Input Value", M.ExitInputValue);
+                            if (M.HasAutoActivate) EditorGUILayout.ToggleLeft("Auto Activate", M.AutoActivate);
                         }
                         EditorGUIUtility.labelWidth = 0;
 
@@ -2040,7 +2134,7 @@ namespace MalbersAnimations.Controller
             {
                 if (!M.CustomStateInspector())
                 {
-                    var skip = 43;
+                    var skip = 46; //Visible State base fields (+2: Auto Activate From State/Stance)
                     var property = serializedObject.GetIterator();
                     property.NextVisible(true);
 
@@ -2100,6 +2194,7 @@ namespace MalbersAnimations.Controller
             var Persistent = property.FindPropertyRelative("Persistent");
             var LockInput = property.FindPropertyRelative("LockInput");
             var LockMovement = property.FindPropertyRelative("LockMovement");
+            var HideColliders = property.FindPropertyRelative("HideColliders");
             #endregion
 
             var line = position;
@@ -2166,6 +2261,9 @@ namespace MalbersAnimations.Controller
             if (Modify(ModifyValue, modifier.FreeMovement))
                 DrawProperty(ref line, FreeMovement, new GUIContent("Free Move", "Free Movement:\nEnable/Disable the Free Movement... This allow to Use the Pitch direction vector and the Rotator Transform"));
 
+            if (Modify(ModifyValue, modifier.HideColliders))
+                DrawProperty(ref line, HideColliders, new GUIContent("Hide Colliders", "Hide Colliders:\nDisable the Main Collider and the Internal Colliders while this Animation Tag is playing. They are restored when another modifier is applied or the State exits"));
+
             UnityEditor.EditorGUI.indentLevel = indent;
             UnityEditor.EditorGUI.EndProperty();
         }
@@ -2213,7 +2311,8 @@ namespace MalbersAnimations.Controller
             if (Modify(ModifyValue, modifier.FreeMovement)) activeProperties++;
             if (Modify(ModifyValue, modifier.LockMovement)) activeProperties++;
             if (Modify(ModifyValue, modifier.LockInput)) activeProperties++;
-            //  if (Modify(ModifyValue, modifier.Colliders)) activeProperties++;
+            if (Modify(ModifyValue, modifier.RootMotionRotation)) activeProperties++;
+            if (Modify(ModifyValue, modifier.HideColliders)) activeProperties++;
 
             float lines = (activeProperties + 2) / 3 + 1;
 

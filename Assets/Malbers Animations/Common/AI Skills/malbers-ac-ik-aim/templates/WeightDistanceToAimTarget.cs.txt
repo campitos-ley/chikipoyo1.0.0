@@ -1,0 +1,49 @@
+using UnityEngine;
+
+// Template for the malbers-ac-ik-aim skill: a custom Weight Processor.
+//
+// Weight Processors can live in ANY assembly that references MalbersAnimations (Assembly-CSharp does
+// automatically). The Weight Processors list shows a type dropdown on an empty row, built from every
+// public, non-abstract, [Serializable] subclass of WeightProcessor in the project.
+//
+// What it does: fades the IK Set by the distance between the character and the Aim component's
+// target. Full weight closer than MinDistance, zero farther than MaxDistance, zero with no target.
+//
+// Remember: the value returned here feeds the Set weight, which the Set lerps by [Lerp Weight],
+// so this fades smoothly. Once the running product drops to 0.001 or less, later weight processors
+// are not evaluated.
+
+namespace MalbersAnimations.IK
+{
+    [System.Serializable]
+    [AddTypeMenu("Custom/Distance To Aim Target")]
+    public class WeightDistanceToAimTarget : WeightProcessor
+    {
+        [Tooltip("Full weight when the target is closer than this")]
+        [Min(0)] public float MinDistance = 3f;
+
+        [Tooltip("Zero weight when the target is farther than this")]
+        [Min(0)] public float MaxDistance = 10f;
+
+        /// <summary>Label of the row in the Weight Processors list.</summary>
+        public override string DynamicName => $"Distance To Aim Target [{MinDistance} - {MaxDistance}]";
+
+        /// <summary>Return the incoming weight multiplied by this processor's factor (0..1).</summary>
+        public override float Process(IKSet set, Animator Anim, float weight)
+        {
+            if (set.aimer == null || set.aimer.AimTarget == null) return 0f;
+
+            var distance = Vector3.Distance(Anim.transform.position, set.aimer.AimTarget.position);
+
+            if (distance <= MinDistance) return weight;
+            if (distance >= MaxDistance || MaxDistance <= MinDistance) return 0f;
+
+            return weight * (1f - (distance - MinDistance) / (MaxDistance - MinDistance));
+        }
+
+        // Optional hooks (the Set calls them when it is enabled/disabled): subscribe/unsubscribe to
+        // character events here, like the built-in Animal/Weight State processor does with MAnimal.OnState.
+        public override void OnEnable(IKSet set, Animator anim) { }
+        public override void OnDisable(IKSet set, Animator anim) { }
+    }
+}

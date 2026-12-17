@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: fdc6d37284af96d41885f559a8b88cdc
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.5.3d
+  assetPath: Assets/Malbers Animations/Common/AI Skills/malbers-ac-events-scriptables/templates/CustomReaction.cs.txt
+  uploadId: 1083314

@@ -1,4 +1,4 @@
-﻿// Last Change: 11/9/2026 1:50pm
+﻿// Last Change: 11/23/2026 5:57pm
 using System.Collections.Generic;
 using Unity.Profiling;
 using UnityEngine;
@@ -7,6 +7,9 @@ namespace MalbersAnimations.Utilities
 {
     /// <summary>Runs the area checks of every Trigger Proxy in Interval Query mode from one Update, spread across frames</summary>
     [AddComponentMenu("")]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Reset by ResetStatics() and HookQuitting()
+#endif
     public sealed class TriggerProxyQueries : MonoBehaviour
     {
         /// <summary>Reach of a tagged character, cached for the Tags query path</summary>

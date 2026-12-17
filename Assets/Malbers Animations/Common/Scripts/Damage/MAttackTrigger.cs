@@ -1,4 +1,4 @@
-﻿// Last Change: 10/27/2026 1:06pm
+﻿// Last Change: 12/6/2026 10:43am
 using UnityEngine;
 using UnityEngine.Events;
 using MalbersAnimations.Utilities;
@@ -18,6 +18,12 @@ namespace MalbersAnimations.Controller
         public Collider Trigger;
 
         protected TriggerProxy Proxy { get; private set; }
+
+        /// <summary>Copies the new hit layer to the Trigger Proxy, which only read it on Awake</summary>
+        protected override void OnLayerChanged()
+        {
+            if (Proxy != null) Proxy.Layer = Layer; // MWC — an Override Layer applied after Awake left the proxy on the old layer
+        }
 
         /// <summary>When the Attack Trigger Exits an enemy, Affect his stats</summary>
         [Tooltip("When the Attack Trigger Exits a collider, Affect a Target Stats")]

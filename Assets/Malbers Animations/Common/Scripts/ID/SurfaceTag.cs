@@ -1,4 +1,4 @@
-﻿// Last Change: 9/17/2026 5:33pm
+﻿// Last Change: 11/23/2026 5:57pm
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -7,9 +7,12 @@ namespace MalbersAnimations
 {
     [AddComponentMenu("Malbers/Utilities/Tools/Surface Tag")]
 
-    public class SurfaceTag : MonoBehaviour, ISurface
+    public partial class SurfaceTag : MonoBehaviour, ISurface
     {
         /// <summary>Store all the surfaces in a static list when the scene is playing</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static HashSet<SurfaceTag> AllSurfaces { get; set; }
 
         public SurfaceID surface;

@@ -1,4 +1,4 @@
-﻿// Last Change: 11/2/2026 12:35pm
+﻿// Last Change: 12/3/2026 11:33am
 using System.Collections.Generic;
 using UnityEngine;
 using System;
@@ -17,6 +17,9 @@ namespace MalbersAnimations.IK
     [AddComponentMenu("Malbers/IK/IK Manager"), DisallowMultipleComponent]
     [DefaultExecutionOrder(1500)]
     [Unity.Cinemachine.SaveDuringPlay]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //HumanoidTargets is a constant table
+#endif
     public class IKManager : MonoBehaviour, IIKSource
     {
         [RequiredField] public Animator animator;
@@ -508,24 +511,6 @@ namespace MalbersAnimations.IK
         /// <summary>The Animator solves on the physics step, so an IK tick is a FixedUpdate and not a render frame</summary>
         internal bool AnimatePhysics => animatePhysics;
 
-        /// <summary>True while the IK Manager holds the Animator speed at 0, so the IK Processors can be posed on a frozen frame</summary>
-        public bool AnimatorPaused { get; private set; }
-
-        /// <summary>Pauses the Animator (speed 0, held every tick) or resumes it at speed 1</summary>
-        public void Animator_Pause(bool pause)
-        {
-            AnimatorPaused = pause;
-            if (animator != null) animator.speed = pause ? 0 : 1;
-        }
-
-        //Other components drive the Animator speed every frame (MAnimal writes AnimatorSpeed * TimeMultiplier in OnAnimatorMove),
-        //so a single write would be undone on the next Animator update. Re-applied after it, the next update still runs at 0.
-        /// <summary>Re-applies the paused speed after the Animator update</summary>
-        private void HoldAnimatorPause()
-        {
-            if (AnimatorPaused && animator != null) animator.speed = 0;
-        }
-
         private void OnDisable()
         {
             foreach (var set in sets)
@@ -561,7 +546,6 @@ namespace MalbersAnimations.IK
             {
                 yield return wait;
 
-                HoldAnimatorPause();
                 UpdateIKAction?.Invoke(animator, Weight, Time.fixedDeltaTime);
 
                 foreach (var set in sets)
@@ -576,7 +560,6 @@ namespace MalbersAnimations.IK
         {
             if (animatePhysics) return;
 
-            HoldAnimatorPause();
             UpdateIKAction?.Invoke(animator, Weight, Time.deltaTime);
 
             foreach (var set in sets)
@@ -1136,7 +1119,6 @@ namespace MalbersAnimations.IK
                 EditorGUILayout.PropertyField(animator);
                 EditorGUILayout.PropertyField(GlobalWeight);
                 EditorGUILayout.PropertyField(ScaleMultiplier);
-                if (Application.isPlaying) DrawAnimatorPause();
             }
 
             using (new GUILayout.VerticalScope(EditorStyles.helpBox))
@@ -1660,40 +1642,6 @@ namespace MalbersAnimations.IK
             }
 
             HideToolsForIK(drawn && Application.isPlaying);
-
-            if (Application.isPlaying) DrawAnimatorPauseScenePanel();
-        }
-
-        private static readonly GUIContent s_PauseAnimator = new("Pause Animator", "Holds the Animator speed at 0 so the IK Processors can be posed on a frozen frame");
-        private static readonly GUIContent s_AnimatorSpeed1 = new("Speed 1", "Resumes the Animator at speed 1");
-
-        /// <summary>Pause Animator / Speed 1 buttons, shared by the inspector and the Scene view panel</summary>
-        private void DrawAnimatorPause()
-        {
-            using (new GUILayout.HorizontalScope())
-            {
-                using (new EditorGUI.DisabledScope(m.AnimatorPaused))
-                {
-                    if (GUILayout.Button(s_PauseAnimator, EditorStyles.miniButtonLeft)) m.Animator_Pause(true);
-                }
-                if (GUILayout.Button(s_AnimatorSpeed1, EditorStyles.miniButtonRight)) m.Animator_Pause(false);
-            }
-        }
-
-        /// <summary>Scene view panel (bottom right) with the Pause Animator / Speed 1 buttons</summary>
-        private void DrawAnimatorPauseScenePanel()
-        {
-            var cam = Camera.current;
-            if (cam == null || m.animator == null) return;
-
-            var view = cam.pixelRect.size / EditorGUIUtility.pixelsPerPoint;
-
-            Handles.BeginGUI();
-            using (new GUILayout.AreaScope(new Rect(view.x - 210, view.y - 34, 200, 24), GUIContent.none, EditorStyles.helpBox))
-            {
-                DrawAnimatorPause();
-            }
-            Handles.EndGUI();
         }
     }
 #endif

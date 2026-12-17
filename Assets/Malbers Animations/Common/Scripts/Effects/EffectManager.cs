@@ -1,4 +1,4 @@
-﻿// Last Change: 11/2/2026 11:22am
+﻿// Last Change: 11/23/2026 5:57pm
 using MalbersAnimations.Events;
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
@@ -13,6 +13,9 @@ using UnityEditor;
 namespace MalbersAnimations.Utilities
 {
     [AddComponentMenu("Malbers/Utilities/Effects - Audio/Effect Manager")]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Reset by ResetStatics()
+#endif
     public class EffectManager : MonoBehaviour, IAnimatorListener
     {
         [RequiredField, Tooltip("Root Gameobject of the Hierarchy")]

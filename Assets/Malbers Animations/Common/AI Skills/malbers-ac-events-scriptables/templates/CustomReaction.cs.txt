@@ -1,0 +1,51 @@
+using System;
+using MalbersAnimations.Scriptables;   // FloatReference, BoolReference, ColorReference
+using UnityEngine;
+
+// Custom Reaction template for Malbers Animal Controller (Reactions2).
+// - Can live in any folder: Reaction has no internal members. Assembly-CSharp sees the
+//   MalbersAnimations assembly automatically; a custom asmdef must reference "MalbersAnimations".
+// - Shows up in every Reaction2 "+" menu under the [AddTypeMenu] path.
+// - The class must be public, non-abstract, non-generic and [Serializable], or the menu skips it.
+namespace MyGame.Reactions   // any namespace works
+{
+    [Serializable, MalbersAnimations.AddTypeMenu("Custom/Light")]
+    // [HelpURL("https://your-docs/light-reaction")] // optional: enables the row's Help button
+    public class LightReaction : MalbersAnimations.Reactions.Reaction
+    {
+        public enum LightAction { Enable, Disable, Toggle, SetIntensity, SetColor }
+
+        public LightAction action = LightAction.Enable;
+
+        // [Hide] shows the field only when 'action' has one of the listed enum values.
+        [MalbersAnimations.Hide(nameof(action), (int)LightAction.SetIntensity)]
+        public FloatReference intensity = new(1f);      // Local value, Float Var asset, or member
+
+        [MalbersAnimations.Hide(nameof(action), (int)LightAction.SetColor)]
+        public ColorReference color = new(Color.white);
+
+        /// <summary>Title of the row in the inspector.</summary>
+        public override string DynamicName => $"Light [{action}]";
+
+        /// <summary>Component the base class resolves on the target (self, then parents, then children).</summary>
+        public override Type ReactionType => typeof(Light);
+
+        /// <summary>Called only in Play Mode, with 'reactor' already resolved to a Light.</summary>
+        protected override bool _TryReact(Component reactor)
+        {
+            var light = reactor as Light;
+            if (light == null) return false;     // false = this row failed; the rows below still run, the list result is false
+
+            switch (action)
+            {
+                case LightAction.Enable: light.enabled = true; break;
+                case LightAction.Disable: light.enabled = false; break;
+                case LightAction.Toggle: light.enabled = !light.enabled; break;
+                case LightAction.SetIntensity: light.intensity = intensity.Value; break;
+                case LightAction.SetColor: light.color = color.Value; break;
+                default: return false;
+            }
+            return true;
+        }
+    }
+}

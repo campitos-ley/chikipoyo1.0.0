@@ -1,3 +1,4 @@
+// Last Change: 12/6/2026 10:43am
 using UnityEngine;
 using MalbersAnimations.Scriptables;
 
@@ -208,6 +209,8 @@ namespace MalbersAnimations.Utilities
             AlignMinDistance = 0f;
 
             Transform oldMain = mainPoint.Value;
+            // MWC — the pivot swap is local: a Global Main Point is never written, so other aligners and its listeners never see the temp pivot
+            bool mainWasLocal = mainPoint.IsOverridden || mainPoint.UseConstant || mainPoint.Variable == null;
             bool swapped = false;
 
             try
@@ -217,7 +220,7 @@ namespace MalbersAnimations.Utilities
                     EnsurePivot();
                     _pivot.position = MainPoint.position;
                     _pivot.rotation = BuildBaseRotation(TargetToAlign);
-                    mainPoint.Value = _pivot;
+                    mainPoint.SetLocal(_pivot);
                     swapped = true;
                 }
 
@@ -227,7 +230,8 @@ namespace MalbersAnimations.Utilities
             {
                 if (swapped)
                 {
-                    mainPoint.Value = oldMain;
+                    if (mainWasLocal) mainPoint.SetLocal(oldMain);
+                    else mainPoint.ClearOverride();
                 }
 
                 AlignMinDistance = oldMin;

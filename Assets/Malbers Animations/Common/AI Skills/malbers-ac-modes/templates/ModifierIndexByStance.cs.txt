@@ -1,0 +1,84 @@
+using System.Collections.Generic;
+using MalbersAnimations;               // StanceID
+using MalbersAnimations.Controller;    // ModeModifier, Mode, MAnimal
+using UnityEngine;
+
+namespace MyGame.Modes
+{
+    /// <summary>
+    /// Custom Mode Modifier: picks the Ability Index from the character's active Stance
+    /// (e.g. Crouch → sneak attack, Combat → heavy slash).
+    ///
+    /// HOW TO USE
+    /// 1. Create the asset: Assets ▸ Create ▸ Malbers Animations ▸ Modifier ▸ Mode ▸ Index by Stance (Custom).
+    /// 2. Assign it on MAnimal ▸ Modes ▸ [your Mode] ▸ General ▸ Modifier (the MODE slot).
+    ///    Index pickers must go in the Mode slot: its OnModeEnter runs before the ability is resolved.
+    ///    The Ability slot runs after the ability was already chosen, so changing the index there is too late.
+    ///
+    /// RULES (from the Mode code)
+    /// - Mode-slot OnModeEnter runs on EVERY activation attempt, even ones that later fail
+    ///   (cooldown, State limits...). Keep it free of side effects: only choose the index here.
+    /// - OnModeMove only runs while the Mode is playing AND the Animator state's ModeBehaviour has "OnModeUpdate" on.
+    /// - OnModeExit runs from Mode.Reset() (normal exit, interrupt, forced activation of another ability).
+    /// - This asset is shared by every character that references it (it is NOT cloned per character).
+    ///   Never store per-character runtime data in fields; key it by Mode/MAnimal if you must.
+    /// - Do not activate another Mode from these callbacks; defer one frame with this.Delay_Action on a MonoBehaviour.
+    ///
+    /// ModeModifier's three methods are public virtual, so this file can live in any assembly
+    /// (the MalbersAnimations asmdef is auto-referenced).
+    /// </summary>
+    [CreateAssetMenu(menuName = "Malbers Animations/Modifier/Mode/Index by Stance (Custom)")]
+    public class ModifierIndexByStance : ModeModifier
+    {
+        [System.Serializable]
+        public struct StanceAbility
+        {
+            [Tooltip("Stance that selects the ability")]
+            public StanceID stance;
+
+            [Tooltip("Ability Index to play while that Stance is active (must exist on the Mode)")]
+            public int ability;
+        }
+
+        [Tooltip("First matching Stance wins")]
+        public List<StanceAbility> stanceAbilities = new();
+
+        [Tooltip("Ability Index used when no row matches. 0 = keep the index the Mode already had (Active index, input, or code)")]
+        public int fallbackAbility = 0;
+
+        [Tooltip("Log the chosen index to the Console")]
+        public bool debug;
+
+        public override void OnModeEnter(Mode mode)
+        {
+            var animal = mode.Animal;              // MAnimal that owns this Mode
+            var stance = animal.Stance;            // Active StanceID (may be null before Start)
+
+            if (stance != null)
+            {
+                foreach (var row in stanceAbilities)
+                {
+                    if (row.stance == null || row.stance.ID != stance.ID) continue;
+
+                    // Only redirect to abilities that exist on this Mode, otherwise the activation would fail silently
+                    if (mode.HasAbilityIndex(row.ability))
+                    {
+                        mode.AbilityIndex = row.ability;
+                        if (debug) Debug.Log($"[{animal.name}] {mode.Name}: Stance [{stance.name}] → Ability [{row.ability}]", animal);
+                        return;
+                    }
+                }
+            }
+
+            if (fallbackAbility != 0 && mode.HasAbilityIndex(fallbackAbility))
+                mode.AbilityIndex = fallbackAbility;
+        }
+
+        // Runs every OnAnimatorMove while the Mode plays (needs ModeBehaviour.OnModeUpdate = true).
+        // Example uses: steer the character (animal.AdditivePosition), read mode.ChargeValue or animal.ModeTime.
+        public override void OnModeMove(Mode mode) { }
+
+        // Runs when the Mode resets (exit, interrupt, or another ability being forced). Undo anything done on enter.
+        public override void OnModeExit(Mode mode) { }
+    }
+}

@@ -1,4 +1,4 @@
-﻿// Last Change: 11/9/2026 11:46am
+﻿// Last Change: 12/6/2026 10:43am
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
 using UnityEngine;
@@ -116,8 +116,8 @@ namespace MalbersAnimations.Controller
 
         public override void AwakeState()
         {
-            if (string.IsNullOrEmpty(EnterTag)) EnterTag.Value = "JumpStart";
-            if (string.IsNullOrEmpty(ExitTag)) ExitTag.Value = "JumpEnd";
+            if (string.IsNullOrEmpty(EnterTag)) EnterTag.SetLocal("JumpStart"); // MWC — local: an empty Global tag var stays empty for its other users
+            if (string.IsNullOrEmpty(ExitTag)) ExitTag.SetLocal("JumpEnd");
 
             if (!CanTransitionToItself) CanTransitionToItself = true; //make sure CanTransition to itself is on
 

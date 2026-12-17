@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 0afa52a795c4a9e49bbc9303afc9e8db
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.5.3d
+  assetPath: Assets/Malbers Animations/Common/AI Skills/malbers-ac-modes/templates/ModifierIndexByStance.cs.txt
+  uploadId: 1083314

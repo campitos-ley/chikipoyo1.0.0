@@ -1,0 +1,79 @@
+using MalbersAnimations.Reactions;
+using MalbersAnimations.Scriptables;
+using UnityEngine;
+
+namespace MalbersAnimations.Items
+{
+    /// <summary>
+    /// TEMPLATE — custom Super Item processor.
+    /// Spends a Stat on the ITEM's own Stats component (e.g. Durability) every time it executes.
+    /// When the Stat reaches its Min Value it fires [On Broken] (e.g. add a "[Manager] Drop Item" reaction)
+    /// and signals every following processor flagged [On Prev Completed].
+    ///
+    /// Requirements for a processor to appear in the Item Action "Processor" dropdown:
+    ///   public, non-abstract, non-generic, [System.Serializable], derives from ItemProcessor.
+    ///   [AddTypeMenu] sets its path in the dropdown. [HelpURL] (optional) enables the "?" button.
+    /// Works from any assembly that references MalbersAnimations (Assembly-CSharp does, automatically):
+    /// every hook below is public virtual. Do NOT call the internal _ActionStart/_ActionEnd wrappers.
+    /// </summary>
+    [System.Serializable, AddTypeMenu("Custom/Durability")]
+    public class ItemProcessorDurability : ItemProcessor
+    {
+        [Tooltip("Stat on the Item's own Stats component that is consumed (e.g. Durability)")]
+        public StatID durabilityStat;
+
+        [Tooltip("Amount removed each time this processor executes")]
+        public FloatReference cost = new(1);
+
+        [Tooltip("Reactions fired once when the Stat reaches its Min Value. Dynamic Target: the character holding the item")]
+        public Reaction2 OnBroken;
+
+        //Runtime cache, resolved per owner. Never serialize runtime caches on a [Serializable] processor:
+        //public serialized fields used as caches are written back by the inspector and revert your edits.
+        [System.NonSerialized] private IMStat stat;
+        [System.NonSerialized] private bool broken;
+
+        /// <summary>Row title shown on the processor header</summary>
+        public override string DynamicName =>
+            $"Durability [{(durabilityStat != null ? durabilityStat.name : "<None>")}] Cost [{cost.Value}]";
+
+        /// <summary>Default execute flag when the processor is created from the dropdown</summary>
+        public override ExecuteProcessor InitialExecute => ExecuteProcessor.OnActionStart;
+
+        /// <summary>Resolve per-owner references here (the item has a User now)</summary>
+        public override void ItemEquipped(SuperItem item, ItemActionSet set, ItemAction action)
+        {
+            stat = item.Stat_Get(durabilityStat); //null when the item has no Stats or no such Stat
+            broken = stat != null && stat.Value <= stat.MinValue;
+        }
+
+        /// <summary>Release per-owner references</summary>
+        public override void ItemUnequipped(SuperItem item, ItemActionSet set, ItemAction action) => stat = null;
+
+        /// <summary>Main work. Runs on the flags chosen on the processor row (default: On Action Start)</summary>
+        public override void Execute(SuperItem item, ItemActionSet set, ItemAction action)
+        {
+            if (stat == null || broken) return;
+
+            stat.Value = Mathf.Max(stat.MinValue, stat.Value - cost.Value); //fires the Stat events (UI, conditions)
+
+            item.Debugging($"Durability [{stat.Value:F1}]", item); //editor-only log, active with the item's Debug toggle
+
+            if (stat.Value <= stat.MinValue)
+            {
+                broken = true;
+                OnBroken.React(item.UserGo);             //e.g. "[Manager] Drop Item" / play a break sound
+                ProcessorCompleted(item, set, action);   //runs the following processors flagged [On Prev Completed]
+            }
+        }
+
+        /// <summary>Shown by the Super Item inspector. Return empty when the setup is valid</summary>
+        public override string Validation(SuperItem item, ItemActionSet set, ItemAction action)
+        {
+            if (durabilityStat == null) return "Missing the Durability Stat ID.";
+            if (!item.TryGetComponent<Stats>(out var stats)) return $"The Item has no [Stats] component with a [{durabilityStat.name}] Stat.";
+            if (stats.Stat_Get(durabilityStat) == null) return $"The Item's [Stats] does not contain [{durabilityStat.name}].";
+            return string.Empty;
+        }
+    }
+}

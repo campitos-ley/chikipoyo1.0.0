@@ -1,3 +1,4 @@
+// Last Change: 11/23/2026 5:57pm
 using MalbersAnimations.Items;
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
@@ -7,6 +8,9 @@ namespace MalbersAnimations.Controller.AI
 {
     // MWC — Super Item AI Decision: look for a free Super Item in the world (registry based, no physics) and set it as the AI Target
     [CreateAssetMenu(menuName = "Malbers Animations/Pluggable AI/Decision/Super Item/Find Super Item", order = 300)]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Candidates is a scratch buffer
+#endif
     public class SIFindItemDecision : MAIDecision
     {
         public override string DisplayName => "Super Item/Find Super Item";

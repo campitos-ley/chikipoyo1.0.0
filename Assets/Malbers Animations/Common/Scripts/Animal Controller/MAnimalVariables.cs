@@ -1,4 +1,4 @@
-// Last Change: 10/27/2026 1:06pm
+// Last Change: 12/12/2026 11:56am
 using MalbersAnimations.Events;
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
@@ -73,12 +73,13 @@ namespace MalbersAnimations.Controller
 
         #region Static Properties
         /// <summary>List of all the animals on the scene</summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static List<MAnimal> Animals;
         #endregion
 
         #region States
-        /// <summary>NECESARY WHEN YOU ARE USING MULTIPLE ANIMALS</summary>
-        public bool CloneStates = true;
 
         //[Tooltip("The Animal gameObject will have no Parent on the Hierarchy. (Recommended)")]
         //public bool NoParent = true;
@@ -185,7 +186,7 @@ namespace MalbersAnimations.Controller
                 }
                 else if (LastState.OverrideCapsule) //If the Last State Override the Capsule then reset it
                 {
-                    Reset_MainCollider();
+                    Restore_MainCollider(); //A plain reset also removed the capsule of the Active Stance (e.g. Crouch)
                 }
 
 
@@ -345,7 +346,7 @@ namespace MalbersAnimations.Controller
             set => height = value;
         }
         /// <summary>The Scale Factor of the Animal.. if the animal has being scaled this is the multiplier for the raycasting things </summary>
-        public float ScaleFactor => transform.localScale.y;
+        public float ScaleFactor => (t ? t : transform).localScale.y; //Uses the cached Transform (it is read many times per cycle)
 
         /// <summary>Does this Animal have an InputSource </summary>
         public IInputSource InputSource;
@@ -466,7 +467,7 @@ namespace MalbersAnimations.Controller
                         }
                         else if (LastActiveStance.OverrideCapsule) //If the Last Stance Overrides the Capsule then reset it
                         {
-                            Reset_MainCollider();
+                            Restore_MainCollider(); //A plain reset also removed the capsule of the Active State
                         }
                     }
                 }
@@ -721,17 +722,14 @@ namespace MalbersAnimations.Controller
             get => t.position;
             set
             {
-                var lastValue = t.position;
-
-                t.position = value;
-
 #if UNITY_EDITOR
-                if (additivePosLog)
+                if (additivePosLog) //The old position is only read for the log (it was read on every write, in builds too)
                 {
-                    Debug.Log($"Current Pos Changes: {(value - lastValue).Round(3)}", this);
+                    Debug.Log($"Current Pos Changes: {(value - t.position).Round(3)}", this);
                     //Debug.Log($"Current Pos: {value.Round(3)} Last Pos:{LastPosition.Round(3)}");
                 }
 #endif
+                t.position = value;
             }
         }
 
@@ -1286,7 +1284,7 @@ namespace MalbersAnimations.Controller
                 if (!value && oldSleep)
                 {
                     //Set All Float values to their default (For all the Float Values on the Controller  while is not riding)
-                    MTools.ResetFloatParameters(Anim);
+                    ResetAnimatorFloats();
                     ResetController();
                 }
 
@@ -1606,7 +1604,20 @@ namespace MalbersAnimations.Controller
 
             if (OnEnterExitSpeeds != null)
             {
-                var SpeedEnterEvent = OnEnterExitSpeeds.Find(s => s.SpeedIndex == index && s.SpeedSet == CurrentSpeedSet.name);
+                //Plain loop: List.Find allocated a closure on every Speed, Sprint and Custom Speed (Fall, Jump) change
+                OnEnterExitSpeed SpeedEnterEvent = null;
+                var setName = CurrentSpeedSet.name;
+
+                for (int i = 0; i < OnEnterExitSpeeds.Count; i++)
+                {
+                    var s = OnEnterExitSpeeds[i];
+
+                    if (s.SpeedIndex == index && s.SpeedSet == setName)
+                    {
+                        SpeedEnterEvent = s;
+                        break;
+                    }
+                }
 
                 if (OldEnterExitSpeed != null && SpeedEnterEvent != OldEnterExitSpeed)
                 {
@@ -1670,7 +1681,7 @@ namespace MalbersAnimations.Controller
                         currentPI = CurrentSpeedSet.SprintIndex;
                     }
 
-                    OnSpeedChange.Invoke(SprintSpeed);       //Invoke the Speed again
+                    OnSpeedChange.Invoke(speed);       //Invoke the Speed again (the restored Speed when the Sprint ends, it always sent the Sprint Speed)
                     EnterSpeedEvent(currentPI);
                     ActiveState?.SpeedModifierChanged(speed, currentPI);
                     TryAnimParameter(hash_VerticalRaw, speed.Vertical); //Send to the animator the Vertical Speed Value

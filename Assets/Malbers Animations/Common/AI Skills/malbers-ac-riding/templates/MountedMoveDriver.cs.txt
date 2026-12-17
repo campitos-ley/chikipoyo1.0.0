@@ -1,0 +1,73 @@
+using MalbersAnimations;        // IInputSource, RiderAction
+using MalbersAnimations.HAP;    // MRider, Mount
+using UnityEngine;
+
+/// <summary>
+/// Example: mount, dismount, call and steer a mounted animal from code (cutscenes, autopilot, tests).
+/// Works from Assembly-CSharp: the MalbersAnimations assembly is auto-referenced.
+///
+/// Why MoveAxis on BOTH input sources: MInputLink.Update() re-sends its own MoveAxis to its character
+/// every frame, so a single MAnimal.SetInputAxis() on the horse is overwritten on the next frame.
+/// While mounted, the rider's input source and the mount's input source both carry the move value
+/// (Mount.EnableInput copies the rider's MoveAxis to the mount), so write the same value to both.
+/// </summary>
+public class MountedMoveDriver : MonoBehaviour
+{
+    [Tooltip("The rider to control")]
+    public MRider rider;
+
+    [Tooltip("When on, the axis below replaces the player's move input while riding")]
+    public bool overrideInput = false;
+
+    [Tooltip("X = turn (Horizontal), Z = forward (Vertical), Y = up/down for flying mounts")]
+    public Vector3 moveAxis = new(0, 0, 1);
+
+    private void OnEnable()
+    {
+        if (rider != null) rider.RiderStatus += OnRiderStatus;   // Action<RiderAction>
+    }
+
+    private void OnDisable()
+    {
+        if (rider != null) rider.RiderStatus -= OnRiderStatus;
+    }
+
+    private void Update()
+    {
+        if (!overrideInput || rider == null || !rider.IsRiding) return;
+
+        Mount mount = rider.Montura;
+        if (mount == null) return;
+
+        IInputSource riderInput = rider.RiderInput;   // the rider's MInputLink / MalbersInput
+        IInputSource mountInput = mount.MountInput;   // the animal's input source (Animal.InputSource)
+
+        if (riderInput != null) riderInput.MoveAxis = moveAxis;
+        if (mountInput != null) mountInput.MoveAxis = moveAxis;
+    }
+
+    /// <summary>Mounts the animal whose Mount Trigger the rider is standing in (same as the Mount input).</summary>
+    public void MountNow()
+    {
+        if (rider != null && rider.CanMount) rider.MountAnimal();
+    }
+
+    /// <summary>Dismounts using the rider's Dismount Type (same as the Dismount input).</summary>
+    public void DismountNow()
+    {
+        if (rider != null && rider.CanDismount) rider.DismountAnimal();
+    }
+
+    /// <summary>Calls or stops the Stored Mount. Needs an enabled AI (MAnimalAIControl) on that animal.</summary>
+    public void CallMountNow()
+    {
+        if (rider != null && rider.CanCallAnimal) rider.CallAnimalToggle();
+    }
+
+    /// <summary>Every riding notification: StartMount, EndMount, StartDismount, EndDismount, InMountTrigger, OutMountTrigger, CallMount, CallMountStop.</summary>
+    private void OnRiderStatus(RiderAction action)
+    {
+        // Stop overriding once the rider starts to get off, so the player gets control back.
+        if (action == RiderAction.StartDismount) overrideInput = false;
+    }
+}

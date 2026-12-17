@@ -1,4 +1,4 @@
-// Last Change: 9/18/2026 9:45am
+// Last Change: 11/23/2026 5:57pm
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +7,9 @@ namespace MalbersAnimations.Items
 {
     [System.Serializable, AddTypeMenu("Action/Block Actions")]
     [HelpURL(ItemDocs.Processors + "item-block-actions")]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //affected is a scratch list
+#endif
     public class ItemProcessorBlockAction : ItemProcessor
     {
         [Tooltip("Actions to Block/Unblock on the OTHER Items held by the same character.\n\n" +

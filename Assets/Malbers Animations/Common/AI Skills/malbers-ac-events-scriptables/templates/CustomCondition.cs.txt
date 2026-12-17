@@ -1,0 +1,43 @@
+using MalbersAnimations;               // ComparerNumber, MCompare extension, AddTypeMenu, Hide, RequiredField
+using MalbersAnimations.Conditions;    // ConditionCore
+using MalbersAnimations.Scriptables;   // FloatReference
+using UnityEngine;
+
+// Custom Condition template for Malbers Animal Controller (Conditions2).
+// - Can live in any folder: ConditionCore has no internal members. A custom asmdef must reference "MalbersAnimations".
+// - Shows up in every Conditions2 "+" menu under the [AddTypeMenu] path.
+// - Invert (NOT), AND/OR, Local/Dynamic target, debug log and the per-row on/off switch are handled by the base class.
+namespace MyGame.Conditions
+{
+    [System.Serializable, AddTypeMenu("Custom/Light Intensity")]
+    public class C2_LightIntensity : ConditionCore
+    {
+        // Shown only when the row uses Local Target; otherwise it is filled from the dynamic target.
+        [Tooltip("Light to check")]
+        [RequiredField, Hide(nameof(LocalTarget))]
+        public Light Target;
+
+        public ComparerNumber Compare = ComparerNumber.Greater;
+        public FloatReference Value = new(0.5f);
+
+        /// <summary>Title of the row in the inspector and in debug logs.</summary>
+        public override string DynamicName =>
+            $"Light [{(Target ? Target.name : "Dynamic Target")}] Intensity {Compare} [{Value.Value}]";
+
+        /// <summary>Resolve the typed target from whatever object the caller passed (searches its hierarchy).</summary>
+        protected override void _SetTarget(Object target) => VerifyComponent(target, ref Target);
+
+        /// <summary>Lets the base class re-resolve the target if the cached one was lost (inspector apply, clone, reload).</summary>
+        public override bool HasTarget => Target != null;
+
+        /// <summary>The check itself. Keep it free of side effects; the base applies [invert] and logging.</summary>
+        protected override bool _Evaluate()
+        {
+            if (Target == null) return false;
+            return Target.enabled && Target.intensity.MCompare(Value.Value, Compare);
+        }
+
+        // Optional: receive a raw value from MConditions2.Evaluate(int/float/bool/string)
+        // protected override void _SetValue(object value) { if (value is float f) { /* store it */ } }
+    }
+}

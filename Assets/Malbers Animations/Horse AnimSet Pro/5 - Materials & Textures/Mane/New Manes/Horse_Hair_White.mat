@@ -87,16 +87,21 @@ Material:
     - _AlbedoPower: 1
     - _AlphaClip: 1
     - _AlphaToMask: 1
+    - _Ambient_Light: 0.65
+    - _Ambient_Sheen: 0.7
     - _AnisotropyFalloff: 153
     - _AnisotropyOffset: -0.14
     - _AnisotropyPower: -0.91
     - _Cutoff: 0.26
+    - _Depth_Shadow: 0.6
     - _IDPower: 3
     - _ID_Power: 1.47
     - _Metallic: 0
     - _NormalAmount: 0.1
     - _NormalPowerFur: 0.23
     - _Root_Power: 0.7
+    - _Scatter: 0.2
+    - _Secondary_Highlight: 0.5
     - _SmoothMult: 0.64
     - _SpecularPower: 1.16
     - _TransAmbient: 0.723

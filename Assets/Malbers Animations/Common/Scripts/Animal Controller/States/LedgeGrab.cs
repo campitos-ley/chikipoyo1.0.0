@@ -1,4 +1,4 @@
-// Last Change: 10/21/2026 1:35pm
+// Last Change: 12/7/2026 10:45pm
 using MalbersAnimations.Scriptables;
 using System;
 using System.Collections.Generic;
@@ -24,10 +24,11 @@ namespace MalbersAnimations.Controller
         [Tooltip("Climb the Ledge automatically when is near a climbable surface")]
         public BoolReference automatic = new();
 
-        [Tooltip("LedgeGrab will be set automatic if any of these state are playing")]
-        [Hide("m_showAutomaticByState")]
-        public IDList<StateID> AutomaticByState = new();
-        public bool Automatic_By_State { get; private set; }
+        /// <summary>Legacy list. Moved to the State's [Auto Activate From State] list on load</summary>
+        [HideInInspector] public IDList<StateID> AutomaticByState = new();
+
+        /// <summary>The Active State (and Stance) allows the automatic Ledge Grab. Uses the State's Auto Activate From State/Stance lists</summary>
+        public bool Automatic_By_State => AutoActivate;
 
         [Tooltip("Set the Animal Rigidbody to Kinematic while is on this state. This avoid the colliders to Interfere with ledge.")]
         public BoolReference Kinematic = new(true);
@@ -106,6 +107,8 @@ namespace MalbersAnimations.Controller
         {
             base.AwakeState();
 
+            MigrateLegacyAutomatic(); //Old assets: the legacy Automatic By State lists become the Auto Activate From State list
+
             aim = animal.GetComponent<Aim>();
 
             //Find the Ledge Hit Transform
@@ -125,7 +128,13 @@ namespace MalbersAnimations.Controller
 
         public override bool TryActivate()
         {
-            if (InClimb && MovementRaw.z < 0) return false; //Means is going down on a climb
+            if (InClimb)
+            {
+                if (MovementRaw.z <= 0) return false; //On a climb the Ledge needs the Forward Input. (Idle, sideways or going down keeps climbing)
+
+                //After entering the Climb from the top of the cliff, the Forward Input needs to be released first
+                if (animal.ActiveState is Climb climb && climb.HoldLedgeExit) return false;
+            }
 
             if (automatic || Automatic_By_State || InputValue)
             {
@@ -495,13 +504,6 @@ namespace MalbersAnimations.Controller
         {
             UpdateProfileLastState();
 
-            Automatic_By_State = false;
-
-            if (AutomaticByState.Count > 0)
-            {
-                Automatic_By_State = AutomaticByState.Contains(newState);
-            }
-
             InClimb = newState == StateEnum.Climb;
         }
 
@@ -566,9 +568,15 @@ namespace MalbersAnimations.Controller
             }
         }
 
-        //Remove After some updates... this is only for debugging purposes to avoid the list to be null when changing the scriptable profiles
-        [Tooltip("LedgeGrab will be set automatic if any of these state are playing")]
+        /// <summary>Oldest legacy list (before the IDList). Moved to the State's [Auto Activate From State] list on load</summary>
         [HideInInspector] public List<StateID> automaticByState = new();
+
+        /// <summary>Moves the legacy Automatic By State lists (IDList first, then the old List) to Auto Activate From State. True if something moved</summary>
+        private bool MigrateLegacyAutomatic()
+        {
+            if (AutomaticByState != null && MigrateAutoActivate(AutomaticByState.items)) return true;
+            return MigrateAutoActivate(automaticByState);
+        }
 
 
 
@@ -578,15 +586,17 @@ namespace MalbersAnimations.Controller
             //Do nothing... the Ledge Grab does not require a Speed Set
         }
 
+        /// <summary>Moves the legacy Automatic By State lists to the State's Auto Activate From State list</summary>
         private void OnValidate()
         {
-            IDList<StateID>.MigrateIDList(automaticByState, AutomaticByState); // MWC: migrate legacy List to new IDList, removes need for custom editor code to handle this    
-
-            m_showAutomaticByState = !automatic.Value;
+            if (MigrateLegacyAutomatic())
+            {
+                AutomaticByState = new();
+                automaticByState = new();
+            }
         }
 
 
-        [HideInInspector] public bool m_showAutomaticByState;
 
         public override void StateGizmos(MAnimal animal)
         {
@@ -764,16 +774,13 @@ namespace MalbersAnimations.Controller
             var prof = new LedgeProfiles();
 
 
-            AutomaticByState = new()
+            autoActivateFromState = new(new List<StateID>
             {
-                items = new List<StateID>
-                {
-                   MTools.GetInstance<StateID>("Climb"),
-                   MTools.GetInstance<StateID>("Jump"),
-                   MTools.GetInstance<StateID>("Fall"),
-                   MTools.GetInstance<StateID>("Swim"),
-                },
-            };
+                MTools.GetInstance<StateID>("Climb"),
+                MTools.GetInstance<StateID>("Jump"),
+                MTools.GetInstance<StateID>("Fall"),
+                MTools.GetInstance<StateID>("Swim"),
+            });
 
 
             profiles.Add(prof);

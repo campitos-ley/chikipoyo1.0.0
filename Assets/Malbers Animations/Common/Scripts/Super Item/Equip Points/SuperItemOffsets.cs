@@ -1,4 +1,4 @@
-// Last Change: 9/30/2026 10:58am
+// Last Change: 11/23/2026 5:57pm
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -62,6 +62,9 @@ namespace MalbersAnimations.Items
     /// <summary> Holster entry: which Item, in which Holster, the local Transform offset to apply,
     /// the Holster Anim override and the Holster Slot priority list </summary>
     [System.Serializable]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //s_DefaultSlots is a constant fallback
+#endif
     public class SItemHolsterOffset : ISerializationCallbackReceiver //MWC — receiver only for the legacy HolsterSlot migration
     {
         [Tooltip("Super Item Type and Holster this entry applies to")]
@@ -117,6 +120,9 @@ namespace MalbersAnimations.Items
     /// </summary>
     [HelpURL("https://malbersanimations.gitbook.io/animal-controller/super-item/super-item-system/super-item-manager/item-offsets")]
     [CreateAssetMenu(menuName = "Malbers Animations/Super Item/Item Offsets", fileName = "New Item Offsets", order = -1000)]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //s_DefaultSlots is a constant fallback
+#endif
     public class SuperItemOffsets : ScriptableObject
     {
         [Tooltip("Equip Point offsets, keyed by Super Item ID + Equip Point ID")]

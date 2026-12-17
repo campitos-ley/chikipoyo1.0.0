@@ -1,0 +1,105 @@
+// AnimatorNullMotionAuditor.cs
+// Editor-only helper. Put it in any folder named "Editor".
+// Select one or more Animator Controllers in the Project window, then
+// Tools > AC Setup > Audit Controllers for Missing Motions
+//
+// Lists every Animator state whose Motion is empty and every Blend Tree child slot whose clip is empty.
+// Use it after re-importing FBX files or upgrading Unity: clips embedded in an FBX can get new
+// local file IDs and the controller references then resolve to nothing WITHOUT any console error.
+// Some states are empty on purpose (e.g. an "Empty" state on a Mode layer), so review the list.
+// Read-only: it never modifies the controllers.
+
+#if UNITY_EDITOR
+using System.Text;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEngine;
+
+namespace MyGame.EditorTools
+{
+    public static class AnimatorNullMotionAuditor
+    {
+        private const string MenuPath = "Tools/AC Setup/Audit Controllers for Missing Motions";
+
+        [MenuItem(MenuPath, false, 101)]
+        private static void Audit()
+        {
+            foreach (var obj in Selection.objects)
+            {
+                if (obj is not AnimatorController controller) continue;
+
+                var sb = new StringBuilder();
+                int count = 0;
+
+                foreach (var layer in controller.layers)
+                {
+                    // Synced layers borrow the states of another layer; their motions are overrides.
+                    if (layer.syncedLayerIndex >= 0) continue;
+                    count += WalkStateMachine(layer.stateMachine, layer.name, sb);
+                }
+
+                var path = AssetDatabase.GetAssetPath(controller);
+                if (count == 0)
+                    Debug.Log($"[Motion Audit] [{controller.name}] no missing motions. ({path})", controller);
+                else
+                    Debug.LogWarning($"[Motion Audit] [{controller.name}] {count} missing motion(s) ({path}):\n{sb}", controller);
+            }
+        }
+
+        [MenuItem(MenuPath, true)]
+        private static bool AuditValidate()
+        {
+            foreach (var obj in Selection.objects)
+                if (obj is AnimatorController) return true;
+            return false;
+        }
+
+        private static int WalkStateMachine(AnimatorStateMachine sm, string path, StringBuilder sb)
+        {
+            int count = 0;
+
+            foreach (var child in sm.states)
+            {
+                var state = child.state;
+                var statePath = $"{path}/{state.name}";
+
+                if (state.motion == null)
+                {
+                    sb.AppendLine($"  State [{statePath}] (tag '{state.tag}') has no Motion");
+                    count++;
+                }
+                else if (state.motion is BlendTree tree)
+                {
+                    count += WalkBlendTree(tree, statePath, sb);
+                }
+            }
+
+            foreach (var childSM in sm.stateMachines)
+                count += WalkStateMachine(childSM.stateMachine, $"{path}/{childSM.stateMachine.name}", sb);
+
+            return count;
+        }
+
+        private static int WalkBlendTree(BlendTree tree, string path, StringBuilder sb)
+        {
+            int count = 0;
+            var children = tree.children;
+
+            for (int i = 0; i < children.Length; i++)
+            {
+                var motion = children[i].motion;
+                if (motion == null)
+                {
+                    sb.AppendLine($"  BlendTree [{path}/{tree.name}] child [{i}] (threshold {children[i].threshold}) has no Motion");
+                    count++;
+                }
+                else if (motion is BlendTree sub)
+                {
+                    count += WalkBlendTree(sub, $"{path}/{tree.name}", sb);
+                }
+            }
+            return count;
+        }
+    }
+}
+#endif

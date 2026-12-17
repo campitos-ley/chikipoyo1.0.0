@@ -25,6 +25,7 @@ namespace MalbersAnimations
             CreateTag("Climb");
             CreateTag("WallRun");
             CreateTag("Stair");
+            CreateTag("NoCameraCollision");
             CreateInputAxe();
             // CheckInputSystem();
         }

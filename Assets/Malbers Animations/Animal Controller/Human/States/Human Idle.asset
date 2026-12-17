@@ -13,26 +13,65 @@ MonoBehaviour:
   m_Name: Human Idle
   m_EditorClassIdentifier: 
   Active: 1
-  animal: {fileID: 0}
   Input: 
   ExitInput:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 
     Variable: {fileID: 0}
   enterInputValue:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   exitInputValue:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_StateProfile:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   AlwaysForward:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   Priority: 1
@@ -80,39 +119,48 @@ MonoBehaviour:
   IncludeChildren: 1
   AllowExitFromAnim: 0
   CanTransitionToItself: 0
-  SleepFromState: []
   sleepFromState:
     IDs: []
     include: 1
-  SleepFromMode: []
   sleepFromMode:
     IDs: []
     include: 1
-  DisableModes:
-  - {fileID: 0}
   disableModes:
     IDs: []
     include: 1
-  noModes:
-    UseConstant: 1
-    ConstantValue: 0
-    Variable: {fileID: 0}
-  QueueFrom: []
   queueFrom:
     IDs: []
     include: 1
   resetFrom:
     IDs: []
     include: 1
-  ResetFrom: []
-  SleepFromStance: []
-  stances: []
   sleepFromStance:
     IDs: []
     include: 1
   allowedStances:
     IDs: []
     include: 1
+  pauseOnActivate: 0
+  SleepFromMode: []
+  SleepFromState: []
+  DisableModes:
+  - {fileID: 0}
+  QueueFrom: []
+  ResetFrom: []
+  SleepFromStance: []
+  stances: []
+  noModes:
+    UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
+    ConstantValue: 0
+    Variable: {fileID: 0}
   OverrideCapsule: 0
   newCapsule:
     name: 
@@ -126,27 +174,75 @@ MonoBehaviour:
     modify: 0
   TryLoop:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   Duration:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   EnterTag:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 
     Variable: {fileID: 0}
   ExitTag:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 
     Variable: {fileID: 0}
   ExitOnMain: 1
   EnterCooldown:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   ExitCooldown:
     UseConstant: 1
+    UseMember: 0
+    Member:
+      target: {fileID: 0}
+      memberName: 
+      memberKind: 0
+      args: []
+      paramSignature: 
+      invert: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   CanStrafe: 1
@@ -154,9 +250,17 @@ MonoBehaviour:
   MovementStrafe: 1
   IdleStrafe: 1
   m_debug: 1
-  Editor_Tabs1: 2
+  Editor_Tabs1: 4
   selectedSpeed: 0
   SpeedTabs: 0
+  EnterExitEvent:
+    ID: {fileID: 0}
+    OnEnter:
+      m_PersistentCalls:
+        m_Calls: []
+    OnExit:
+      m_PersistentCalls:
+        m_Calls: []
   SpeedSets: []
   ID: {fileID: 11400000, guid: 7370df9c769c2764381ad7c76eb3d949, type: 2}
   EnterConditions:

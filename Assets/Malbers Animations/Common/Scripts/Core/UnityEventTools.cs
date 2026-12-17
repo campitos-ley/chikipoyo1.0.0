@@ -1,9 +1,12 @@
-// Last Change: 9/17/2026 6:05pm
+// Last Change: 11/23/2026 5:57pm
 using UnityEngine.Events;
 
 namespace MalbersAnimations
 {
     /// <summary>Helpers for UnityEvents authored in the Inspector</summary>
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Reflection cache
+#endif
     public static class UnityEventTools
     {
         private const System.Reflection.BindingFlags Flags =

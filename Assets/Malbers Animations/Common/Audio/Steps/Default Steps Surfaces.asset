@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Default Steps Surfaces
   m_EditorClassIdentifier: 
   DefaultSound:
-    UseConstant: 1
+    UseConstant: 0
     UseMember: 0
     Member:
       target: {fileID: 0}
@@ -22,14 +22,27 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: {fileID: 6418180475301049370, guid: 9c984217dbe26d942a42ae4749c200b8,
       type: 2}
-    Variable: {fileID: 0}
+    Variable: {fileID: 11400000, guid: b4f3b1512c37b4d4e99d986e5ec70891, type: 2}
   Surfaces:
   - name: Grass
     surface: {fileID: 11400000, guid: d50a95cc10a938549b551c511601f542, type: 2}
     textures: []
     sound: {fileID: 6418180475301049370, guid: 017c8839438f27242bc2f8473a207d0a, type: 2}
+    randomClips:
+    - {fileID: 8300000, guid: ca64877d8b8bf7c4492f150b73a68b1f, type: 3}
+    - {fileID: 8300000, guid: c1a35484f76d1064e8a1a2a7eff534bc, type: 3}
+    - {fileID: 8300000, guid: de6dde337dbbeb6438e82bf56f61b06f, type: 3}
+    - {fileID: 8300000, guid: 858458a4bc718014b81698ed19d583c7, type: 3}
+    randomPitch:
+      minValue: 0.9883204
+      maxValue: 1.0298063
+    randomVolume:
+      minValue: 0.79123485
+      maxValue: 1
+    avoidRepeat: 1
     TrackMode: 0
     TrackOverride: {fileID: 0}
     DustMode: 1
@@ -38,6 +51,18 @@ MonoBehaviour:
     surface: {fileID: 11400000, guid: b9a234bf44c728046bdef6636bc8c05d, type: 2}
     textures: []
     sound: {fileID: 6418180475301049370, guid: d5690458e9e48484d99b38aebc3bbe8d, type: 2}
+    randomClips:
+    - {fileID: 8300000, guid: 1307374c2ec64024cbf9cc50f201530a, type: 3}
+    - {fileID: 8300000, guid: 81d2707fcf9dcc341b8fd51a93741dd8, type: 3}
+    - {fileID: 8300000, guid: 8bca3f88c96b1b34b8b9c4e3a8e2cbc5, type: 3}
+    - {fileID: 8300000, guid: 4d2103dfe5a97804e9d21f7a8a143761, type: 3}
+    randomPitch:
+      minValue: 1.0564077
+      maxValue: 1.1491238
+    randomVolume:
+      minValue: 0.79123485
+      maxValue: 1
+    avoidRepeat: 1
     TrackMode: 0
     TrackOverride: {fileID: 0}
     DustMode: 1
@@ -46,6 +71,19 @@ MonoBehaviour:
     surface: {fileID: 11400000, guid: 355f298f73b89594fa14acf49984d57e, type: 2}
     textures: []
     sound: {fileID: 6418180475301049370, guid: bb3ca9f42c447b5459aa5356aaf8c125, type: 2}
+    randomClips:
+    - {fileID: 8300000, guid: 310ce956441672544a655370fd41a034, type: 3}
+    - {fileID: 8300000, guid: 49d252b0a90e8384cabccac37ee3aecd, type: 3}
+    - {fileID: 8300000, guid: 34e8f589e3ed80d4da729b2b7d7059f1, type: 3}
+    - {fileID: 8300000, guid: 3b4a4766d9312384e9876026ed4846fd, type: 3}
+    - {fileID: 8300000, guid: cba55c6b95029fc469f06a0af255f5bc, type: 3}
+    randomPitch:
+      minValue: 1.2275939
+      maxValue: 1.3353342
+    randomVolume:
+      minValue: 0.79123485
+      maxValue: 1
+    avoidRepeat: 1
     TrackMode: 0
     TrackOverride: {fileID: 0}
     DustMode: 1
@@ -54,6 +92,20 @@ MonoBehaviour:
     surface: {fileID: 11400000, guid: d56aa68d483bcbd48979a9d6fedeaad4, type: 2}
     textures: []
     sound: {fileID: 6418180475301049370, guid: e12dd391ad8d1624fa2a1c479caa1b2f, type: 2}
+    randomClips:
+    - {fileID: 8300000, guid: bc1dcd4ae90ee6247a23c51a26f1ed4c, type: 3}
+    - {fileID: 8300000, guid: 76cedec3ba73de44792fb9bc2762b6c9, type: 3}
+    - {fileID: 8300000, guid: 07d6a41f170423e4db2a6f21a62f894f, type: 3}
+    - {fileID: 8300000, guid: 338fcfef43e17ea48888c1fe8429b4bf, type: 3}
+    - {fileID: 8300000, guid: 3636acd4d3102054a8e9c03a36a9e687, type: 3}
+    - {fileID: 8300000, guid: 413f2ae13451d1e4bac8c12471a7a88c, type: 3}
+    randomPitch:
+      minValue: 0.9883204
+      maxValue: 1.0298063
+    randomVolume:
+      minValue: 0.79123485
+      maxValue: 1
+    avoidRepeat: 1
     TrackMode: 0
     TrackOverride: {fileID: 0}
     DustMode: 2

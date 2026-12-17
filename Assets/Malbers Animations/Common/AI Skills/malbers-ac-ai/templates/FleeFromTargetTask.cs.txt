@@ -1,0 +1,88 @@
+using MalbersAnimations.Scriptables;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace MalbersAnimations.Controller.AI
+{
+    /// <summary>
+    /// Template AI Brain Task: move away from the Brain's current Target, then report Task Done.
+    ///
+    /// WHERE TO PUT THIS FILE
+    ///  - Anywhere in the project (your own folder / asmdef / Assembly-CSharp). Keep it outside
+    ///    Assets/Malbers Animations/ so an asset update does not remove it.
+    ///  - The AI State's searchable [+] Tasks menu lists every non-abstract MTask from any assembly,
+    ///    under DisplayName. The Task is then created as a sub-asset of the AI State.
+    ///  - For a standalone asset shared by several AI States, use
+    ///    Assets > Create > Malbers Animations > Pluggable AI > Tasks > Custom > Flee From Target
+    ///    and drag it into a Task slot ([+] > Empty adds an empty slot).
+    ///
+    /// RULES
+    ///  - Tasks are ScriptableObjects SHARED by every AI that uses the AI State. Never store per-AI runtime
+    ///    data in fields of this class: use brain.TaskState<T>(index) (typed, per AI, per slot) instead.
+    ///  - Call brain.TaskDone(index) when the job is finished. Until then, a following Task with
+    ///    [Wait For Previous Task] never starts and Decisions with [Wait For All Tasks] never run.
+    ///  - UpdateTask runs every [Update Interval] seconds (0.2 by default), only while the Task is not done.
+    /// </summary>
+    [CreateAssetMenu(menuName = "Malbers Animations/Pluggable AI/Tasks/Custom/Flee From Target", fileName = "New Flee From Target Task")]
+    public class FleeFromTargetTask : MTask
+    {
+        /// <summary>Name (and category) shown in the AI State [+] Tasks menu. "Category/Name" creates a sub menu.</summary>
+        public override string DisplayName => "Movement/Flee From Target";
+
+        [Tooltip("How far from the Target the AI tries to go")]
+        public FloatReference FleeDistance = new(10f);
+
+        [Tooltip("Speed index to use while fleeing on the active Speed Set (starts at 1). 0 = keep the current speed")]
+        public IntReference FleeSpeed = new(3);
+
+        /// <summary>Per-AI runtime data for this Task slot. Lives on the Brain, not on this shared asset.</summary>
+        private class FleeState : BrainState
+        {
+            public Vector3 Destination;
+        }
+
+        public override void StartTask(MAnimalBrain brain, int index)
+        {
+            if (brain.Target == null) { brain.TaskDone(index); return; } //Nothing to flee from
+
+            if (FleeSpeed.Value > 0) brain.Animal.Speed_CurrentIndex_Set(FleeSpeed.Value);
+
+            var away = (brain.Animal.transform.position - brain.Target.position);
+            away.y = 0;
+            if (away.sqrMagnitude < 0.01f) away = -brain.Animal.transform.forward;
+
+            var wanted = brain.Animal.transform.position + away.normalized * FleeDistance.Value;
+
+            //Project the point on the NavMesh so the Agent can build a path to it
+            if (NavMesh.SamplePosition(wanted, out var hit, FleeDistance.Value, NavMesh.AllAreas))
+                wanted = hit.position;
+
+            var state = brain.TaskState<FleeState>(index);
+            state.Destination = wanted;
+
+            brain.AIControl.SetDestination(wanted, true); //Move without a Target (uses the AI Control [Point Stop Distance])
+        }
+
+        public override void UpdateTask(MAnimalBrain brain, int index)
+        {
+            //SetDestination() does not fire OnTargetArrived (that event needs a Target Transform), so poll HasArrived
+            if (brain.AIControl.HasArrived) brain.TaskDone(index);
+        }
+
+        public override void ExitAIState(MAnimalBrain brain, int index)
+        {
+            brain.AIControl.Stop(); //Optional: leave the AI standing when the AI State changes
+            base.ExitAIState(brain, index); //The base marks the Task as Done
+        }
+
+#if UNITY_EDITOR
+        /// <summary>Drawn on the Eyes of a Brain using this Task when the Brain [Debug] is on (Play Mode) or on the AI State gizmo preview.</summary>
+        public override void DrawGizmos(MAnimalBrain brain)
+        {
+            if (brain.Target == null) return;
+            UnityEditor.Handles.color = Color.yellow;
+            UnityEditor.Handles.DrawWireDisc(brain.Target.position, Vector3.up, FleeDistance.Value);
+        }
+#endif
+    }
+}

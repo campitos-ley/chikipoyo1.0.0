@@ -1,4 +1,4 @@
-// Last Change: 10/21/2026 2:14pm
+// Last Change: 12/12/2026 12:20pm
 #if UNITY_EDITOR
 using MalbersAnimations.Scriptables;
 using UnityEditor;
@@ -54,7 +54,7 @@ namespace MalbersAnimations.Controller
         {
             Changed = false;
 
-            if (!Editing || Application.isPlaying) return false;
+            if (!Editing) return false;
             if (state == null || animal == null || !state.HasHandles) return false;
 
             state.StateHandles(animal);

@@ -1,4 +1,4 @@
-﻿// Last Change: 10/14/2026 2:45pm
+﻿// Last Change: 12/6/2026 10:43am
 using UnityEngine;
 using UnityEngine.Events;
 using MalbersAnimations.Scriptables;
@@ -402,7 +402,7 @@ namespace MalbersAnimations.Weapons
             get => enabled && m_Active.Value;
             set
             {
-                m_Active.Value = enabled = value;
+                base.Active = value; // MWC — the damager setter keeps the write on this weapon
 
                 Debugging($"Active [{value}]", this);
 

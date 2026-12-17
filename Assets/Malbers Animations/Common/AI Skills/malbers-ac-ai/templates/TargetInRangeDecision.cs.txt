@@ -1,0 +1,78 @@
+using MalbersAnimations.Scriptables;
+using UnityEngine;
+
+namespace MalbersAnimations.Controller.AI
+{
+    /// <summary>
+    /// Template AI Brain Decision: TRUE when the Brain's Target is closer than [Range] for at least [Hold Time] seconds.
+    ///
+    /// WHERE TO PUT THIS FILE
+    ///  - Anywhere in the project (your own folder / asmdef / Assembly-CSharp). Keep it outside
+    ///    Assets/Malbers Animations/ so an asset update does not remove it.
+    ///  - The AI State's searchable [+] Decisions menu lists every non-abstract MAIDecision from any
+    ///    assembly, under DisplayName. The Decision is then created as a sub-asset of the AI State.
+    ///  - For a standalone asset shared by several AI States, use
+    ///    Assets > Create > Malbers Animations > Pluggable AI > Decision > Custom > Target In Range
+    ///    and drag it into the Decision slot of a transition.
+    ///
+    /// RULES
+    ///  - Decide() is evaluated every [interval] seconds (inspector "Interval", 0.2 by default; 0 = every frame).
+    ///  - The Brain transitions to the transition's True State when Decide() returns true and to the False State
+    ///    when it returns false. An empty (None) state means "do nothing" for that result.
+    ///  - Decisions are shared ScriptableObjects: keep per-AI data in brain.DecisionState<T>(index, this).
+    ///    Passing 'this' as the owner keeps two Decisions of this type inside one AND/OR Decision apart
+    ///    (they run on the same index).
+    ///  - Keep Decide() cheap and free of side effects; it can run many times per second for every AI.
+    /// </summary>
+    [CreateAssetMenu(menuName = "Malbers Animations/Pluggable AI/Decision/Custom/Target In Range", fileName = "New Target In Range Decision")]
+    public class TargetInRangeDecision : MAIDecision
+    {
+        /// <summary>Name (and category) shown in the AI State [+] Decisions menu.</summary>
+        public override string DisplayName => "Target/Target In Range (Custom)";
+
+        [Tooltip("Distance to the Target, scaled by the Animal Scale Factor")]
+        public FloatReference Range = new(5f);
+
+        [Tooltip("The Target must stay in range this long before the decision returns true")]
+        public FloatReference HoldTime = new(0f);
+
+        /// <summary>Per-AI runtime data for this Decision slot.</summary>
+        private class RangeState : BrainState
+        {
+            public float InRangeSince;
+        }
+
+        /// <summary>Called once for every Decision when the AI State starts. Reset the per-AI data here.</summary>
+        public override void PrepareDecision(MAnimalBrain brain, int Index)
+        {
+            brain.DecisionState<RangeState>(Index, this).InRangeSince = -1f;
+        }
+
+        public override bool Decide(MAnimalBrain brain, int Index)
+        {
+            if (brain.Target == null) return false;
+
+            var state = brain.DecisionState<RangeState>(Index, this);
+            var range = Range.Value * brain.Animal.ScaleFactor;
+            var inRange = (brain.Target.position - brain.Animal.transform.position).sqrMagnitude <= range * range;
+
+            if (!inRange) { state.InRangeSince = -1f; return false; }
+
+            if (state.InRangeSince < 0) state.InRangeSince = Time.time;
+
+            return MTools.ElapsedTime(state.InRangeSince, HoldTime.Value);
+        }
+
+        /// <summary>Called on this Decision only, when it causes a transition out of the AI State.</summary>
+        public override void FinishDecision(MAnimalBrain brain, int Index) { }
+
+#if UNITY_EDITOR
+        public override void DrawGizmos(MAnimalBrain brain)
+        {
+            if (brain.Animal == null) return;
+            UnityEditor.Handles.color = new Color(1, 0.5f, 0, 1);
+            UnityEditor.Handles.DrawWireDisc(brain.Animal.transform.position, Vector3.up, Range.Value * brain.Animal.ScaleFactor);
+        }
+#endif
+    }
+}

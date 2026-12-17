@@ -1,9 +1,13 @@
+// Last Change: 11/23/2026 5:57pm
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
 namespace MalbersAnimations
 {
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Shared Random, it keeps its sequence
+#endif
     public static class MArrayListExtensions
     {
         private static readonly System.Random rng = new();

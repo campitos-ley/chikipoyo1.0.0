@@ -1,4 +1,6 @@
+// Last Change: 12/3/2026 11:33am
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
@@ -7,6 +9,83 @@ namespace MalbersAnimations.Controller
     // MWC - partial: Debug tab — runtime data display methods
     public partial class MAnimalEditor
     {
+        #region Freeze
+        //Freeze holds the Time Multiplier at 0: the Animator, root motion and gravity all stop, so IK values can be posed on that frame
+        /// <summary>Time Multiplier each frozen animal had before freezing, restored on Unfreeze or when Play Mode ends</summary>
+        private static readonly Dictionary<MAnimal, float> s_FrozenAnimals = new();
+
+        private static readonly GUIContent s_Freeze = new("Freeze", "Sets the Time Multiplier to 0 so the character stops on this frame (Animator, Root Motion and Gravity). Use it to adjust IK values");
+        private static readonly GUIContent s_Unfreeze = new("Unfreeze", "Restores the Time Multiplier the character had before it was frozen");
+
+        /// <summary>Restores every frozen animal when Play Mode ends, so a Time Multiplier using a Float Var asset is not left at 0</summary>
+        [InitializeOnLoadMethod]
+        private static void Freeze_Init() => EditorApplication.playModeStateChanged += Freeze_OnPlayModeChanged;
+
+        /// <summary>Unfreezes all animals before leaving Play Mode</summary>
+        private static void Freeze_OnPlayModeChanged(PlayModeStateChange state)
+        {
+            if (state != PlayModeStateChange.ExitingPlayMode) return;
+
+            foreach (var frozen in s_FrozenAnimals)
+                if (frozen.Key != null) frozen.Key.TimeMultiplier = frozen.Value;
+
+            s_FrozenAnimals.Clear();
+        }
+
+        /// <summary>True when the animal is stopped by the Time Multiplier</summary>
+        private static bool IsFrozen(MAnimal animal) => animal.TimeMultiplier == 0;
+
+        /// <summary>Freezes (Time Multiplier 0) or unfreezes (previous Time Multiplier) the animal</summary>
+        private static void SetFrozen(MAnimal animal, bool freeze)
+        {
+            if (freeze)
+            {
+                if (IsFrozen(animal)) return;
+                s_FrozenAnimals[animal] = animal.TimeMultiplier;
+                animal.TimeMultiplier = 0;
+            }
+            else
+            {
+                animal.TimeMultiplier = s_FrozenAnimals.TryGetValue(animal, out var previous) && previous != 0 ? previous : 1;
+                s_FrozenAnimals.Remove(animal);
+            }
+        }
+
+        /// <summary>Freeze / Unfreeze buttons, shared by the Debug tab and the Scene view panel</summary>
+        private void DrawFreezeButtons()
+        {
+            var frozen = IsFrozen(m);
+
+            using (new GUILayout.HorizontalScope())
+            {
+                using (new EditorGUI.DisabledScope(frozen))
+                {
+                    if (GUILayout.Button(s_Freeze, EditorStyles.miniButtonLeft)) SetFrozen(m, true);
+                }
+                using (new EditorGUI.DisabledScope(!frozen))
+                {
+                    if (GUILayout.Button(s_Unfreeze, EditorStyles.miniButtonRight)) SetFrozen(m, false);
+                }
+            }
+        }
+
+        /// <summary>Scene view panel (bottom right) with the Freeze / Unfreeze buttons, drawn while the Debug tab is open</summary>
+        private void DrawFreezeScenePanel()
+        {
+            var cam = Camera.current;
+            if (cam == null) return;
+
+            var view = cam.pixelRect.size / EditorGUIUtility.pixelsPerPoint;
+
+            Handles.BeginGUI();
+            using (new GUILayout.AreaScope(new Rect(view.x - 170, view.y - 34, 160, 24), GUIContent.none, EditorStyles.helpBox))
+            {
+                DrawFreezeButtons();
+            }
+            Handles.EndGUI();
+        }
+        #endregion
+
         public static void DrawDebugButton(SerializedProperty property, GUIContent name, Color Highlight)
         {
             var currentGUIColor = GUI.color;
@@ -34,6 +113,8 @@ namespace MalbersAnimations.Controller
                     DrawDebugButton(DebG, new GUIContent(" Gizmos", "Show States and Modes Gizmos"), DebColor);
                     DrawDebugButton(showPivots, new GUIContent(" Pivots", "Show Animal Pivos"), DebColor);
                 }
+
+                if (Application.isPlaying) DrawFreezeButtons();
             }
 
             using (new GUILayout.VerticalScope(EditorStyles.helpBox))

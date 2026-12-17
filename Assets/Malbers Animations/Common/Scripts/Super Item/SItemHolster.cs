@@ -1,4 +1,4 @@
-// Last Change: 9/20/2026 6:20pm
+// Last Change: 11/23/2026 5:57pm
 using MalbersAnimations.Reactions; //MWC — Reaction2 for the Holster OnHolster/OnUnholster reactions
 using MalbersAnimations.Scriptables;
 using System.Collections.Generic;
@@ -8,6 +8,9 @@ using UnityEngine.Events;
 namespace MalbersAnimations.Items
 {
     [System.Serializable]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Constant fallback and a scratch list
+#endif
     public class SItemHolster
     {
         [Tooltip("Holster Identifier")]

@@ -1,4 +1,4 @@
-// Last Change: 11/9/2026 1:05pm
+// Last Change: 12/7/2026 2:09pm
 #if !UNITY_6000_0_OR_NEWER
 using AudioResource = UnityEngine.AudioClip;
 #endif
@@ -15,6 +15,9 @@ namespace MalbersAnimations
 {
     /// <summary> This will manage the steps sounds and tracks for each animal, on each feet there's a Script StepTriger (Basic)  </summary>
     [AddComponentMenu("Malbers/Utilities/Effects - Audio/Step Manager")]
+#if UNITY_6000_5_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] //Reset by ResetShared()
+#endif
     public class StepsManager : MonoBehaviour, IAnimatorListener
     {
         [Tooltip("Enable Disable the Steps Manager")]
@@ -114,7 +117,7 @@ namespace MalbersAnimations
         public StepSurface LastSurface { get; private set; }
         /// <summary>Audio resource played on the last step. Null when nothing was played</summary>
         public AudioResource LastSound { get; private set; }
-        /// <summary>Where the last sound came from: Surface Entry, Asset Default, Sounds field, or None</summary>
+        /// <summary>Where the last sound came from: Surface Random Clips, Surface Entry, Asset Default, Sounds field, or None</summary>
         public string LastSoundSource { get; private set; } = "None";
         /// <summary>Dust Particle System used on the last step (null when disabled by the surface entry)</summary>
         public ParticleSystem LastDust { get; private set; }
@@ -171,6 +174,17 @@ namespace MalbersAnimations
         }
 
 
+        /// <summary>Returns the sound of an Audio Clip Reference; when it uses an AudioClip List, also rolls that list's Pitch and Volume ranges</summary>
+        private static AudioResource ResolveReference(AudioClipReference reference, ref float pitch, ref float volume)
+        {
+            if (!reference.UseConstant && reference.Variable != null)
+            {
+                pitch = reference.Variable.pitch.RandomValue;
+                volume = reference.Variable.volume.RandomValue;
+            }
+            return reference.Value;
+        }
+
         /// <summary>Called by a StepTrigger on a foot when it collides with the ground. Plays the step sound and emits dust and tracks</summary>
         public virtual void EnterStep(StepTrigger foot, Collider surface)
         {
@@ -200,15 +214,25 @@ namespace MalbersAnimations
             {
                 // MWC — Sound priority: Surface entry → asset Default Sound → legacy [sounds] field
                 AudioResource resource = null;
+                float pitch = 1f, volume = 1f;
 
-                if (entry != null && entry.sound != null) { resource = entry.sound; LastSoundSource = "Surface Entry"; }
-                else if (SurfaceSounds != null && !SurfaceSounds.DefaultSound.NullOrEmpty()) { resource = SurfaceSounds.DefaultSound.Value; LastSoundSource = "Asset Default Sound"; }
-                else if (!sounds.NullOrEmpty()) { resource = sounds.Value; LastSoundSource = "Sounds Field"; }
+                // MWC — Random Clips win over [Sound]: plain clips avoid the JobTempAlloc warnings Audio Random Container voices log when they end
+                if (entry != null && entry.HasRandomClips)
+                {
+                    resource = entry.GetRandomClip();
+                    pitch = entry.randomPitch.RandomValue;
+                    volume = entry.randomVolume.RandomValue;
+                    LastSoundSource = "Surface Random Clips";
+                }
+                else if (entry != null && entry.sound != null) { resource = entry.sound; LastSoundSource = "Surface Entry"; }
+                else if (SurfaceSounds != null && !SurfaceSounds.DefaultSound.NullOrEmpty()) { resource = ResolveReference(SurfaceSounds.DefaultSound, ref pitch, ref volume); LastSoundSource = "Asset Default Sound"; }
+                else if (!sounds.NullOrEmpty()) { resource = ResolveReference(sounds, ref pitch, ref volume); LastSoundSource = "Sounds Field"; }
 
                 if (resource != null)
                 {
                     foot.StepAudio.SetResource(resource);
-                    foot.StepAudio.volume = StepsVolume; //Apply the volume on every step so inspector/runtime changes on the manager are always heard
+                    foot.StepAudio.volume = StepsVolume * volume; //Apply the volume on every step so inspector/runtime changes on the manager are always heard
+                    foot.StepAudio.pitch = pitch; //Reset to 1 for non Random Clips sounds so a previous random pitch does not leak
                     foot.StepAudio.Play();
                     LastSound = resource;
                 }

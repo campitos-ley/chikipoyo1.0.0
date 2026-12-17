@@ -1,4 +1,4 @@
-﻿// Last Change: 10/27/2026 1:08pm
+﻿// Last Change: 12/6/2026 10:43am
 #if !UNITY_6000_0_OR_NEWER
 using AudioResource = UnityEngine.AudioClip;
 #endif
@@ -228,7 +228,14 @@ namespace MalbersAnimations.Controller
         /// <summary>Maximum Force the Weapon can do to a Rigid Body</summary>
         public virtual float MaxForce { get => m_Force.Value; set => m_Force.Value = value; }
 
-        public LayerMask Layer { get => m_hitLayer.Value; set => m_hitLayer.Value = value; }
+        /// <summary>Layers this damager can hit</summary>
+        public LayerMask Layer { get => m_hitLayer.Value; set { m_hitLayer.Value = value; OnLayerChanged(); } }
+
+        /// <summary>Sets the hit layer on this damager only, never writing a Global Layer var (used by the manager Override Layers)</summary>
+        public void SetLayerLocal(LayerMask value) { m_hitLayer.SetLocal(value); OnLayerChanged(); }
+
+        /// <summary>Called after the hit layer changed (Attack Triggers copy it to their Trigger Proxy)</summary>
+        protected virtual void OnLayerChanged() { }
 
         public QueryTriggerInteraction TriggerInteraction { get => triggerInteraction; set => triggerInteraction = value; }
 

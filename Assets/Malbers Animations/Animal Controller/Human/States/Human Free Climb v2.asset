@@ -24,6 +24,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: Interact
     Variable: {fileID: 0}
   enterInputValue:
@@ -36,6 +37,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   exitInputValue:
@@ -48,6 +50,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   m_StateProfile:
@@ -60,6 +63,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   AlwaysForward:
@@ -72,6 +76,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   Priority: 12
@@ -95,6 +100,7 @@ MonoBehaviour:
     IgnoreLowerStates: 1
     LockMovement: 0
     LockInput: 0
+    HideColliders: 0
   GeneralMessage: []
   TagModifiers:
   - AnimationTag: ClimbStart
@@ -114,6 +120,26 @@ MonoBehaviour:
       IgnoreLowerStates: 1
       LockMovement: 1
       LockInput: 1
+      HideColliders: 0
+    tagMessages: []
+  - AnimationTag: ClimbTop
+    modifier:
+      modify: 15615
+      RootMotion: 1
+      RootMotionRotation: 1
+      Sprint: 1
+      Gravity: 0
+      Grounded: 0
+      OrientToGround: 0
+      CustomRotation: 1
+      FreeMovement: 0
+      AdditivePosition: 0
+      AdditiveRotation: 0
+      Persistent: 1
+      IgnoreLowerStates: 1
+      LockMovement: 1
+      LockInput: 1
+      HideColliders: 0
     tagMessages: []
   - AnimationTag: ClimbEdge
     modifier:
@@ -132,6 +158,7 @@ MonoBehaviour:
       IgnoreLowerStates: 0
       LockMovement: 0
       LockInput: 0
+      HideColliders: 0
     tagMessages: []
   - AnimationTag: ClimbSlope
     modifier:
@@ -150,6 +177,7 @@ MonoBehaviour:
       IgnoreLowerStates: 0
       LockMovement: 0
       LockInput: 0
+      HideColliders: 0
     tagMessages: []
   - AnimationTag: ClimbExit
     modifier:
@@ -168,6 +196,7 @@ MonoBehaviour:
       IgnoreLowerStates: 0
       LockMovement: 0
       LockInput: 0
+      HideColliders: 0
     tagMessages: []
   UseSendMessage: 0
   IncludeChildren: 1
@@ -217,6 +246,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   OverrideCapsule: 1
@@ -240,6 +270,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   Duration:
@@ -252,6 +283,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   EnterTag:
@@ -264,6 +296,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: ClimbStart
     Variable: {fileID: 0}
   ExitTag:
@@ -276,6 +309,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: ClimbExit
     Variable: {fileID: 0}
   ExitOnMain: 1
@@ -289,6 +323,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   ExitCooldown:
@@ -301,6 +336,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 1
     Variable: {fileID: 0}
   CanStrafe: 0
@@ -337,6 +373,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue:
       serializedVersion: 2
       m_Bits: 1
@@ -352,6 +389,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   DisableMainCollider:
@@ -364,6 +402,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   NoHorizontal:
@@ -376,6 +415,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   StraigthWall:
@@ -388,6 +428,7 @@ MonoBehaviour:
       args: []
       paramSignature: 
       invert: 0
+    UseGlobalInstance: 0
     ConstantValue: 0
     Variable: {fileID: 0}
   ClimbChestHeight: 1.4
@@ -425,6 +466,16 @@ MonoBehaviour:
   ClimbOff: 2
   ClimbDown: 3
   ClimbExitSlope: 4
+  EnterFromTop: 1
+  TopEnterTag: ClimbTop
+  TopEnterStatus: 6
+  TopEdgeDistance: 0.6
+  TopDropHeight: 1.8
+  TopEnterDrop: 1.7
+  TopMaxAngle: 45
+  TopAlignRange:
+    minValue: 0.5
+    maxValue: 0.9
   references:
     version: 2
     RefIds: []

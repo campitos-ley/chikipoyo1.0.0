@@ -1,4 +1,4 @@
-﻿// Last Change: 9/21/2026 9:40am
+﻿// Last Change: 12/6/2026 10:43am
 using System.Collections.Generic;
 using UnityEngine;
 using MalbersAnimations.Scriptables;
@@ -15,7 +15,7 @@ namespace MalbersAnimations.Controller
     /// <summary>When an animal Enter a Zone this will activate a new State or a new Mode </summary>
     [AddComponentMenu("Malbers/Animal Controller/Zone")]
     [SelectionBase]
-    public class Zone : MonoBehaviour, IZone
+    public partial class Zone : MonoBehaviour, IZone
     {
         public bool debug;
 
@@ -165,6 +165,9 @@ namespace MalbersAnimations.Controller
         public Collider ZCollider => ZoneCollider;
 
         /// <summary>Keep a Track of all the Zones on the Scene </summary>
+#if UNITY_6000_5_OR_NEWER
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+#endif
         public static List<Zone> Zones;
 
         private int GetID
@@ -254,7 +257,7 @@ namespace MalbersAnimations.Controller
             m_Colliders = new();        //Clear the Colliders
             JustExitAnimal = null;
 
-            Zones.Remove(this);         //Remove the the Action Zones on the global Action Zone list
+            Zones?.Remove(this);         //Remove the the Action Zones on the global Action Zone list
         }
 
         private void OnValidate()
