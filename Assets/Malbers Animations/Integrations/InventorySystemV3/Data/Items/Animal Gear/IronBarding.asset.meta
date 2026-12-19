@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0d3f01140202d864b8fd0d9f6d554c64
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 268095
+  packageName: Malbers Inventory System
+  packageVersion: 3.1
+  assetPath: Assets/Malbers Animations/Integrations/InventorySystemV3/Data/Items/Animal Gear/IronBarding.asset
+  uploadId: 1090214

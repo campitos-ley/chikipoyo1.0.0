@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 9c6e862e2354dce42bc73eca0137b9f1
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 268095
+  packageName: Malbers Inventory System
+  packageVersion: 3.1
+  assetPath: Assets/Malbers Animations/Integrations/InventorySystemV3/Data/Equipment/Animals/mount-hoof-back-left.asset
+  uploadId: 1090214

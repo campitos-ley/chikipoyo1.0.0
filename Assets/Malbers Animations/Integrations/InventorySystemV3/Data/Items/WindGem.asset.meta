@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 72f3e6733f5464449ae5f0dc108dc919
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 268095
+  packageName: Malbers Inventory System
+  packageVersion: 3.1
+  assetPath: Assets/Malbers Animations/Integrations/InventorySystemV3/Data/Items/WindGem.asset
+  uploadId: 1090214

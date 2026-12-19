@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f407a270a52d4034484112fc59512456, type: 3}
+  m_Name: Water Breathing
+  m_EditorClassIdentifier: 
+  effectId: malbers.v3.status.waterbreathing
+  displayName: Water Breathing
+  icon: {fileID: 21300000, guid: ef57335565c732b4ebbb9f57e5d71713, type: 3}
+  color: {r: 0.36, g: 0.66, b: 0.96, a: 1}
+  description: Can breathe and swim underwater for a while. More time can be added.
+  tooltipNote: 
+  category: 1
+  duration: 60
+  reapply: 4
+  maxStacks: 1
+  maxTime: 300
+  modifiers:
+  - kind: 28
+    value: 0
+    statId: Health
+    screenStyle: 0
+    inputMode: 0
+    dropIntoWorld: 0
+    tag: 
+    recharge: 0
+    timing: 0
+    animalState: UnderWater
+  damageType: 
+  tags:
+  - Water
+  activeEffect: {fileID: 4773540720985949300, guid: 8446981b11248114fb82c0a560074cff, type: 3}
+  appliedEffect: {fileID: 2808238477272092671, guid: 4c7ac36d2f4d4ee40a1839d0d45d9cd9, type: 3}
+  showOnTargets: 1
+  notifyPlayer: 1
+  burstScale: 1
+  pulseOnStack: 0
+  endsAfter: 0
+  endsAfterHits: 1
+  curesOnApply: []
+  spreadOnDeath: 0
+  spreadRadius: 4
+  timerOnlyInState: 1
+  locksState: 0
+  warnBefore: 10
+  warningText: Running out of air!

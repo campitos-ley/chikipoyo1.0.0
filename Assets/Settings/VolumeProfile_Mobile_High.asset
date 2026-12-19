@@ -74,19 +74,19 @@ MonoBehaviour:
     m_Value: 2
   upscalingMethod:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   marchingMethod:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   hitRefinementSteps:
     m_OverrideState: 1
-    m_Value: 6
+    m_Value: 5
   finalThicknessMultiplier:
     m_OverrideState: 1
-    m_Value: 0.05
+    m_Value: 0.16
   roughnessFilter:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 2
   roughnessScale:
     m_OverrideState: 1
     m_Value: 0
@@ -98,10 +98,10 @@ MonoBehaviour:
     m_Value: 0
   minimumSmoothness:
     m_OverrideState: 1
-    m_Value: 0.4
+    m_Value: 0.05
   smoothnessFadeStart:
     m_OverrideState: 1
-    m_Value: 0.6
+    m_Value: 0.1
   normalFade:
     m_OverrideState: 1
     m_Value: 0
@@ -110,7 +110,7 @@ MonoBehaviour:
     m_Value: 0.2
   reflectSky:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   maxRayLength:
     m_OverrideState: 1
     m_Value: 30
@@ -119,10 +119,10 @@ MonoBehaviour:
     m_Value: 1
   maxRaySteps:
     m_OverrideState: 1
-    m_Value: 32
+    m_Value: 64
   objectThickness:
     m_OverrideState: 1
-    m_Value: 0.1
+    m_Value: 0.01
   temporalFiltering:
     m_OverrideState: 1
     m_Value: 0
@@ -308,10 +308,10 @@ MonoBehaviour:
     m_Value: 3
   agxContrast:
     m_OverrideState: 1
-    m_Value: 1.3
+    m_Value: 1.2
   agxMidGrey:
     m_OverrideState: 1
-    m_Value: 0.2
+    m_Value: 0.183
   hueShiftAmount:
     m_OverrideState: 1
     m_Value: 0
@@ -544,32 +544,32 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 1
   m_Quality:
-    m_OverrideState: 1
-    m_Value: 1
+    m_OverrideState: 0
+    m_Value: 2
   m_Intensity:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 3
   m_Radius:
     m_OverrideState: 1
-    m_Value: 0.35
+    m_Value: 0.02
   m_DirectLightingStrength:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 0.25
   m_FalloffDistance:
     m_OverrideState: 1
-    m_Value: 100
+    m_Value: 107
   m_SampleCount:
     m_OverrideState: 1
     m_Value: 1
   m_Downsample:
     m_OverrideState: 1
-    m_Value: 1
-  m_AfterOpaque:
-    m_OverrideState: 1
     m_Value: 0
+  m_AfterOpaque:
+    m_OverrideState: 0
+    m_Value: 1
   m_BlurQuality:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 2
   m_Method:
     m_OverrideState: 1
     m_Value: 1
@@ -581,10 +581,10 @@ MonoBehaviour:
     m_Value: 1
   m_MinimumRadiusInPixels:
     m_OverrideState: 1
-    m_Value: 40
+    m_Value: 71
   m_UseComputeShader:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   m_SpatialFilter:
     m_OverrideState: 1
     m_Value: 0
@@ -602,10 +602,10 @@ MonoBehaviour:
     m_Value: 0.9
   m_DirectionCount:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 4
   m_StepCount:
     m_OverrideState: 1
-    m_Value: 4
+    m_Value: 6
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -660,7 +660,7 @@ MonoBehaviour:
     m_Value: 0
   fixedExposure:
     m_OverrideState: 1
-    m_Value: -0.5
+    m_Value: 0.17
 --- !u!114 &853819529557874667
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -1290,33 +1290,36 @@ MonoBehaviour:
     m_Value: 1
   lightTransportBouncePatchAllocation:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0
   lightTransportSampleCount:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 2
   lightTransportRenderingLayerMask:
     m_OverrideState: 1
     m_Value:
       serializedVersion: 0
-      m_Bits: 1
+      m_Bits: 4294967295
   lightTransportDefragCount:
     m_OverrideState: 1
-    m_Value: 16
+    m_Value: 4
   lightTransportWarmupSampleMultiplier:
     m_OverrideState: 1
     m_Value: 2
   lightTransportPunctualLightCandidateCount:
     m_OverrideState: 1
     m_Value: 4
+  lightTransportRayTracingNormalBias:
+    m_OverrideState: 1
+    m_Value: 0
   patchFilteringTemporalSmoothing:
     m_OverrideState: 1
-    m_Value: 0.65
+    m_Value: 0.8
   patchFilteringSpatialEnabled:
     m_OverrideState: 1
     m_Value: 1
   patchFilteringSpatialSampleCount:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 4
   patchFilteringSpatialRadius:
     m_OverrideState: 1
     m_Value: 1
@@ -1325,19 +1328,19 @@ MonoBehaviour:
     m_Value: 1
   screenFilteringLookupSampleCount:
     m_OverrideState: 1
-    m_Value: 12
+    m_Value: 4
   screenFilteringDenoisingPassCount:
     m_OverrideState: 1
-    m_Value: 3
+    m_Value: 2
   volumeSize:
     m_OverrideState: 1
-    m_Value: 51
+    m_Value: 128
   volumeResolution:
     m_OverrideState: 1
-    m_Value: 24
+    m_Value: 32
   volumeCascadeCount:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 4
   volumeDistanceFallback:
     m_OverrideState: 1
     m_Value: 0

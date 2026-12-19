@@ -30,6 +30,7 @@ Material:
   - DIFFUSE
   - FOG
   - MATCAP_PERSPECTIVE
+  - MIXED_LIGHTING
   - NORMAL_MAP
   - OUTLINE_PASS_DISABLED
   - SHADOWS_ENABLED
@@ -199,7 +200,7 @@ Material:
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BlendOp: 0
-    - _Brightness: 1.6
+    - _Brightness: 1
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeInvert: 0
@@ -264,7 +265,7 @@ Material:
     - _MatCapPerspective: 1
     - _MatCapStatic: 0
     - _Metallic: 0
-    - _MixedLighting: 0
+    - _MixedLighting: 1
     - _Mode: 0
     - _Normal2Strength: 1
     - _NormalStrength: 1
@@ -313,7 +314,7 @@ Material:
     - _ShadowOverlaySpeedV: 0.03
     - _ShadowOverlaySwayAmount: 0.01
     - _ShadowsEnabled: 1
-    - _Smoothness: 1
+    - _Smoothness: 0
     - _SmoothnessTextureChannel: 0
     - _SourceBlend: 1
     - _Specular: 0

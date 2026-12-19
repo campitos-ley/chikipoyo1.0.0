@@ -16,8 +16,10 @@ Material:
   - ANIME_SOFT
   - CUTOUT
   - DIFFUSE
+  - DIFFUSE_PER_PIXEL
   - FOG
   - MATCAP_PERSPECTIVE
+  - MIXED_LIGHTING
   - OUTLINE_PASS_DISABLED
   - SHADOWS_ENABLED
   - _DETAILBLEND_MULTIPLY
@@ -47,7 +49,7 @@ Material:
   - _ENVIRONMENTREFLECTIONS_OFF
   - _GLOSSYREFLECTIONS_OFF
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: 2450
   stringTagMap: {}
@@ -207,7 +209,7 @@ Material:
     - _Diffuse: 1
     - _DiffuseBrightness: 1
     - _DiffuseContrast: 1
-    - _DiffusePerPixel: 0
+    - _DiffusePerPixel: 1
     - _DiffuseWrap: 0
     - _DstBlend: 0
     - _DstBlendAlpha: 0
@@ -248,7 +250,7 @@ Material:
     - _MatCapPerspective: 1
     - _MatCapStatic: 0
     - _Metallic: 0
-    - _MixedLighting: 0
+    - _MixedLighting: 1
     - _Mode: 1
     - _Normal2Strength: 1
     - _NormalStrength: 1

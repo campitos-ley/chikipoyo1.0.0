@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e2dd077ac3210a46a2e736c6716a118, type: 3}
+  m_Name: Horse Gear Profile
+  m_EditorClassIdentifier: 
+  slots:
+  - {fileID: 11400000, guid: ce79ee39321e58b4fb348ff18a80e144, type: 2}
+  - {fileID: 11400000, guid: 1c129ff4af10df34cb122c5e052ed21d, type: 2}
+  - {fileID: 11400000, guid: bae83b1ace483c24bbe8583f24509b28, type: 2}
+  - {fileID: 11400000, guid: d51314eaf8b2b6442943f0c29ee5d78e, type: 2}
+  - {fileID: 11400000, guid: eb06b49f72bd7974d86361da0bf383fc, type: 2}
+  - {fileID: 11400000, guid: 9c6e862e2354dce42bc73eca0137b9f1, type: 2}
+  - {fileID: 11400000, guid: 5891674642f002847aa587f8a6f08e19, type: 2}
+  - {fileID: 11400000, guid: 3e90c53d9b3336a49b154f815a886173, type: 2}

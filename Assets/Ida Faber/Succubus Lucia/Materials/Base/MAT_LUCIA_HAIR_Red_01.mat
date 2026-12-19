@@ -27,9 +27,11 @@ Material:
   m_ValidKeywords:
   - AMBIENT
   - ANIME_SOFT
+  - CUTOUT
   - DIFFUSE
   - FOG
   - MATCAP_PERSPECTIVE
+  - NORMAL_MAP
   - OUTLINE_PASS_DISABLED
   - SHADOWS_ENABLED
   - _DETAILBLEND_MULTIPLY
@@ -44,7 +46,7 @@ Material:
   - _LIGHTMAPUV_UV1
   - _MATCAPBLEND_MULTIPLY
   - _NORMALUV2_UV1
-  - _NORMALUV_UV1
+  - _NORMALUV_UV2
   - _OPTFALLBACK_ALL
   - _OPTFOG_ALL
   - _OPTLIGHTMAPPING_ALL
@@ -58,14 +60,13 @@ Material:
   - _ALPHATEST_ON
   - _METALLICGLOSSMAP
   - _NORMALINDEPTHNORMALPASS
-  - _NORMALMAP
   - _RECEIVEDECALS
   - _SECONDARYLOBE
   - _STRANDDIR_BITANGENT
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 1
-  m_CustomRenderQueue: 3000
+  m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
@@ -127,7 +128,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: f6835fac327cac84fba38de7f2fdd3fa, type: 3}
+        m_Texture: {fileID: 2800000, guid: 6586f4cdb23f9034bb8da45472f73112, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MaskMap:
@@ -203,12 +204,12 @@ Material:
     - _AnimeThreshold1: 0.45
     - _AnimeThreshold2: 0.85
     - _Anisotropy: 0
-    - _ApplyNormal: 1
+    - _ApplyNormal: 0
     - _ApplyNormalDepthNormal: 1
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BlendOp: 0
-    - _Brightness: 2.1
+    - _Brightness: 1.6
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeInvert: 0
@@ -219,8 +220,8 @@ Material:
     - _Cull: 0
     - _Culling: 0
     - _Cutoff: 0.079
-    - _Cutout: 0
-    - _CutoutCutoff: 0.5
+    - _Cutout: 1
+    - _CutoutCutoff: 0.14
     - _DestBlend: 10
     - _DetailAlbedoMapScale: 1
     - _DetailBlend: 2
@@ -231,10 +232,10 @@ Material:
     - _DetailUV: 0
     - _DetailVertexColors: 0
     - _Diffuse: 1
-    - _DiffuseBrightness: 1.6
+    - _DiffuseBrightness: 3.2
     - _DiffuseContrast: 1
     - _DiffusePerPixel: 0
-    - _DiffuseWrap: -0.02
+    - _DiffuseWrap: 0.05
     - _Distortion: 0.01
     - _DstBlend: 0
     - _DstBlendAlpha: 0
@@ -283,7 +284,7 @@ Material:
     - _Mode: 1
     - _Normal2Strength: 1
     - _NormalStrength: 1
-    - _NormalUV: 0
+    - _NormalUV: 1
     - _NormalUV2: 0
     - _OcclusionStrength: 1
     - _OptFallback: 0
@@ -394,7 +395,7 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZOffset: 0
     - _ZTest: 4
-    - _ZWrite: 0
+    - _ZWrite: 1
     m_Colors:
     - _AnimeColor1: {r: 1, g: 1, b: 1, a: 1}
     - _AnimeColor2: {r: 1.35, g: 1.35, b: 1.35, a: 1}

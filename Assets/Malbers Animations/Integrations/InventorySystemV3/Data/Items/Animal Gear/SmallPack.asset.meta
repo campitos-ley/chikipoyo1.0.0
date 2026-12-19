@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8e110c0cd3c1bd141bc647dd3bf7ce56
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 268095
+  packageName: Malbers Inventory System
+  packageVersion: 3.1
+  assetPath: Assets/Malbers Animations/Integrations/InventorySystemV3/Data/Items/Animal Gear/SmallPack.asset
+  uploadId: 1090214

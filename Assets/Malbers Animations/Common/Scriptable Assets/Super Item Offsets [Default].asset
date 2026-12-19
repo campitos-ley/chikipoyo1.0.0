@@ -17,8 +17,8 @@ MonoBehaviour:
       ID: {fileID: 11400000, guid: 9cec644d7cde1824b86fda367a3bfe5b, type: 2}
       Value: {fileID: 11400000, guid: e07cb5dac4dfc86448f03d27ed3722fe, type: 2}
     Offset:
-      Position: {x: 0, y: 0, z: 0}
-      Rotation: {x: 0, y: 0, z: 0}
+      Position: {x: 0.173, y: -0, z: -0}
+      Rotation: {x: -0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     ItemTypeOverride: {fileID: 0}
   - ID:
@@ -142,7 +142,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 373799724674a084fa76687842d46fab, type: 2}
@@ -152,7 +152,7 @@ MonoBehaviour:
       Rotation: {x: 1.3329003, y: 0.82882285, z: 5.3513513}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: ebda1b58740daf242926d731e2f18586, type: 2}
@@ -162,7 +162,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: ebda1b58740daf242926d731e2f18586, type: 2}
@@ -172,7 +172,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 0.6856542, y: 0.6856542, z: 0.6856542}
     HolsterAnim: {fileID: 11400000, guid: 31941dcdef3462d4c959c444d5b4ad1b, type: 2}
-    HolsterSlots: 02000000
+    HolsterSlots: 02000000i
     HolsterSlot: 1
   - ID:
       ID: {fileID: 11400000, guid: 3327ed0e492e4e148aabeb5f144242df, type: 2}
@@ -182,7 +182,7 @@ MonoBehaviour:
       Rotation: {x: 329.99997, y: 180, z: 183.90758}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: f3b52e32126ff1b44a67d772f380c445, type: 2}
@@ -192,7 +192,7 @@ MonoBehaviour:
       Rotation: {x: 0.000019324349, y: 180, z: -0.000007824594}
       Scale: {x: 0.7525127, y: 0.7525127, z: 0.7525127}
     HolsterAnim: {fileID: 11400000, guid: 31941dcdef3462d4c959c444d5b4ad1b, type: 2}
-    HolsterSlots: 02000000
+    HolsterSlots: 02000000i
     HolsterSlot: 1
   - ID:
       ID: {fileID: 11400000, guid: 3041d759c03ef75429f141e4339fd7bf, type: 2}
@@ -202,7 +202,7 @@ MonoBehaviour:
       Rotation: {x: 356.03064, y: 258.40652, z: 319.30765}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 9cec644d7cde1824b86fda367a3bfe5b, type: 2}
@@ -212,7 +212,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 9a9d226f299190f42b332d31e6947ea7, type: 2}
@@ -222,7 +222,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 9cec644d7cde1824b86fda367a3bfe5b, type: 2}
@@ -232,7 +232,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 0.7, y: 0.7, z: 0.7}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 9a9d226f299190f42b332d31e6947ea7, type: 2}
@@ -242,7 +242,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 0.7, y: 0.7, z: 0.7}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 9cec644d7cde1824b86fda367a3bfe5b, type: 2}
@@ -252,7 +252,7 @@ MonoBehaviour:
       Rotation: {x: 356.16586, y: 270.19144, z: 329.27255}
       Scale: {x: 0.7, y: 0.7, z: 0.7}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 9a9d226f299190f42b332d31e6947ea7, type: 2}
@@ -262,7 +262,7 @@ MonoBehaviour:
       Rotation: {x: 356.16586, y: 270.19144, z: 329.27255}
       Scale: {x: 0.7, y: 0.7, z: 0.7}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: cf8109f70d1e7eb4f988935c8e83b0e5, type: 2}
@@ -272,7 +272,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 373799724674a084fa76687842d46fab, type: 2}
@@ -282,7 +282,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 373799724674a084fa76687842d46fab, type: 2}
@@ -292,7 +292,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 3968cb97acd6ad242abf2386dd4f5fa6, type: 2}
@@ -302,7 +302,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 3968cb97acd6ad242abf2386dd4f5fa6, type: 2}
@@ -312,7 +312,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 3041d759c03ef75429f141e4339fd7bf, type: 2}
@@ -322,7 +322,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 3041d759c03ef75429f141e4339fd7bf, type: 2}
@@ -332,7 +332,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   - ID:
       ID: {fileID: 11400000, guid: 3041d759c03ef75429f141e4339fd7bf, type: 2}
@@ -342,7 +342,7 @@ MonoBehaviour:
       Rotation: {x: 0, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
     HolsterAnim: {fileID: 0}
-    HolsterSlots: 00000000
+    HolsterSlots: 00000000i
     HolsterSlot: 0
   EquipPointEquivalents: []
   ActionEquivalents: []

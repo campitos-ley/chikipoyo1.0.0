@@ -36,7 +36,8 @@ ModelImporter:
     animationScaleError: 0.5
     animationWrapMode: 0
     extraExposedTransformPaths: []
-    extraUserProperties: []
+    extraUserProperties:
+    - '#BAKERY{"meshName":["Tree 3 weed LOD0","Tree 3 LOD0","Tree 3 LOD1","Tree 3 weed LOD1","Tree 3 weed LOD2","Tree 3 LOD2"],"padding":[60,46,49,63,67,51],"unwrapper":[0,0,0,0,0,0]}'
     clipAnimations: []
     isReadable: 0
   meshes:

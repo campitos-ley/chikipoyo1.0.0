@@ -15,8 +15,10 @@ Material:
   - AMBIENT
   - ANIME_SOFT
   - DIFFUSE
+  - DIFFUSE_PER_PIXEL
   - FOG
   - MATCAP_PERSPECTIVE
+  - MIXED_LIGHTING
   - NORMAL_MAP
   - OUTLINE_PASS_DISABLED
   - SHADOWS_ENABLED
@@ -186,7 +188,7 @@ Material:
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BlendOp: 0
-    - _Brightness: 1.8
+    - _Brightness: 1
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeInvert: 0
@@ -208,10 +210,10 @@ Material:
     - _DetailUV: 0
     - _DetailVertexColors: 0
     - _Diffuse: 1
-    - _DiffuseBrightness: 1.4
+    - _DiffuseBrightness: 1
     - _DiffuseContrast: 1
-    - _DiffusePerPixel: 0
-    - _DiffuseWrap: 0.05
+    - _DiffusePerPixel: 1
+    - _DiffuseWrap: 0
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 0
@@ -251,7 +253,7 @@ Material:
     - _MatCapPerspective: 1
     - _MatCapStatic: 0
     - _Metallic: 0
-    - _MixedLighting: 0
+    - _MixedLighting: 1
     - _Mode: 0
     - _Normal2Strength: 1
     - _NormalStrength: 1

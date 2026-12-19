@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  version: 11
+  version: 10
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -27,9 +27,12 @@ Material:
   m_ValidKeywords:
   - AMBIENT
   - ANIME_SOFT
+  - BASE_SATURATION
   - DIFFUSE
+  - DIFFUSE_PER_PIXEL
   - FOG
   - MATCAP_PERSPECTIVE
+  - MIXED_LIGHTING
   - NORMAL_MAP
   - OUTLINE_PASS_DISABLED
   - SHADOWS_ENABLED
@@ -63,7 +66,7 @@ Material:
   - _METALLICSPECGLOSSMAP
   - _NORMALMAP
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
@@ -199,7 +202,7 @@ Material:
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BlendOp: 0
-    - _Brightness: 2.3
+    - _Brightness: 1
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeInvert: 0
@@ -223,7 +226,7 @@ Material:
     - _Diffuse: 1
     - _DiffuseBrightness: 1
     - _DiffuseContrast: 1
-    - _DiffusePerPixel: 0
+    - _DiffusePerPixel: 1
     - _DiffuseWrap: 0
     - _DstBlend: 0
     - _DstBlendAlpha: 0
@@ -264,7 +267,7 @@ Material:
     - _MatCapPerspective: 1
     - _MatCapStatic: 0
     - _Metallic: 0
-    - _MixedLighting: 0
+    - _MixedLighting: 1
     - _Mode: 0
     - _Normal2Strength: 1
     - _NormalStrength: 1
@@ -293,7 +296,6 @@ Material:
     - _PlantType: 0
     - _Preset: 0
     - _QueueOffset: 0
-    - _ReceiveFog: 1
     - _ReceiveShadows: 1
     - _Reflection: 0
     - _ReflectionAmount: 1
@@ -304,7 +306,7 @@ Material:
     - _RimBlend: 1
     - _RimContrast: 5
     - _RimInverse: 0
-    - _Saturation: 1
+    - _Saturation: 1.04
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _ShadowOverlayAnimation: 0
@@ -313,7 +315,7 @@ Material:
     - _ShadowOverlaySpeedV: 0.03
     - _ShadowOverlaySwayAmount: 0.01
     - _ShadowsEnabled: 1
-    - _Smoothness: 0
+    - _Smoothness: 0.035
     - _SmoothnessTextureChannel: 0
     - _SourceBlend: 1
     - _Specular: 0

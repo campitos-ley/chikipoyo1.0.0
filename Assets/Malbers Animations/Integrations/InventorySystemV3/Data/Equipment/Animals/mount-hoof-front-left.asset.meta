@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d51314eaf8b2b6442943f0c29ee5d78e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 268095
+  packageName: Malbers Inventory System
+  packageVersion: 3.1
+  assetPath: Assets/Malbers Animations/Integrations/InventorySystemV3/Data/Equipment/Animals/mount-hoof-front-left.asset
+  uploadId: 1090214

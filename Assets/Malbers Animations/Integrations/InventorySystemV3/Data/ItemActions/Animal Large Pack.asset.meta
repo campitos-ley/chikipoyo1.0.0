@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 879f6f614150f1d4db57f3b50ebc505a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 268095
+  packageName: Malbers Inventory System
+  packageVersion: 3.1
+  assetPath: Assets/Malbers Animations/Integrations/InventorySystemV3/Data/ItemActions/Animal Large Pack.asset
+  uploadId: 1090214

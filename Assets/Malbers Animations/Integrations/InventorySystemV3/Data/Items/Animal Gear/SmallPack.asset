@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f67cbf6759be86943b938c570b671534, type: 3}
+  m_Name: SmallPack
+  m_EditorClassIdentifier: 
+  itemId: malbers.v3.demo.animal.small-pack
+  displayName: Small Pack
+  subtitle: ANIMAL GEAR
+  description: Two saddlebags. Room for a little more.
+  tooltipNote: 
+  icon: {fileID: 21300000, guid: 51163389d47d8394788aa72ba6a3b2e4, type: 3}
+  category: 3
+  rarity: 0
+  stackable: 0
+  stackLimit: 1
+  weight: 2
+  usable: 0
+  consumeOnUse: 1
+  canUseOnHotbar: 0
+  droppable: 1
+  discardable: 1
+  sellable: 1
+  junk: 0
+  buyPriceGold: 45
+  sellPriceGold: 14
+  sellCurrency: {fileID: 0}
+  maxDurability: 0
+  equipmentSlot: 0
+  equipmentSlotDefinition: {fileID: 11400000, guid: 3e90c53d9b3336a49b154f815a886173, type: 2}
+  twoHanded: 0
+  alsoCovers: []
+  sideVisuals: []
+  useDescription: 
+  worldPrefab: {fileID: 0}
+  equipmentPrefab: {fileID: 7844174519456166429, guid: 715d3f8f56c44b44abc999bea7ac0b64, type: 3}
+  recipeToLearn: {fileID: 0}
+  useActions: []
+  equipActions:
+  - {fileID: 11400000, guid: e83276d67c743c248810fc9f84f67065, type: 2}
+  unequipActions: []
+  dropActions: []
+  removeActions: []
+  acquireActions: []
+  sellActions: []
+  buyActions: []
+  craftActions: []
+  breakActions: []
+  socketCount: 0
+  runeSlotCount: 0
+  canEnhance: 0
+  maxEnhancementLevel: 0
+  canEnchant: 0
+  startingEnchantment: {fileID: 0}
+  salvageable: 1
+  salvageYields: []
+  baseStats:
+    stats: []
+    combat: []
+  onHitEffects: []
+  grantsWhileEquipped: []
+  statusResistances: []
+  triggers: []
+  bonusDamage: []
+  chainTargets: 0
+  chainRadius: 5
+  ammoType: {fileID: 0}
+  recoverChance: 0.5
+  brokenResult: {fileID: 0}
+  firesAmmo: {fileID: 0}
+  durabilityPerShot: 0

@@ -281,8 +281,7 @@ GameObject:
   - component: {fileID: 4321442335073451205}
   - component: {fileID: 4355651082699823925}
   - component: {fileID: 5927817656374602321}
-  - component: {fileID: 7425441154586602328}
-  - component: {fileID: 7458717009354744722}
+  - component: {fileID: -4499791160184020619}
   m_Layer: 0
   m_Name: Tree_3
   m_TagString: Untagged
@@ -364,7 +363,7 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7032232767717588729, guid: 7e984ea18046f8949a5077eb6a19760a, type: 3}
---- !u!23 &7425441154586602328
+--- !u!23 &-4499791160184020619
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -413,14 +412,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &7458717009354744722
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3509157626993927807}
-  m_Mesh: {fileID: 0}
 --- !u!1 &4491986861481368727
 GameObject:
   m_ObjectHideFlags: 0
