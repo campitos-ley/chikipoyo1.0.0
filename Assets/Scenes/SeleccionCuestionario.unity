@@ -1652,7 +1652,7 @@ MonoBehaviour:
   cuestionarios: []
   dropDownCuestionarios: {fileID: 1085926217}
   botonJugar: {fileID: 1276339584}
-  escenaInicial: ComarcaPantanoBakery
+  escenaInicial: Pantano
 --- !u!1 &431389481
 GameObject:
   m_ObjectHideFlags: 0
