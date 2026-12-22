@@ -290,10 +290,10 @@ Material:
     - _DetailUV: 0
     - _DetailVertexColors: 0
     - _Diffuse: 1
-    - _DiffuseBrightness: 1
-    - _DiffuseContrast: 1
+    - _DiffuseBrightness: 2.8
+    - _DiffuseContrast: 1.2
     - _DiffusePerPixel: 1
-    - _DiffuseWrap: 0
+    - _DiffuseWrap: 0.16
     - _DirectionalLightIntensity: 0
     - _DistRef: 0.95
     - _DoubleSidedOutline: 1
@@ -425,7 +425,7 @@ Material:
     - _NorMapAsDis: 0
     - _Normal2Strength: 1
     - _NormalMapIntensity: 1.38
-    - _NormalStrength: 1
+    - _NormalStrength: 1.14
     - _NormalUV: 0
     - _NormalUV2: 0
     - _ObjePosiZCS: 0
@@ -593,7 +593,7 @@ Material:
     - _AnimeColor2: {r: 1.35, g: 1.35, b: 1.35, a: 1}
     - _AnimeColor3: {r: 2, g: 2, b: 2, a: 1}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 0.9528302, g: 0.9528302, b: 0.9528302, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _CustomLightDirection: {r: 0, g: 0, b: 10, a: 0}
     - _DetailColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
@@ -627,7 +627,7 @@ Material:
     - _SSAOColor: {r: 0.066037714, g: 0.06510322, b: 0.06510322, a: 0}
     - _SelfLitColor: {r: 1, g: 1, b: 1, a: 1}
     - _SelfShadowRealTimeShadowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
+    - _ShadowColor: {r: 0.23584908, g: 0.23584908, b: 0.23584908, a: 1}
     - _ShadowTColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}

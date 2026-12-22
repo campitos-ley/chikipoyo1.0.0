@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 7aa33f7773e5d41f38897374c32834d5
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons Colored/SVG/Bolt - Blue.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

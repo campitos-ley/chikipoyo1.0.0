@@ -5,3 +5,10 @@ PrefabImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Demo/Resources/Popups/Start Game - Booster - Bomb.prefab
+  uploadId: 959196

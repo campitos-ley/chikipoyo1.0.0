@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 43eb9be7b42c148a6aa1a6125d4e099d
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons Colored/SVG/Donut - Yellow (Border).svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

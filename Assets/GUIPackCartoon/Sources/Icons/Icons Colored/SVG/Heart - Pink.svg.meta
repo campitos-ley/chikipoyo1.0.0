@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 2f3d569e8505742f7a1db0b53d52821c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons Colored/SVG/Heart - Pink.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

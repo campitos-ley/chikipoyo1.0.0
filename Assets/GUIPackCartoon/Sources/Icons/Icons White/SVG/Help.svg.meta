@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: e2239493213dc47a48e44f24ad44c935
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons White/SVG/Help.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

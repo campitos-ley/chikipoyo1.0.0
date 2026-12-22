@@ -158,6 +158,6 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _HueVariationColor: {r: 0.6226415, g: 0.54419136, b: 0.18503025, a: 0.1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _SubsurfaceColor: {r: 0.21698111, g: 0.20806651, b: 0.029681385, a: 1}
+    - _SubsurfaceColor: {r: 0.31132078, g: 0.31132078, b: 0.31132078, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

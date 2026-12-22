@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 95e658037f21241b1b6f22e51d7e1b7e
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons Colored/SVG/Friends.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

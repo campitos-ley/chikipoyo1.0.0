@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: c0515d55adbe04ea7b3e3d48db5dc85c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Avatars/SVG/Girl 4.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

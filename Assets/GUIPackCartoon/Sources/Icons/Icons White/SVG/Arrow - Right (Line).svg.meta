@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: f40149b2c4bd94c6382d55bb1a9bacc0
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons White/SVG/Arrow - Right (Line).svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

@@ -9,6 +9,16 @@ public class Navigations : MonoBehaviour
     private static GameObject loadingScreen;
     private bool isLoading;
 
+    public void ReiniciarEscenaActual()
+    {
+        navegar(SceneManager.GetActiveScene().name);
+    }
+
+    public void reiniciarEscenaActual()
+    {
+        ReiniciarEscenaActual();
+    }
+
     public void navegar(string nombreEscena)
     {
         if (isLoading)

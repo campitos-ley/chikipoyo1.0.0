@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 6473337568448432f8dc7d3f044205b9
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Avatars/SVG/Boy 3.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

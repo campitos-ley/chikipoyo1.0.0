@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 73780c6d763dd4330b36ac7a824b9d64
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons Colored/SVG/Rabbit Head.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

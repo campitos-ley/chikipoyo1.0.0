@@ -1,18 +1,33 @@
 fileFormatVersion: 2
 guid: 7f47410f368bf40f4b4be4929906c9c9
-timeCreated: 1442256289
-licenseType: Store
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Demo/Fonts/LilitaOne - Regular.ttf
+  uploadId: 959196
 TrueTypeFontImporter:
-  serializedVersion: 2
+  externalObjects: {}
+  serializedVersion: 4
   fontSize: 16
   forceTextureCase: -2
-  characterSpacing: 1
-  characterPadding: 0
+  characterSpacing: 0
+  characterPadding: 1
   includeFontData: 1
-  use2xBehaviour: 0
-  fontNames: []
+  fontNames:
+  - Lilita One
+  fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  subsetRecipes:
+  - key: 015573da50ed04390be9f20287a541d6
+    characters: 20-7e,2026
+    flags: 1
+    faceIndex: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

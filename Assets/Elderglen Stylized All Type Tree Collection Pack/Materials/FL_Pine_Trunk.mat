@@ -196,7 +196,7 @@ Material:
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BlendOp: 0
-    - _Brightness: 1.4
+    - _Brightness: 1
     - _BumpScale: 1
     - _CameraFadeEnd: 0
     - _CameraFadeInvert: 0
@@ -218,8 +218,8 @@ Material:
     - _DetailUV: 0
     - _DetailVertexColors: 0
     - _Diffuse: 1
-    - _DiffuseBrightness: 1.7
-    - _DiffuseContrast: 2.2
+    - _DiffuseBrightness: 2.3
+    - _DiffuseContrast: 0.9
     - _DiffusePerPixel: 1
     - _DiffuseWrap: 0
     - _DstBlend: 0

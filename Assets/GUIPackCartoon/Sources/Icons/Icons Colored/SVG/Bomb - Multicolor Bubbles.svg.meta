@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: c1d47823cfab8435b97b598e3f7e3208
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons Colored/SVG/Bomb - Multicolor Bubbles.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

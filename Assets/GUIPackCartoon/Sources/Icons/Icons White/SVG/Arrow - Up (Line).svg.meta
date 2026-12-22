@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 701f53624dd6848bb894e0fe7551e578
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons White/SVG/Arrow - Up (Line).svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

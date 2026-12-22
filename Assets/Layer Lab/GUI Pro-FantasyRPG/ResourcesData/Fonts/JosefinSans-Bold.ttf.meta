@@ -8,7 +8,6 @@ TrueTypeFontImporter:
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
-  fontName: Josefin Sans
   fontNames:
   - Josefin Sans
   fallbackFontReferences: []
@@ -17,6 +16,11 @@ TrueTypeFontImporter:
   ascentCalculationMode: 1
   useLegacyBoundsCalculation: 0
   shouldRoundAdvanceValue: 1
+  subsetRecipes:
+  - key: 3015d2c5ebbad4fbc944c8238764609f
+    characters: 20-7e,a0,2026
+    flags: 1
+    faceIndex: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

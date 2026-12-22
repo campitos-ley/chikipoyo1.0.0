@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 9d87954e0771c40489f2c321c8a046b7
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons Colored/SVG/Gift - Cyan (Border).svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

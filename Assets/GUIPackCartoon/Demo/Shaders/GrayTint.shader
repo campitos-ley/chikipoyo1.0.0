@@ -1,4 +1,4 @@
-﻿Shader "Sprites/GrayTint"
+Shader "Sprites/GrayTint"
 {
     Properties
     {
@@ -8,23 +8,24 @@
         _Intensity ("Intensity", Range (0, 1)) = 1.0
 
         _StencilComp ("Stencil Comparison", Float) = 8
-		_Stencil ("Stencil ID", Float) = 0
-		_StencilOp ("Stencil Operation", Float) = 0
-		_StencilWriteMask ("Stencil Write Mask", Float) = 255
-		_StencilReadMask ("Stencil Read Mask", Float) = 255
+        _Stencil ("Stencil ID", Float) = 0
+        _StencilOp ("Stencil Operation", Float) = 0
+        _StencilWriteMask ("Stencil Write Mask", Float) = 255
+        _StencilReadMask ("Stencil Read Mask", Float) = 255
 
-		_ColorMask ("Color Mask", Float) = 15
+        _ColorMask ("Color Mask", Float) = 15
     }
 
     SubShader
     {
         Tags
         {
-            "Queue"="Transparent"
-            "IgnoreProjector"="True"
-            "RenderType"="Transparent"
-            "PreviewType"="Plane"
-            "CanUseSpriteAtlas"="True"
+            "Queue" = "Transparent"
+            "IgnoreProjector" = "True"
+            "RenderType" = "Transparent"
+            "PreviewType" = "Plane"
+            "CanUseSpriteAtlas" = "True"
+            "RenderPipeline" = "UniversalPipeline"
         }
 
         Stencil
@@ -39,52 +40,69 @@
         Cull Off
         Lighting Off
         ZWrite Off
-        Fog { Mode Off }
         Blend SrcAlpha OneMinusSrcAlpha
+        ColorMask [_ColorMask]
 
         Pass
         {
-        CGPROGRAM
+            HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #include "UnityCG.cginc"
+            #pragma multi_compile _ PIXELSNAP_ON
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-            struct appdata_t
+            struct Attributes
             {
-                float4 vertex   : POSITION;
-                float4 color    : COLOR;
-                float2 texcoord : TEXCOORD0;
+                float4 positionOS : POSITION;
+                half4  color      : COLOR;
+                float2 uv         : TEXCOORD0;
             };
 
-            struct v2f
+            struct Varyings
             {
-                float4 vertex   : SV_POSITION;
-                fixed4 color    : COLOR;
-                half2 texcoord  : TEXCOORD0;
+                float4 positionCS : SV_POSITION;
+                half4  color      : COLOR;
+                float2 uv         : TEXCOORD0;
             };
 
-            fixed4 _Color;
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
 
-            v2f vert(appdata_t IN)
+            CBUFFER_START(UnityPerMaterial)
+                half4 _Color;
+                half  _Intensity;
+            CBUFFER_END
+
+            #ifdef PIXELSNAP_ON
+            float4 PixelSnap(float4 pos)
             {
-                v2f OUT;
-                OUT.vertex = UnityObjectToClipPos(IN.vertex);
-                OUT.texcoord = IN.texcoord;
+                float2 hpc = _ScreenParams.xy * 0.5;
+                float2 pixelPos = round((pos.xy / pos.w) * hpc);
+                pos.xy = pixelPos / hpc * pos.w;
+                return pos;
+            }
+            #endif
+
+            Varyings vert(Attributes IN)
+            {
+                Varyings OUT;
+                OUT.positionCS = TransformObjectToHClip(IN.positionOS.xyz);
+                OUT.uv = IN.uv;
                 OUT.color = IN.color * _Color;
+                #ifdef PIXELSNAP_ON
+                OUT.positionCS = PixelSnap(OUT.positionCS);
+                #endif
                 return OUT;
             }
 
-            sampler2D _MainTex;
-            uniform float _Intensity;
-
-            fixed4 frag(v2f IN) : COLOR
+            half4 frag(Varyings IN) : SV_Target
             {
-                half4 texcol = tex2D (_MainTex, IN.texcoord);
-                texcol.rgb = lerp(texcol.rgb, dot(texcol.rgb, float3(0.3, 0.59, 0.11)), _Intensity);
-                texcol = texcol * IN.color;
+                half4 texcol = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
+                texcol.rgb = lerp(texcol.rgb, dot(texcol.rgb, half3(0.3, 0.59, 0.11)).xxx, _Intensity);
+                texcol *= IN.color;
                 return texcol;
             }
-        ENDCG
+            ENDHLSL
         }
     }
     Fallback "Sprites/Default"

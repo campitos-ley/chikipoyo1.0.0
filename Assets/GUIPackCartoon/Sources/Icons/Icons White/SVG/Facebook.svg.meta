@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 136181404471b45d0bb2fc5ec57882a1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons White/SVG/Facebook.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

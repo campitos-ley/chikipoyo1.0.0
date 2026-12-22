@@ -210,7 +210,7 @@ Material:
     - _DetailUV: 0
     - _DetailVertexColors: 0
     - _Diffuse: 1
-    - _DiffuseBrightness: 1
+    - _DiffuseBrightness: 1.3
     - _DiffuseContrast: 1
     - _DiffusePerPixel: 1
     - _DiffuseWrap: 0

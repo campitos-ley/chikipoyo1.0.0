@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 277ae8f8fee454f79802cc8070d8b38d
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons White/SVG/Zzz.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

@@ -16,7 +16,7 @@ MonoBehaviour:
   m_TextWrappingMode: 1
   m_enableKerning: 1
   m_ActiveFontFeatures: 6e72656bu
-  m_UseAdvancedText: 1
+  m_UseAdvancedText: 0
   m_enableExtraPadding: 0
   m_enableTintAllSprites: 0
   m_enableParseEscapeCharacters: 1

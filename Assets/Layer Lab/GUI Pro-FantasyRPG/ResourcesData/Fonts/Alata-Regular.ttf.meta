@@ -8,7 +8,6 @@ TrueTypeFontImporter:
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
-  fontName: Alata
   fontNames:
   - Alata
   fallbackFontReferences: []
@@ -17,6 +16,55 @@ TrueTypeFontImporter:
   ascentCalculationMode: 1
   useLegacyBoundsCalculation: 0
   shouldRoundAdvanceValue: 1
+  subsetRecipes:
+  - key: d70f485aa27dc43f79a8fd168f58435c
+    characters: 20-7e,a0,200b,2026
+    flags: 1
+    faceIndex: 0
+  - key: 0b51dbee9f2f047cebc9e85675fb05d5
+    characters: 20-7e,a0-ff,2000-2005,2007-200c,2010,2012-2015,2018-201e,2020-2022,2026,202f-2030,2032-2033,2039-203a,203c,2044,2052,20ac,2122
+    flags: 0
+    faceIndex: 0
+  - key: 18e5ede33e490485d9576cb16d82ad1e
+    characters: 20-7e,a0-ff,2000-2005,2007-200c,2010,2012-2015,2018-201e,2020-2022,2026,202f-2030,2032-2033,2039-203a,203c,2044,2052,20ac,2122
+    flags: 0
+    faceIndex: 0
+  - key: 27f54c9130c9748c9be53df11fa03382
+    characters: 20-7e,a0-ff,2000-2005,2007-200c,2010,2012-2015,2018-201e,2020-2022,2026,202f-2030,2032-2033,2039-203a,203c,2044,2052,20ac,2122
+    flags: 0
+    faceIndex: 0
+  - key: 943740ed2ff034fc48ce7c5125f00570
+    characters: 20-7e,a0-ff,2000-2005,2007-200c,2010,2012-2015,2018-201e,2020-2022,2026,202f-2030,2032-2033,2039-203a,203c,2044,2052,20ac,2122
+    flags: 0
+    faceIndex: 0
+  - key: 23616b1d3aa4e449dae482e465a926a6
+    characters: 20-7e,a0-ff,2000-2005,2007-200c,2010,2012-2015,2018-201e,2020-2022,2026,202f-2030,2032-2033,2039-203a,203c,2044,2052,20ac,2122
+    flags: 0
+    faceIndex: 0
+  - key: dd883a248fced426693e05d482ebc9fc
+    characters: 20-7e,a0-ff,2000-2005,2007-200c,2010,2012-2015,2018-201e,2020-2022,2026,202f-2030,2032-2033,2039-203a,203c,2044,2052,20ac,2122
+    flags: 0
+    faceIndex: 0
+  - key: 40521200895724bf688c4a63c2f5ade0
+    characters: 20-7e,a0-ff,2000-2005,2007-200c,2010,2012-2015,2018-201e,2020-2022,2026,202f-2030,2032-2033,2039-203a,203c,2044,2052,20ac,2122
+    flags: 0
+    faceIndex: 0
+  - key: bbf71d8a58305463e9d91aeaca31eaa0
+    characters: 20-7e,a0-ff,2000-2005,2007-200c,2010,2012-2015,2018-201e,2020-2022,2026,202f-2030,2032-2033,2039-203a,203c,2044,2052,20ac,2122
+    flags: 0
+    faceIndex: 0
+  - key: d67edce7cf9164e1293042f9d9da494d
+    characters: 20-7e,a0-ff,2000-2005,2007-200c,2010,2012-2015,2018-201e,2020-2022,2026,202f-2030,2032-2033,2039-203a,203c,2044,2052,20ac,2122
+    flags: 0
+    faceIndex: 0
+  - key: ca06ef1aedbcd43fa85fdf3c7c3a4daf
+    characters: 21,30-39
+    flags: 0
+    faceIndex: 0
+  - key: 2cdc547c1c0a94fed8b8a07e15f70168
+    characters: 2b,30-39
+    flags: 0
+    faceIndex: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

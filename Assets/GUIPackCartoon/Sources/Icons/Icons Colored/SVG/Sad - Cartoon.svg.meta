@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: 7ddcd3d4434e34f8cb17c1188c1d63fc
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Sources/Icons/Icons Colored/SVG/Sad - Cartoon.svg
+  uploadId: 959196
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

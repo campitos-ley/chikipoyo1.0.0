@@ -34,6 +34,7 @@ Material:
   - FOG
   - MATCAP_PERSPECTIVE
   - MIXED_LIGHTING
+  - NORMAL_MAP
   - OUTLINE_PASS_DISABLED
   - SHADOWS_ENABLED
   - _DETAILBLEND_MULTIPLY
@@ -184,7 +185,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 485e9841e91c89b45b796b2d526a399d, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalTex2:
@@ -303,7 +304,7 @@ Material:
     - _DetailUV: 0
     - _DetailVertexColors: 0
     - _Diffuse: 1
-    - _DiffuseBrightness: 0.7
+    - _DiffuseBrightness: 1.8
     - _DiffuseContrast: 1
     - _DiffusePerPixel: 1
     - _DiffuseWrap: 0
@@ -435,7 +436,7 @@ Material:
     - _NorMapAsDis: 0
     - _Normal2Strength: 1
     - _NormalMapIntensity: 1
-    - _NormalStrength: 1
+    - _NormalStrength: 1.32
     - _NormalUV: 0
     - _NormalUV2: 0
     - _ObjePosiZCS: 0

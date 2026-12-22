@@ -1,5 +1,12 @@
 fileFormatVersion: 2
 guid: db910610a242c4828beaba6c0e8ec613
+AssetOrigin:
+  serializedVersion: 1
+  productId: 48850
+  packageName: Cartoon GUI Pack
+  packageVersion: 2.1.0
+  assetPath: Assets/GUIPackCartoon/Demo/Fonts/BPreplayExtendedBold.otf
+  uploadId: 959196
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -8,7 +15,6 @@ TrueTypeFontImporter:
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
-  fontName: BPreplay
   fontNames:
   - BPreplay
   fallbackFontReferences: []
@@ -17,6 +23,11 @@ TrueTypeFontImporter:
   ascentCalculationMode: 1
   useLegacyBoundsCalculation: 0
   shouldRoundAdvanceValue: 1
+  subsetRecipes:
+  - key: 9fa5016cb7e534c0aa0c0adb2ecf9124
+    characters: 20-7e,a0,2026
+    flags: 1
+    faceIndex: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

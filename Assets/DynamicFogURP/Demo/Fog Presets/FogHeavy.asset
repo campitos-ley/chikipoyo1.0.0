@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: FogHeavy
   m_EditorClassIdentifier: 
   baseAltitude: 38.8
-  densityExponential: 0.999
-  densityLinear: 0.02
-  tintColor: {r: 0.5803222, g: 0.7411724, b: 0.764151, a: 1}
-  secondColor: {r: 0.34251514, g: 0.3876189, b: 0.4056604, a: 0.7882353}
+  baseAltitudeClip: 0
+  useXYZDistance: 1
+  density: 0.02
+  startDistance: 0
+  heightSpread: 0.999
+  maxHeight: 100
+  distanceMax: 100000
+  tintColor: {r: 0.06065327, g: 0.38515273, b: 0.4433962, a: 1}
+  useVerticalGradient: 1
   verticalGradient:
     serializedVersion: 2
     key0: {r: 1, g: 1, b: 1, a: 1}
@@ -44,16 +49,23 @@ MonoBehaviour:
     atime6: 0
     atime7: 0
     m_Mode: 0
+    m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  boxProjection: 0
+  depthClip: 0
+  noiseColorBlend: 0.1
+  noiseColor: {r: 0.6862745, g: 0.7058824, b: 0.7137255, a: 1}
   scale: 20
-  amplitude: 1
+  shift: 0
+  noiseDistanceAtten: 1
   turbulence: 0
+  speed: 0.73
   direction: {x: 0.001, y: 0, z: 0}
-  colorNoise: 0.222
   lightDiffusionPower: 64
   lightDiffusionIntensity: 0.101
   brightness: 1
+  useSunColor: 1
   dithering: 1
   renderQueue: 3100
   sortingLayerID: 0
