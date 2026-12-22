@@ -26441,7 +26441,7 @@ Terrain:
   m_GameObject: {fileID: 1059694762}
   m_Enabled: 1
   serializedVersion: 6
-  m_TerrainData: {fileID: 15600000, guid: 36c19b503b7ac8b4f86523ff689df3bd, type: 2}
+  m_TerrainData: {fileID: 0}
   m_TreeDistance: 4696
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5
