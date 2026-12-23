@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 using Ricimi;
 using TMPro;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using MalbersAnimations.Controller;
 using MalbersAnimations.InputSystem;
 
@@ -23,6 +24,7 @@ public GameObject popupPrefabWinWin;
     private bool popupWinMostrado;
     private bool popupLoseMostrado;
     private bool popupWinWinMostrado;
+    private Popup popupSalirActual;
     private MInputLink inputLink;
     private MAnimal animalController;
     private bool inputLinkWasEnabled;
@@ -50,6 +52,44 @@ public GameObject popupPrefabWinWin;
          
 
 
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame)
+            MostrarPopupSalir();
+    }
+
+    private void MostrarPopupSalir()
+    {
+        if (popupSalirActual != null)
+            return;
+
+        if (popupPrefabSalir == null)
+        {
+            Debug.LogError("GeneracionPopups necesita que se asigne popupPrefabSalir.", this);
+            return;
+        }
+
+        var canvasObject = GameObject.Find("CanvasMultis");
+        var canvas = canvasObject != null ? canvasObject.GetComponent<Canvas>() : null;
+        if (canvas == null)
+        {
+            Debug.LogError("No se encontró un Canvas llamado CanvasMultis en la escena.", this);
+            return;
+        }
+
+        var popupSalir = Instantiate(popupPrefabSalir, canvas.transform, false);
+        popupSalirActual = popupSalir.GetComponent<Popup>();
+        if (popupSalirActual == null)
+        {
+            Debug.LogError("popupPrefabSalir debe contener el componente Popup.", popupSalir);
+            Destroy(popupSalir);
+            return;
+        }
+
+        popupSalirActual.Open();
+        MostrarYDesconfinarCursor();
     }
 
     IEnumerator MostrarPopupDespuesDeLaEspera()
