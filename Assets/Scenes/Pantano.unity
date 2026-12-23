@@ -23445,6 +23445,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GeneracionPopups
   popupPrefab: {fileID: 5804172656292725054, guid: 5c30b813903f1994b95c4ec6de5b505f, type: 3}
   popupPrefabWin: {fileID: 122836, guid: 9b58286c6739040c59d9eb8457e0d929, type: 3}
+  popupPrefabSalir: {fileID: 0}
   popupPrefabWinWin: {fileID: 178356, guid: 1e09095996dfaf94db055eddb357ffe7, type: 3}
   popupPrefabLose: {fileID: 6143204248004820543, guid: 0f638baf1bdf95740a90cd4bd338ec49, type: 3}
   frasePrefab: {fileID: 6158186901150324636, guid: 72ec72678f0e96341b7f5019ce1cd661, type: 3}

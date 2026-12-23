@@ -11,6 +11,7 @@ public class GeneracionPopups : MonoBehaviour
 {
     public GameObject popupPrefab; // Prefab del popup
     public GameObject popupPrefabWin; // Prefab del popup
+    public GameObject popupPrefabSalir; // Prefab del popup
 
 public GameObject popupPrefabWinWin;
     public GameObject popupPrefabLose; // Prefab del popup

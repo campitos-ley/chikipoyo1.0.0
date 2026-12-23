@@ -848,5 +848,5 @@ MonoBehaviour:
   renderSettingsRemoveDuplicateLightmaps: 0
   renderSettingsAdaptiveLightScale: 0
   tagOverrides: []
-  modifiedMeshPaddingArray: 4f000000i
-  modifiedMeshUnwrapperArray: 00000000i
+  modifiedMeshPaddingArray: 1d00000026000000280000001f000000200000002a000000i
+  modifiedMeshUnwrapperArray: 000000000000000000000000000000000000000000000000i
