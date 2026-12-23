@@ -7,6 +7,9 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using MalbersAnimations.Controller;
 using MalbersAnimations.InputSystem;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class GeneracionPopups : MonoBehaviour
 {
@@ -90,6 +93,36 @@ public GameObject popupPrefabWinWin;
 
         popupSalirActual.Open();
         MostrarYDesconfinarCursor();
+
+        foreach (var button in popupSalirActual.GetComponentsInChildren<Button>(true))
+        {
+            if (button.gameObject.name != "BotonSalirGuardar")
+                continue;
+
+            button.interactable = true;
+            button.onClick.AddListener(() =>
+            {
+                button.interactable = false;
+
+                var apiClient = FindAnyObjectByType<AlumnoApiClient>();
+                if (apiClient == null)
+                    apiClient = gameObject.AddComponent<AlumnoApiClient>();
+
+                apiClient.PostAlumno(GeneracionAlumno.alumnoGenerado, SalirDeLaAplicacion);
+            });
+            return;
+        }
+
+        Debug.LogError("popupPrefabSalir debe contener un Button llamado BotonSalirGuardar.", popupSalirActual);
+    }
+
+    private static void SalirDeLaAplicacion()
+    {
+#if UNITY_EDITOR
+        EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     IEnumerator MostrarPopupDespuesDeLaEspera()
