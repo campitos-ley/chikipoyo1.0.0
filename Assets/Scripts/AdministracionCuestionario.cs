@@ -12,6 +12,7 @@ public class AdministracionCuestionario : MonoBehaviour
     public static int aciertosTotales = 0;
     public static int aciertosActuales = 0;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
